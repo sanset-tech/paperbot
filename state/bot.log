@@ -65,3 +65,8 @@
 2026-12-01 00:37:17,885 [INFO] Alpaca: posizioni allineate al simulatore
 2026-12-01 08:28:22,450 [INFO] Nessuna nuova barra chiusa da processare (ultima: 2026-11-30).
 2026-12-01 08:28:22,623 [INFO] Alpaca: posizioni allineate al simulatore
+2026-12-01 23:48:04,391 [INFO] 2026-12-01 ribilanciamento: {'DBC': 0.195, 'SPY': 0.18, 'VNQ': 0.2}
+2026-12-01 23:48:04,929 [INFO] Alpaca: inviato SELL EFA x95 (pb-main-2026-12-01-EFA-SELL)
+2026-12-01 23:48:04,929 [INFO] Alpaca: inviato SELL SPY x2 (pb-main-2026-12-01-SPY-SELL)
+2026-12-01 23:48:04,929 [INFO] Alpaca: inviato BUY DBC x47 (pb-main-2026-12-01-DBC-BUY-add)
+2026-12-01 23:48:04,929 [INFO] Alpaca: posizioni allineate al simulatore

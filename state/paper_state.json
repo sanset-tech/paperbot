@@ -1,5 +1,5 @@
 {
- "cash": 12113.743917157952,
+ "cash": 12115.140150527248,
  "commission_pct": 0.001,
  "commission_min": 1.0,
  "slippage_pct": 0.0005,
@@ -38,7 +38,38 @@
    "entry_cost": 9.750452440704345
   }
  },
- "pending": [],
+ "pending": [
+  {
+   "ticker": "EFA",
+   "side": "SELL",
+   "qty": 95.0,
+   "created": "2026-12-01",
+   "reason": "rotazione: esce",
+   "stop": 0.0,
+   "risk_amt": 0.0,
+   "add": false
+  },
+  {
+   "ticker": "DBC",
+   "side": "BUY",
+   "qty": 47.0,
+   "created": "2026-12-01",
+   "reason": "rotazione: aumenta",
+   "stop": 0.0,
+   "risk_amt": 0.0,
+   "add": true
+  },
+  {
+   "ticker": "SPY",
+   "side": "SELL",
+   "qty": 2.0,
+   "created": "2026-12-01",
+   "reason": "rotazione: riduce",
+   "stop": 0.0,
+   "risk_amt": 0.0,
+   "add": false
+  }
+ ],
  "trades": [],
  "fills": [
   {
@@ -122,23 +153,27 @@
   [
    "2026-11-30",
    48971.64
+  ],
+  [
+   "2026-12-01",
+   49238.97
   ]
  ],
  "last_price": {
-  "SPY": 732.9199829101562,
-  "QQQ": 658.1500244140625,
-  "IWM": 273.6000061035156,
-  "EFA": 100.43000030517578,
-  "EEM": 59.7599983215332,
-  "TLT": 81.51000213623047,
-  "IEF": 91.62999725341797,
-  "GLD": 332.1499938964844,
-  "DBC": 29.3700008392334,
-  "VNQ": 95.1500015258789
+  "SPY": 739.0499877929688,
+  "QQQ": 670.010009765625,
+  "IWM": 275.5199890136719,
+  "EFA": 101.0,
+  "EEM": 60.41999816894531,
+  "TLT": 79.87999725341797,
+  "IEF": 90.5199966430664,
+  "GLD": 330.6199951171875,
+  "DBC": 29.920000076293945,
+  "VNQ": 94.9800033569336
  },
  "peak_equity": 50000.0,
  "halted": false,
- "last_processed": "2026-11-30",
- "last_rebalance": "2026-11-13",
- "interest_earned": 23.351781047550688
+ "last_processed": "2026-12-01",
+ "last_rebalance": "2026-12-01",
+ "interest_earned": 24.748014416846253
 }
