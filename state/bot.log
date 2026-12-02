@@ -85,3 +85,8 @@
 2026-12-02 01:17:56,246 [INFO] Alpaca: pb-main-2026-12-01-SPY-SELL già gestito, salto
 2026-12-02 01:17:56,246 [INFO] Alpaca: pb-main-2026-12-01-DBC-BUY-add già inviato, salto
 2026-12-02 01:17:56,246 [INFO] Alpaca: posizioni allineate al simulatore
+2026-12-02 08:26:33,309 [INFO] Nessuna nuova barra chiusa da processare (ultima: 2026-12-01).
+2026-12-02 08:26:33,867 [INFO] Alpaca: pb-main-2026-12-01-EFA-SELL già gestito, salto
+2026-12-02 08:26:33,867 [INFO] Alpaca: pb-main-2026-12-01-SPY-SELL già gestito, salto
+2026-12-02 08:26:33,867 [INFO] Alpaca: pb-main-2026-12-01-DBC-BUY-add già inviato, salto
+2026-12-02 08:26:33,867 [INFO] Alpaca: posizioni allineate al simulatore
