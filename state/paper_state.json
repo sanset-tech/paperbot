@@ -1,5 +1,5 @@
 {
- "cash": 12115.140150527248,
+ "cash": 21797.384521730415,
  "commission_pct": 0.001,
  "commission_min": 1.0,
  "slippage_pct": 0.0005,
@@ -7,19 +7,11 @@
  "positions": {
   "DBC": {
    "ticker": "DBC",
-   "qty": 272.0,
-   "entry_price": 30.46522576332092,
+   "qty": 319.0,
+   "entry_price": 30.429847334081476,
    "entry_date": "2026-11-16",
    "stop": 0.0,
-   "entry_cost": 8.28654140762329
-  },
-  "EFA": {
-   "ticker": "EFA",
-   "qty": 95.0,
-   "entry_price": 103.77186122131347,
-   "entry_date": "2026-11-16",
-   "stop": 0.0,
-   "entry_cost": 9.858326816024778
+   "entry_cost": 9.70712129957199
   },
   "VNQ": {
    "ticker": "VNQ",
@@ -31,46 +23,38 @@
   },
   "SPY": {
    "ticker": "SPY",
-   "qty": 13.0,
+   "qty": 11.0,
    "entry_price": 750.0348031311034,
    "entry_date": "2026-11-16",
    "stop": 0.0,
-   "entry_cost": 9.750452440704345
+   "entry_cost": 8.250382834442139
   }
  },
- "pending": [
+ "pending": [],
+ "trades": [
   {
    "ticker": "EFA",
-   "side": "SELL",
+   "entry_date": "2026-11-16",
+   "exit_date": "2026-12-02",
    "qty": 95.0,
-   "created": "2026-12-01",
-   "reason": "rotazione: esce",
-   "stop": 0.0,
-   "risk_amt": 0.0,
-   "add": false
-  },
-  {
-   "ticker": "DBC",
-   "side": "BUY",
-   "qty": 47.0,
-   "created": "2026-12-01",
-   "reason": "rotazione: aumenta",
-   "stop": 0.0,
-   "risk_amt": 0.0,
-   "add": true
+   "entry": 103.7719,
+   "exit": 101.4493,
+   "pnl": -240.14,
+   "ret_pct": -2.44,
+   "reason": "rotazione: esce"
   },
   {
    "ticker": "SPY",
-   "side": "SELL",
+   "entry_date": "2026-11-16",
+   "exit_date": "2026-12-02",
    "qty": 2.0,
-   "created": "2026-12-01",
-   "reason": "rotazione: riduce",
-   "stop": 0.0,
-   "risk_amt": 0.0,
-   "add": false
+   "entry": 750.0348,
+   "exit": 737.581,
+   "pnl": -27.88,
+   "ret_pct": -1.86,
+   "reason": "rotazione: riduce"
   }
  ],
- "trades": [],
  "fills": [
   {
    "date": "2026-11-16",
@@ -107,6 +91,33 @@
    "price": 750.0348,
    "fee": 9.75,
    "reason": "rotazione: entra"
+  },
+  {
+   "date": "2026-12-02",
+   "ticker": "EFA",
+   "side": "SELL",
+   "qty": 95.0,
+   "price": 101.4493,
+   "fee": 9.64,
+   "reason": "rotazione: esce"
+  },
+  {
+   "date": "2026-12-02",
+   "ticker": "SPY",
+   "side": "SELL",
+   "qty": 2.0,
+   "price": 737.581,
+   "fee": 1.48,
+   "reason": "rotazione: riduce"
+  },
+  {
+   "date": "2026-12-02",
+   "ticker": "DBC",
+   "side": "BUY",
+   "qty": 47.0,
+   "price": 30.2251,
+   "fee": 1.42,
+   "reason": "rotazione: aumenta"
   }
  ],
  "equity_curve": [
@@ -157,23 +168,27 @@
   [
    "2026-12-01",
    49238.97
+  ],
+  [
+   "2026-12-02",
+   49386.9
   ]
  ],
  "last_price": {
-  "SPY": 739.0499877929688,
-  "QQQ": 670.010009765625,
-  "IWM": 275.5199890136719,
-  "EFA": 101.0,
-  "EEM": 60.41999816894531,
-  "TLT": 79.87999725341797,
-  "IEF": 90.5199966430664,
-  "GLD": 330.6199951171875,
-  "DBC": 29.920000076293945,
-  "VNQ": 94.9800033569336
+  "SPY": 738.8599853515625,
+  "QQQ": 666.260009765625,
+  "IWM": 276.9700012207031,
+  "EFA": 101.86000061035156,
+  "EEM": 59.959999084472656,
+  "TLT": 79.80000305175781,
+  "IEF": 90.41000366210938,
+  "GLD": 335.4100036621094,
+  "DBC": 30.200000762939453,
+  "VNQ": 95.41999816894531
  },
  "peak_equity": 50000.0,
  "halted": false,
- "last_processed": "2026-12-01",
+ "last_processed": "2026-12-02",
  "last_rebalance": "2026-12-01",
- "interest_earned": 24.748014416846253
+ "interest_earned": 27.264873883204498
 }

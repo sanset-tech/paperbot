@@ -1,18 +1,15 @@
-Ultimo giorno processato: 2026-12-01
-Equity: 49,238.97 | Cassa: 12,115.14 | Picco: 50,000.00 | Drawdown: 1.5%
-Interessi maturati sulla liquidità: 24.75
+Ultimo giorno processato: 2026-12-02
+Equity: 49,386.90 | Cassa: 21,797.38 | Picco: 50,000.00 | Drawdown: 1.2%
+Interessi maturati sulla liquidità: 27.26
 Ultimo ribilanciamento: 2026-12-01
 Bloccato (kill switch): no
 Posizioni:
-  DBC    qty    272.0 carico     30.47 ultimo     29.92 peso 16.5% P&L -1.8%
-  EFA    qty     95.0 carico    103.77 ultimo    101.00 peso 19.5% P&L -2.7%
-  VNQ    qty    103.0 carico     96.86 ultimo     94.98 peso 19.9% P&L -1.9%
-  SPY    qty     13.0 carico    750.03 ultimo    739.05 peso 19.5% P&L -1.5%
+  DBC    qty    319.0 carico     30.43 ultimo     30.20 peso 19.5% P&L -0.8%
+  VNQ    qty    103.0 carico     96.86 ultimo     95.42 peso 19.9% P&L -1.5%
+  SPY    qty     11.0 carico    750.03 ultimo    738.86 peso 16.5% P&L -1.5%
 Ordini per la prossima apertura:
-  SELL EFA x95.0 (rotazione: esce)
-  BUY DBC x47.0 (rotazione: aumenta)
-  SELL SPY x2.0 (rotazione: riduce)
-Alpaca: inviato SELL EFA x95 (pb-main-2026-12-01-EFA-SELL)
-Alpaca: inviato SELL SPY x2 (pb-main-2026-12-01-SPY-SELL)
-Alpaca: inviato BUY DBC x47 (pb-main-2026-12-01-DBC-BUY-add)
+  (nessuno)
+Alpaca: pb-main-2026-12-01-DBC-BUY-add ora filled
+Alpaca: pb-main-2026-12-01-EFA-SELL ora filled
+Alpaca: pb-main-2026-12-01-SPY-SELL ora filled
 Alpaca: posizioni allineate al simulatore

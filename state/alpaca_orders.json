@@ -57,43 +57,49 @@
    "prezzo_medio": 94.787184
   },
   "pb-main-2026-12-01-EFA-SELL": {
-   "stato": "inviato",
+   "stato": "eseguito",
    "id": "9583c985-13f4-4c5a-b1cc-dcb8f70b12ea",
-   "stato_alpaca": "accepted",
+   "stato_alpaca": "filled",
    "ticker": "EFA",
    "lato": "SELL",
    "qty": 95,
    "creato": "2026-12-01",
    "motivo": "rotazione: esce",
-   "aggiornato_utc": "2026-12-01 23:48:04"
+   "aggiornato_utc": "2026-12-02 23:58:17",
+   "qty_eseguita": 95.0,
+   "prezzo_medio": 101.505368
   },
   "pb-main-2026-12-01-SPY-SELL": {
-   "stato": "inviato",
+   "stato": "eseguito",
    "id": "3d7793a8-144e-4174-829a-591c70c48018",
-   "stato_alpaca": "accepted",
+   "stato_alpaca": "filled",
    "ticker": "SPY",
    "lato": "SELL",
    "qty": 2,
    "creato": "2026-12-01",
    "motivo": "rotazione: riduce",
-   "aggiornato_utc": "2026-12-01 23:48:04"
+   "aggiornato_utc": "2026-12-02 23:58:17",
+   "qty_eseguita": 2.0,
+   "prezzo_medio": 738.705
   },
   "pb-main-2026-12-01-DBC-BUY-add": {
-   "stato": "inviato",
+   "stato": "eseguito",
    "id": "6cfe69b3-725c-4517-915b-eff29d1d864a",
-   "stato_alpaca": "accepted",
+   "stato_alpaca": "filled",
    "ticker": "DBC",
    "lato": "BUY",
    "qty": 47,
    "creato": "2026-12-01",
    "motivo": "rotazione: aumenta",
    "stop": 0.0,
-   "aggiornato_utc": "2026-12-01 23:48:04"
+   "aggiornato_utc": "2026-12-02 23:58:17",
+   "qty_eseguita": 47.0,
+   "prezzo_medio": 30.249787
   }
  },
  "riconciliazione": {
-  "utc": "2026-12-02 08:26:33",
-  "ultimo_giorno_simulato": "2026-12-01",
+  "utc": "2026-12-02 23:58:17",
+  "ultimo_giorno_simulato": "2026-12-02",
   "differenze": {}
  },
  "allineamento": {

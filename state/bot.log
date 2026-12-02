@@ -90,3 +90,10 @@
 2026-12-02 08:26:33,867 [INFO] Alpaca: pb-main-2026-12-01-SPY-SELL già gestito, salto
 2026-12-02 08:26:33,867 [INFO] Alpaca: pb-main-2026-12-01-DBC-BUY-add già inviato, salto
 2026-12-02 08:26:33,867 [INFO] Alpaca: posizioni allineate al simulatore
+2026-12-02 23:58:16,798 [INFO] 2026-12-02 SELL EFA x95.0 @ 101.4493 (rotazione: esce)
+2026-12-02 23:58:16,798 [INFO] 2026-12-02 SELL SPY x2.0 @ 737.581 (rotazione: riduce)
+2026-12-02 23:58:16,798 [INFO] 2026-12-02 BUY DBC x47.0 @ 30.2251 (rotazione: aumenta)
+2026-12-02 23:58:17,385 [INFO] Alpaca: pb-main-2026-12-01-DBC-BUY-add ora filled
+2026-12-02 23:58:17,385 [INFO] Alpaca: pb-main-2026-12-01-EFA-SELL ora filled
+2026-12-02 23:58:17,385 [INFO] Alpaca: pb-main-2026-12-01-SPY-SELL ora filled
+2026-12-02 23:58:17,385 [INFO] Alpaca: posizioni allineate al simulatore
