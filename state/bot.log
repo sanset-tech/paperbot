@@ -97,3 +97,15 @@
 2026-12-02 23:58:17,385 [INFO] Alpaca: pb-main-2026-12-01-EFA-SELL ora filled
 2026-12-02 23:58:17,385 [INFO] Alpaca: pb-main-2026-12-01-SPY-SELL ora filled
 2026-12-02 23:58:17,385 [INFO] Alpaca: posizioni allineate al simulatore
+2026-12-03 01:36:53,732 [WARNING] SPY: scartate 1 barre non valide
+2026-12-03 01:36:53,922 [WARNING] QQQ: scartate 1 barre non valide
+2026-12-03 01:36:54,186 [WARNING] IWM: scartate 1 barre non valide
+2026-12-03 01:36:54,346 [WARNING] EFA: scartate 1 barre non valide
+2026-12-03 01:36:54,512 [WARNING] EEM: scartate 1 barre non valide
+2026-12-03 01:36:54,674 [WARNING] TLT: scartate 1 barre non valide
+2026-12-03 01:36:54,849 [WARNING] IEF: scartate 1 barre non valide
+2026-12-03 01:36:55,056 [WARNING] GLD: scartate 1 barre non valide
+2026-12-03 01:36:55,228 [WARNING] DBC: scartate 1 barre non valide
+2026-12-03 01:36:55,391 [WARNING] VNQ: scartate 1 barre non valide
+2026-12-03 01:36:55,597 [INFO] Nessuna nuova barra chiusa da processare (ultima: 2026-12-02).
+2026-12-03 01:36:55,998 [INFO] Alpaca: posizioni allineate al simulatore
