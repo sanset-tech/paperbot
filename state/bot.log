@@ -112,3 +112,15 @@
 2026-12-03 08:31:18,825 [INFO] Nessuna nuova barra chiusa da processare (ultima: 2026-12-02).
 2026-12-03 08:31:19,158 [INFO] Alpaca: posizioni allineate al simulatore
 2026-12-03 23:51:21,193 [INFO] Alpaca: posizioni allineate al simulatore
+2026-12-04 01:43:34,354 [WARNING] SPY: scartate 1 barre non valide
+2026-12-04 01:43:34,727 [WARNING] QQQ: scartate 1 barre non valide
+2026-12-04 01:43:35,011 [WARNING] IWM: scartate 1 barre non valide
+2026-12-04 01:43:35,281 [WARNING] EFA: scartate 1 barre non valide
+2026-12-04 01:43:35,624 [WARNING] EEM: scartate 1 barre non valide
+2026-12-04 01:43:35,904 [WARNING] TLT: scartate 1 barre non valide
+2026-12-04 01:43:36,172 [WARNING] IEF: scartate 1 barre non valide
+2026-12-04 01:43:36,396 [WARNING] GLD: scartate 1 barre non valide
+2026-12-04 01:43:36,655 [WARNING] DBC: scartate 1 barre non valide
+2026-12-04 01:43:36,921 [WARNING] VNQ: scartate 1 barre non valide
+2026-12-04 01:43:37,194 [INFO] Nessuna nuova barra chiusa da processare (ultima: 2026-12-03).
+2026-12-04 01:43:37,736 [INFO] Alpaca: posizioni allineate al simulatore
