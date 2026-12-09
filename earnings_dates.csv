@@ -1,0 +1,4 @@
+# Date delle trimestrali: il bot non compra né aumenta il ticker da 2 giorni di borsa prima a 1 dopo.
+# Una riga per trimestrale, formato ticker,AAAA-MM-GG. Inserire solo date CONFERMATE dalla società
+# (sezione Investor Relations) e aggiornarle a ogni trimestre. File vuoto = nessun blocco.
+ticker,date

@@ -3,6 +3,19 @@
 Ogni modifica automatica o manuale va annotata qui: data, area (tecnica / laboratorio / strategia),
 cosa è cambiato, perché (con i numeri) e come annullarla. Regole: vedi `regole/governance` nel Laboratorio.
 
+## 2026-12-09 — strategia (PROVA, branch `prova/ai-power`, non ancora su main)
+- **Cosa**: universo + PWR, ETN, GEV, NEE, CEG (energia per i data center AI). Nuovo `strategy.groups.ai_power`:
+  al massimo 2 titoli del gruppo insieme e 20% del capitale in tutto (l'eccesso resta in liquidità).
+  Nuovo `earnings_dates.csv` + `earnings_window`: niente acquisti/aumenti da 2 giorni di borsa prima a 1 dopo
+  la trimestrale (file vuoto = nessun blocco). Pesi già in base alla volatilità (inverse_vol), quindi GEV/CEG
+  entrano con pesi più piccoli di NEE. Il conto tattico resta solo SPY/QQQ/IWM: NEE non va in intraday.
+  2 test nuovi, 52 passano.
+- **Perché**: richiesta dell'utente dopo l'analisi dei 5 titoli; sono correlati tra loro, quindi vanno trattati
+  come un'unica scommessa.
+- **Attenzione al backtest**: i 5 titoli sono scelti oggi, dopo che sono saliti (distorsione da senno di poi);
+  GEV esiste solo da aprile 2024 e CEG da febbraio 2022. Contano soprattutto i periodi recenti e il paper trading.
+- **Annullare**: non fare il merge del branch, oppure `git revert`.
+
 ## 2026-11-28 — tecnica: prezzi di mercato fermi segnati come "vecchio"
 - **Cosa**: in `lab_data.py` ogni voce di `mercato_pre_apertura` ha due campi nuovi: `eta_ore` (ore trascorse
   dall'ultimo prezzo al momento dell'esecuzione) e `vecchio` (vero se il mercato tratta quasi 24 ore su 24 —

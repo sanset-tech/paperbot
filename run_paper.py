@@ -31,7 +31,7 @@ from bot import data as dmod
 from bot.alpaca_bridge import sync_account
 from bot.broker import PaperBroker
 from bot.config import load_config, resolve, tactical_cfg
-from bot.engine import Engine, load_blackout
+from bot.engine import Engine, load_blackout, load_earnings
 from run_backtest import make_broker
 
 log = logging.getLogger("paper")
@@ -152,7 +152,8 @@ def main():
         log.info("Nuovo portafoglio virtuale: %.2f %s", broker.cash, cfg["portfolio"]["currency"])
 
     cash_rate = dmod.load_cash_rate(cfg, start=start)
-    eng = Engine(cfg, data, broker, load_blackout(resolve(cfg, cfg["blackout_file"])), cash_rate)
+    eng = Engine(cfg, data, broker, load_blackout(resolve(cfg, cfg["blackout_file"])), cash_rate,
+                 load_earnings(resolve(cfg, cfg.get("earnings_file", "earnings_dates.csv"))))
     cal = eng.calendar()
     if first_run:
         todo = cal[-1:]  # si parte da oggi: niente replay del passato
@@ -195,7 +196,8 @@ def run_account(cfg, data, cash_rate, journal, prefix) -> str:
     if set(b.positions) - set(sub):
         log.error("Conto tattico: mancano dati di posizioni aperte, nessuna modifica.")
         return status(b)
-    eng = Engine(cfg, sub, b, load_blackout(resolve(cfg, cfg["blackout_file"])), cash_rate)
+    eng = Engine(cfg, sub, b, load_blackout(resolve(cfg, cfg["blackout_file"])), cash_rate,
+                 load_earnings(resolve(cfg, cfg.get("earnings_file", "earnings_dates.csv"))))
     cal = eng.calendar()
     todo = cal[-1:] if first else cal[cal > pd.Timestamp(b.last_processed)]
     nf, nt = len(b.fills), len(b.trades)

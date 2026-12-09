@@ -9,7 +9,12 @@
     "IEF",
     "GLD",
     "DBC",
-    "VNQ"
+    "VNQ",
+    "PWR",
+    "ETN",
+    "GEV",
+    "NEE",
+    "CEG"
   ],
   "data": {
     "source": "yfinance",
@@ -48,7 +53,21 @@
     "atr_period": 20,
     "initial_stop_atr": 2.5,
     "trailing_stop_atr": 3.0,
-    "momentum_lookback": 126
+    "momentum_lookback": 126,
+    "groups": {
+      "ai_power": {
+        "_nota": "titoli correlati (energia per i data center): al massimo 2 insieme e 20% del capitale",
+        "tickers": [
+          "PWR",
+          "ETN",
+          "GEV",
+          "NEE",
+          "CEG"
+        ],
+        "max_positions": 2,
+        "max_weight": 0.2
+      }
+    }
   },
   "risk": {
     "risk_per_trade": 0.01,
@@ -60,6 +79,11 @@
     "drawdown_kill_at": 0.25
   },
   "blackout_file": "blackout_dates.csv",
+  "earnings_file": "earnings_dates.csv",
+  "earnings_window": {
+    "days_before": 2,
+    "days_after": 1
+  },
   "state_file": "state/paper_state.json",
   "journal_dir": "state",
   "process_today_after_hour_rome": 23,

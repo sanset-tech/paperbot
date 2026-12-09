@@ -92,8 +92,21 @@ class RotationStrategy:
 
     def target_weights(self, rows: dict) -> dict[str, float]:
         p = self.p
-        cands = sorted(((t, r) for t, r in rows.items() if self.eligible(r)),
-                       key=lambda x: float(x[1]["score"]), reverse=True)[: p["top_n"]]
+        ranked = sorted(((t, r) for t, r in rows.items() if self.eligible(r)),
+                        key=lambda x: float(x[1]["score"]), reverse=True)
+        groups = p.get("groups", {})
+        member = {t: g for g, gp in groups.items() for t in gp["tickers"]}
+        count: dict[str, int] = {}
+        cands = []
+        for t, r in ranked:  # tetto di posizioni per gruppo: i titoli correlati non riempiono il portafoglio
+            g = member.get(t)
+            if g and count.get(g, 0) >= groups[g].get("max_positions", p["top_n"]):
+                continue
+            if g:
+                count[g] = count.get(g, 0) + 1
+            cands.append((t, r))
+            if len(cands) == p["top_n"]:
+                break
         if not cands:
             return {}
         slot = 1.0 / p["top_n"]
@@ -101,8 +114,17 @@ class RotationStrategy:
             inv = {t: 1 / float(r["vol"]) for t, r in cands}
             tot = sum(inv.values())
             budget = slot * len(cands)  # gli slot vuoti restano in liquidità
-            return {t: budget * v / tot for t, v in inv.items()}
-        return {t: slot for t, _ in cands}
+            return self._cap_groups({t: budget * v / tot for t, v in inv.items()})
+        return self._cap_groups({t: slot for t, _ in cands})
+
+    def _cap_groups(self, w: dict[str, float]) -> dict[str, float]:
+        """Peso massimo per gruppo: se lo supera, i suoi titoli scalano in proporzione e il resto va in liquidità."""
+        for gp in self.p.get("groups", {}).values():
+            cap = gp.get("max_weight")
+            tot = sum(v for t, v in w.items() if t in gp["tickers"])
+            if cap is not None and tot > cap:
+                w = {t: (v * cap / tot if t in gp["tickers"] else v) for t, v in w.items()}
+        return w
 
 
 def rsi(close: pd.Series, n: int) -> pd.Series:

@@ -15,7 +15,7 @@ import pandas as pd
 from bot import data as dmod
 from bot.broker import PaperBroker
 from bot.config import load_config, resolve, tactical_cfg
-from bot.engine import Engine, load_blackout
+from bot.engine import Engine, load_blackout, load_earnings
 from bot.metrics import buy_and_hold, equity_series, summary
 
 
@@ -28,7 +28,8 @@ def make_broker(cfg) -> PaperBroker:
 
 
 def run(cfg, data, start=None, end=None, cash_rate=None):
-    eng = Engine(cfg, data, make_broker(cfg), load_blackout(resolve(cfg, cfg["blackout_file"])), cash_rate)
+    eng = Engine(cfg, data, make_broker(cfg), load_blackout(resolve(cfg, cfg["blackout_file"])), cash_rate,
+                 load_earnings(resolve(cfg, cfg.get("earnings_file", "earnings_dates.csv"))))
     cal = eng.calendar()
     first_ok = cal[min(eng.strategy.warmup, len(cal) - 1)]
     cal = cal[cal >= max(first_ok, pd.Timestamp(start) if start else first_ok)]

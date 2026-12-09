@@ -23,9 +23,21 @@ def load_blackout(path: Path) -> set[str]:
     return set(pd.to_datetime(df.iloc[:, 0]).dt.strftime("%Y-%m-%d"))
 
 
+def load_earnings(path: Path) -> dict[str, list[pd.Timestamp]]:
+    """Date delle trimestrali per ticker (colonne ticker,date). File assente o vuoto = nessun blocco."""
+    if not path.exists():
+        return {}
+    df = pd.read_csv(path, comment="#")
+    out: dict[str, list[pd.Timestamp]] = {}
+    for t, d in zip(df["ticker"], pd.to_datetime(df["date"])):
+        out.setdefault(str(t).strip().upper(), []).append(d.normalize())
+    return out
+
+
 class Engine:
     def __init__(self, cfg: dict, data: dict[str, pd.DataFrame], broker: PaperBroker,
-                 blackout: set[str] | None = None, cash_rate: pd.Series | None = None):
+                 blackout: set[str] | None = None, cash_rate: pd.Series | None = None,
+                 earnings: dict[str, list[pd.Timestamp]] | None = None):
         self.cfg = cfg
         self.kind = cfg["strategy"].get("type", "breakout")
         self.strategy = {"rotation": RotationStrategy, "tactical": TacticalStrategy}.get(self.kind, TrendStrategy)(cfg["strategy"])
@@ -35,6 +47,17 @@ class Engine:
         self.data = {t: self.strategy.prepare(df) for t, df in data.items()}
         self.broker = broker
         self.blackout = blackout or set()
+        self.earnings = earnings or {}
+        self._bday_cal = us_bday()
+
+    def in_earnings_window(self, ticker: str, date: pd.Timestamp) -> bool:
+        """Vero da N giorni di borsa prima a M giorni dopo una trimestrale del ticker."""
+        if ticker not in self.earnings:
+            return False
+        e = self.cfg.get("earnings_window", {})
+        before, after = e.get("days_before", 2), e.get("days_after", 1)
+        d = pd.Timestamp(date).normalize()
+        return any(ed - before * self._bday_cal <= d <= ed + after * self._bday_cal for ed in self.earnings[ticker])
 
     def calendar(self) -> pd.DatetimeIndex:
         return pd.DatetimeIndex(sorted(set().union(*[df.index for df in self.data.values()])))
@@ -158,6 +181,9 @@ class Engine:
                 why = "rotazione: esce" if tgt == 0 else "rotazione: riduce"
                 b.submit(Order(t, "SELL", -delta, ds, why))
             else:
+                if self.in_earnings_window(t, date):
+                    log.info("%s: %s vicino alla trimestrale, nessun acquisto", ds, t)
+                    continue
                 why = "rotazione: entra" if cur == 0 else "rotazione: aumenta"
                 b.submit(Order(t, "BUY", delta, ds, why, add=cur > 0))
         b.last_rebalance = ds

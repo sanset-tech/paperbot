@@ -256,3 +256,27 @@ def test_prezzo_di_mercato_fermo_segnato_vecchio():
     assert quote_age("ES=F", pd.Timestamp("2026-11-27 08:15", tz="America/New_York"), now) == (0.2, False)
     # Nikkei chiuso da ore è normale, non è un dato fermo
     assert quote_age("^N225", pd.Timestamp("2026-11-27 15:15", tz="Asia/Tokyo"), now)[1] is False
+
+
+def _rows(scores):
+    return {t: pd.Series({"Close": 10.0, "sma_trend": 5.0, "score": s, "vol": 0.2}) for t, s in scores.items()}
+
+
+def test_gruppo_correlato_max_posizioni_e_peso():
+    from bot.strategy import RotationStrategy
+    p = dict(CFG["strategy"], top_n=5, weighting="equal",
+             groups={"g": {"tickers": ["A", "B", "C"], "max_positions": 2, "max_weight": 0.2}})
+    w = RotationStrategy(p).target_weights(_rows({"A": .9, "B": .8, "C": .7, "X": .5, "Y": .4}))
+    assert "C" not in w and set(w) == {"A", "B", "X", "Y"}   # il terzo del gruppo lascia il posto
+    assert w["A"] + w["B"] == pytest.approx(0.2)            # tetto di peso del gruppo
+    assert w["X"] == pytest.approx(0.2)                     # gli altri non cambiano
+
+
+def test_nessun_acquisto_vicino_alla_trimestrale():
+    cfg = copy.deepcopy(CFG)
+    eng = Engine(cfg, {}, broker(), earnings={"GEV": [pd.Timestamp("2027-01-28")]})
+    assert eng.in_earnings_window("GEV", pd.Timestamp("2027-01-26"))
+    assert eng.in_earnings_window("GEV", pd.Timestamp("2027-01-29"))
+    assert not eng.in_earnings_window("GEV", pd.Timestamp("2027-01-25"))
+    assert not eng.in_earnings_window("GEV", pd.Timestamp("2027-02-01"))
+    assert not eng.in_earnings_window("NEE", pd.Timestamp("2027-01-28"))
