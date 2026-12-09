@@ -1,12 +1,12 @@
-Ultimo giorno processato: 2026-12-08
-Equity: 49,084.55 | Cassa: 21,812.54 | Picco: 50,000.00 | Drawdown: 1.8%
-Interessi maturati sulla liquidità: 42.42
+Ultimo giorno processato: 2026-12-09
+Equity: 49,188.04 | Cassa: 21,815.08 | Picco: 50,000.00 | Drawdown: 1.6%
+Interessi maturati sulla liquidità: 44.96
 Ultimo ribilanciamento: 2026-12-01
 Bloccato (kill switch): no
 Posizioni:
-  DBC    qty    319.0 carico     30.43 ultimo     29.54 peso 19.2% P&L -2.9%
-  VNQ    qty    103.0 carico     96.86 ultimo     95.93 peso 20.1% P&L -1.0%
-  SPY    qty     11.0 carico    750.03 ultimo    724.36 peso 16.2% P&L -3.4%
+  DBC    qty    319.0 carico     30.43 ultimo     29.73 peso 19.3% P&L -2.3%
+  VNQ    qty    103.0 carico     96.86 ultimo     96.28 peso 20.2% P&L -0.6%
+  SPY    qty     11.0 carico    750.03 ultimo    724.75 peso 16.2% P&L -3.4%
 Ordini per la prossima apertura:
   (nessuno)
 Alpaca: posizioni allineate al simulatore
