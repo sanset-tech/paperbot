@@ -3,6 +3,20 @@
 Ogni modifica automatica o manuale va annotata qui: data, area (tecnica / laboratorio / strategia),
 cosa è cambiato, perché (con i numeri) e come annullarla. Regole: vedi `regole/governance` nel Laboratorio.
 
+## 2026-12-11 — tecnica: sveglia di Paperbot dai prezzi in diretta
+- **Cosa**: nuovo `scripts/sveglia_bot.py`, chiamato all'inizio di ogni esecuzione di `quotes.yml` (passo
+  con `continue-on-error`, non può bloccare i prezzi; permesso `actions: write` aggiunto). Se dopo l'ultima
+  chiusura lun-ven (22:30 UTC) non esiste nessuna esecuzione di Paperbot, la avvia con `workflow_dispatch`
+  (azione `esegui`). Nessun cambiamento al bot, alla strategia o allo stato. 5 test nuovi
+  (`tests/test_sveglia_bot.py`, orari reali del guasto), 55 test passano.
+- **Perché**: dalle 07:57 UTC del 10/12 GitHub non ha creato nessuna esecuzione programmata per ~20 ore:
+  saltati i giri di Paperbot delle 22:07 e 23:41 del 10/12 e delle 06:07 dell'11/12 (bot fermo al 09/12,
+  recuperato a mano alle 07:39 UTC). Gli eventi di 'Prezzi in diretta' sono ripartiti prima (03:41, 05:44,
+  06:33 UTC) e ogni giorno sono ~40 contro 3: con la sveglia il bot sarebbe ripartito alle 03:41.
+  Limite: se GitHub non crea nessuna esecuzione di nessun workflow, la sveglia non può partire.
+  Un giro in più è innocuo (solo barre chiuse, niente ordini Alpaca a mercato aperto, nei festivi "Nessuna nuova barra").
+- **Annullare**: `git revert` di questo commit.
+
 ## 2026-11-28 — tecnica: prezzi di mercato fermi segnati come "vecchio"
 - **Cosa**: in `lab_data.py` ogni voce di `mercato_pre_apertura` ha due campi nuovi: `eta_ore` (ore trascorse
   dall'ultimo prezzo al momento dell'esecuzione) e `vecchio` (vero se il mercato tratta quasi 24 ore su 24 —

@@ -23,6 +23,7 @@ on:
 
 permissions:
   contents: write
+  actions: write  # per la sveglia di Paperbot (workflow_dispatch)
 
 # Gruppo proprio (prima era 'paperbot', condiviso col bot: un ciclo di ore avrebbe bloccato il bot).
 # I cicli non si sovrappongono tra loro; i giri di riserva hanno un gruppo unico e non restano in coda.
@@ -46,6 +47,14 @@ jobs:
 
       - name: Installa dipendenze
         run: pip install pandas numpy yfinance
+
+      # Diagnosi 11/12: GitHub ha saltato tutti i giri di Paperbot per ~20 ore, mentre i prezzi sono
+      # ripartiti prima. Se dopo l'ultima chiusura (22:30 UTC) Paperbot non è mai partito, lo avvia.
+      - name: Sveglia Paperbot se GitHub ha saltato i suoi giri
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/sveglia_bot.py
 
       - name: Prezzi e candele (ciclo o giro singolo) e pubblicazione
         run: |
