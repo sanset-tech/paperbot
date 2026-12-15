@@ -3,6 +3,19 @@
 Ogni modifica automatica o manuale va annotata qui: data, area (tecnica / laboratorio / strategia),
 cosa è cambiato, perché (con i numeri) e come annullarla. Regole: vedi `regole/governance` nel Laboratorio.
 
+## 2026-12-15 — tecnica: Paperbot registra anche le candele chiuse del laboratorio
+- **Cosa**: in `paperbot.yml` nuovo passo `python lab_data.py` dopo il bot (`continue-on-error`, saltato solo
+  con l'azione `backtest`); `docs/lab_data.json` finisce nello stesso commit dello stato. Nessun cambiamento
+  al bot, alla strategia, ai filtri o allo stato. Nuovo test `tests/test_workflow_paperbot.py` (fallisce sul
+  workflow vecchio), 57 test passano.
+- **Perché**: dalle 21:58 UTC di sabato 12/12 GitHub non ha creato nessuna esecuzione programmata (0 di
+  Paperbot, 0 di 'Prezzi in diretta' lunedì 14/12, su ~44 previste). Lunedì i prezzi sono girati solo con un
+  avvio manuale 17:18→21:03 UTC, finito prima delle 21:15 (16:15 New York), quindi la candela del 14/12 non è
+  mai stata scritta: `ultima_candela_chiusa` ferma all'11/12 mentre il bot (avvio manuale 23:09) era già al
+  14/12. Paperbot gira sempre dopo la chiusura: con questo passo la candela entra a ogni giro del bot, anche
+  quando i cicli prezzi non partono (proposta già nella diagnostica del 13/12).
+- **Annullare**: `git revert` di questo commit.
+
 ## 2026-12-11 — tecnica: sveglia di Paperbot dai prezzi in diretta
 - **Cosa**: nuovo `scripts/sveglia_bot.py`, chiamato all'inizio di ogni esecuzione di `quotes.yml` (passo
   con `continue-on-error`, non può bloccare i prezzi; permesso `actions: write` aggiunto). Se dopo l'ultima

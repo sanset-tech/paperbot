@@ -98,6 +98,14 @@ jobs:
           ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
         run: python run_paper.py
 
+      # Diagnosi 15/12: lo scheduler di GitHub non ha consegnato nessun ciclo prezzi il 14/12 (solo un
+      # avvio manuale fino alle 21:03 UTC, prima della chiusura delle 21:15): lab_data.json è rimasto
+      # con ultima_candela_chiusa 11/12. Paperbot gira dopo la chiusura, quindi registra anche le candele.
+      - name: Candele chiuse del laboratorio (lab_data.json)
+        if: github.event.inputs.azione != 'backtest'
+        continue-on-error: true
+        run: python lab_data.py
+
       - name: Aggiorna dashboard
         run: python make_dashboard.py
 
