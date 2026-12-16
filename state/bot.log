@@ -199,3 +199,4 @@
 2026-12-16 10:18:27,902 [WARNING] VNQ: scartate 1 barre non valide
 2026-12-16 10:18:28,053 [INFO] Nessuna nuova barra chiusa da processare (ultima: 2026-12-14).
 2026-12-16 10:18:28,725 [INFO] Alpaca: posizioni allineate al simulatore
+2026-12-16 15:29:09,259 [INFO] Alpaca: mercato aperto, ordini non inviati (eseguirebbero a prezzi diversi dall'apertura simulata); riprovo alla prossima esecuzione
