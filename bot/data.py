@@ -37,6 +37,53 @@ def clean(df: pd.DataFrame, ticker: str) -> pd.DataFrame:
     return df
 
 
+def adjust(raw: pd.DataFrame, ticker: str, recent: pd.DataFrame | None = None) -> pd.DataFrame:
+    """Rettifica per split e dividendi partendo da prezzi NON rettificati + 'Adj Close'.
+
+    Yahoo a volte lascia vuoto (NaN) l'Adj Close o l'OHLC dell'ultima barra di una
+    serie lunga, anche quando la stessa barra in una richiesta breve è completa
+    (16/12/2026: barra del 15/12 scartata su tutti i 10 ETF con auto_adjust=True,
+    mentre lab_data.py, che chiede 10 giorni non rettificati, l'aveva intera).
+    - le barre con OHLC vuoto si riempiono con quelle di `recent` (richiesta breve), se ci sono;
+    - il fattore di rettifica mancante si prende dalla barra precedente (cambia solo nei
+      giorni di stacco dividendo: l'errore possibile è di una sola barra, poi Yahoo la corregge).
+    """
+    df = raw.copy()
+    df.index = pd.to_datetime(df.index)
+    if df.index.tz is not None:
+        df.index = df.index.tz_localize(None)
+    df.index = df.index.normalize()
+    df = df[~df.index.duplicated(keep="last")].sort_index()
+    px = ["Open", "High", "Low", "Close"]
+    if recent is not None and not recent.empty:
+        rec = recent.copy()
+        rec.index = pd.to_datetime(rec.index)
+        if rec.index.tz is not None:
+            rec.index = rec.index.tz_localize(None)
+        rec.index = rec.index.normalize()
+        rec = rec[~rec.index.duplicated(keep="last")]
+        holes = df.index[df[px].isna().any(axis=1) | df[px].le(0).any(axis=1)]
+        fill = [d for d in holes if d in rec.index and rec.loc[d, px].notna().all() and (rec.loc[d, px] > 0).all()]
+        for d in fill:
+            for c in px + ["Volume", "Adj Close"]:
+                if c in rec.columns:
+                    df.loc[d, c] = rec.loc[d, c]
+        if fill:
+            log.warning("%s: barre incomplete completate dalla richiesta breve: %s",
+                        ticker, ", ".join(str(d.date()) for d in fill))
+    if "Adj Close" not in df.columns:
+        return df[COLS]
+    factor = df["Adj Close"] / df["Close"]
+    miss = factor.isna() & df["Close"].notna()
+    if miss.any():
+        log.warning("%s: Adj Close mancante su %d barre (ultima %s), uso il fattore precedente",
+                    ticker, int(miss.sum()), df.index[miss][-1].date())
+    factor = factor.ffill().fillna(1.0)
+    for c in px:
+        df[c] = df[c] * factor
+    return df[COLS]
+
+
 def load_yfinance(tickers, start, end=None) -> dict[str, pd.DataFrame]:
     try:
         import yfinance as yf
@@ -44,11 +91,18 @@ def load_yfinance(tickers, start, end=None) -> dict[str, pd.DataFrame]:
         raise RuntimeError("yfinance non installato: pip install yfinance") from e
     out = {}
     for t in tickers:
-        raw = yf.Ticker(t).history(start=start, end=end, auto_adjust=True, actions=False)
+        tk = yf.Ticker(t)
+        raw = tk.history(start=start, end=end, auto_adjust=False, actions=False)
         if raw is None or raw.empty:
             log.error("%s: nessun dato da yfinance, escluso", t)
             continue
-        out[t] = clean(raw, t)
+        recent = None
+        if end is None:
+            try:
+                recent = tk.history(period="10d", interval="1d", auto_adjust=False, actions=False)
+            except Exception as e:  # la richiesta breve è solo un rinforzo
+                log.warning("%s: richiesta breve fallita (%s)", t, e)
+        out[t] = clean(adjust(raw, t, recent), t)
     return out
 
 

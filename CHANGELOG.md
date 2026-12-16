@@ -3,6 +3,19 @@
 Ogni modifica automatica o manuale va annotata qui: data, area (tecnica / laboratorio / strategia),
 cosa è cambiato, perché (con i numeri) e come annullarla. Regole: vedi `regole/governance` nel Laboratorio.
 
+## 2026-12-16 — tecnica: il bot non scarta più l'ultima barra quando Yahoo la manda incompleta
+- **Cosa**: `bot/data.py` scarica i prezzi NON rettificati (`auto_adjust=False`) e li rettifica da sé con
+  `Adj Close / Close` (stesso calcolo di yfinance). Se manca l'`Adj Close` di una barra usa il fattore della
+  barra precedente; se una barra ha OHLC vuoto la completa con una richiesta breve di 10 giorni (quella che
+  usa già `lab_data.py`). Ogni intervento finisce nel log come WARNING. Strategia, stato, costi e stop
+  invariati. 2 test nuovi in `tests/test_core.py`, 58 test passano.
+- **Perché**: i giri Paperbot del 16/12 (02:12, 09:48, 10:18 UTC, tutti "success") scrivevano "scartate 1
+  barre non valide" su tutti i 10 ETF e "Nessuna nuova barra chiusa (ultima: 2026-12-14)": la seduta del 15/12
+  non è stata processata, mentre `lab_data.py` (richiesta breve non rettificata) aveva la candela 15/12
+  completa. Il giro del 14/12 23:09 non aveva l'avviso. Causa esatta (Adj Close o OHLC vuoti) non
+  riproducibile da qui: la correzione copre entrambi i casi e il log del prossimo giro dirà quale.
+- **Annullare**: `git revert` di questo commit.
+
 ## 2026-12-15 — tecnica: Paperbot registra anche le candele chiuse del laboratorio
 - **Cosa**: in `paperbot.yml` nuovo passo `python lab_data.py` dopo il bot (`continue-on-error`, saltato solo
   con l'azione `backtest`); `docs/lab_data.json` finisce nello stesso commit dello stato. Nessun cambiamento

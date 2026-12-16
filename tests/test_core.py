@@ -256,3 +256,35 @@ def test_prezzo_di_mercato_fermo_segnato_vecchio():
     assert quote_age("ES=F", pd.Timestamp("2026-11-27 08:15", tz="America/New_York"), now) == (0.2, False)
     # Nikkei chiuso da ore è normale, non è un dato fermo
     assert quote_age("^N225", pd.Timestamp("2026-11-27 15:15", tz="Asia/Tokyo"), now)[1] is False
+
+
+def _yahoo(rows):
+    idx = pd.to_datetime([r[0] for r in rows]).tz_localize("America/New_York")
+    return pd.DataFrame([r[1:] for r in rows], index=idx,
+                        columns=["Open", "High", "Low", "Close", "Adj Close", "Volume"])
+
+
+def test_rettifica_ultima_barra_senza_adj_close():
+    # caso del 16/12/2026: la barra del 15/12 arrivava con Adj Close vuoto e veniva scartata
+    nan = float("nan")
+    raw = _yahoo([("2026-12-11", 100, 101, 99, 100, 99.0, 1e6),
+                  ("2026-12-14", 100, 102, 98, 101, 99.99, 1e6),
+                  ("2026-12-15", 101, 103, 100, 102, nan, 1e6)])
+    df = dmod.clean(dmod.adjust(raw, "SPY"), "SPY")
+    assert list(df.index.strftime("%Y-%m-%d")) == ["2026-12-11", "2026-12-14", "2026-12-15"]
+    assert df.loc["2026-12-15", "Close"] == pytest.approx(102 * 0.99)
+    assert df.loc["2026-12-15", "Open"] == pytest.approx(101 * 0.99)
+    # stessa rettifica di auto_adjust=True sulle barre complete
+    assert df.loc["2026-12-11", "Low"] == pytest.approx(99 * 0.99)
+
+
+def test_barra_vuota_completata_dalla_richiesta_breve():
+    nan = float("nan")
+    raw = _yahoo([("2026-12-14", 100, 102, 98, 101, 101, 1e6),
+                  ("2026-12-15", nan, nan, nan, nan, nan, nan)])
+    recent = _yahoo([("2026-12-14", 100, 102, 98, 101, 101, 1e6),
+                     ("2026-12-15", 101, 103, 100, 102, 102, 2e6)])
+    df = dmod.clean(dmod.adjust(raw, "QQQ", recent), "QQQ")
+    assert df.loc["2026-12-15", "Close"] == pytest.approx(102)
+    # senza richiesta breve la barra vuota resta scartata (comportamento di prima)
+    assert "2026-12-15" not in dmod.clean(dmod.adjust(raw, "QQQ"), "QQQ").index.strftime("%Y-%m-%d")
