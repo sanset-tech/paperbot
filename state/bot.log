@@ -203,3 +203,15 @@
 2026-12-16 17:03:14,447 [INFO] Nessuna nuova barra chiusa da processare (ultima: 2026-12-15).
 2026-12-16 17:03:14,751 [INFO] Alpaca: mercato aperto, ordini non inviati (eseguirebbero a prezzi diversi dall'apertura simulata); riprovo alla prossima esecuzione
 2026-12-16 22:51:50,762 [INFO] Alpaca: posizioni allineate al simulatore
+2026-12-17 02:18:26,835 [WARNING] SPY: scartate 1 barre non valide
+2026-12-17 02:18:27,042 [WARNING] QQQ: scartate 1 barre non valide
+2026-12-17 02:18:27,252 [WARNING] IWM: scartate 1 barre non valide
+2026-12-17 02:18:27,468 [WARNING] EFA: scartate 1 barre non valide
+2026-12-17 02:18:27,663 [WARNING] EEM: scartate 1 barre non valide
+2026-12-17 02:18:27,918 [WARNING] TLT: scartate 1 barre non valide
+2026-12-17 02:18:28,144 [WARNING] IEF: scartate 1 barre non valide
+2026-12-17 02:18:28,317 [WARNING] GLD: scartate 1 barre non valide
+2026-12-17 02:18:28,502 [WARNING] DBC: scartate 1 barre non valide
+2026-12-17 02:18:28,698 [WARNING] VNQ: scartate 1 barre non valide
+2026-12-17 02:18:28,878 [INFO] Nessuna nuova barra chiusa da processare (ultima: 2026-12-16).
+2026-12-17 02:18:29,222 [INFO] Alpaca: posizioni allineate al simulatore
