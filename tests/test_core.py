@@ -322,3 +322,16 @@ def test_variazione_futures_stesso_contratto_dopo_rollover():
     m_lun = pd.DataFrame({"Close": [7390.0]}, index=pd.to_datetime(["2026-12-21 07:30"]).tz_localize(ny))
     v = variazione_futures(g, m_lun)
     assert v["riferimento_seduta"] == "2026-12-18" and v["variazione_pct"] == 0.24
+
+
+def test_contratti_petrolio_e_oro():
+    from lab_data import contratto_petrolio, contratto_oro, contratto_per
+    # WTI gennaio 2027 scade il 22/12/2026 (3 gg lavorativi prima di ven 25/12): dal 15/12 si usa febbraio
+    assert contratto_petrolio("2026-12-10") == "CLF27.NYM"
+    assert contratto_petrolio("2026-12-19") == "CLG27.NYM"
+    assert contratto_petrolio("2027-01-05") == "CLG27.NYM"
+    # oro: dicembre ha il primo avviso il 30/11, quindi a dicembre si usa febbraio
+    assert contratto_oro("2026-11-10") == "GCZ26.CMX"
+    assert contratto_oro("2026-12-19") == "GCG27.CMX"
+    assert contratto_oro("2027-01-27") == "GCJ27.CMX"
+    assert contratto_per("ES=F", "2026-12-19") == "ESH27.CME" and contratto_per("^VIX", "2026-12-19") is None
