@@ -63,6 +63,56 @@ def quote_age(ticker: str, ts: pd.Timestamp, now: pd.Timestamp) -> tuple[float, 
     return round(age, 1), bool(ticker in CONTINUI and age > MAX_ETA_ORE)
 
 
+# Futures su indici: Yahoo cambia contratto in ES=F/NQ=F/RTY=F in momenti diversi per la serie giornaliera e per
+# quella a 15 minuti (dicembre 2026: 15 min già su marzo dal 14/12, giornaliera su dicembre fino al 18/12), quindi
+# "ultimo" e riferimento venivano da contratti diversi (+0,9 punti di variazione finta). Per questi si usa il
+# contratto esplicito (es. ESH27.CME), lo stesso per ultimo e riferimento, scelto con la regola di rollover CME.
+FUTURES_TRIMESTRALI = {"ES=F": "ES", "NQ=F": "NQ", "RTY=F": "RTY"}
+MESI_TRIMESTRALI = {3: "H", 6: "M", 9: "U", 12: "Z"}
+
+
+def terzo_venerdi(anno: int, mese: int) -> pd.Timestamp:
+    primo = pd.Timestamp(anno, mese, 1)
+    return primo + pd.Timedelta(days=(4 - primo.weekday()) % 7 + 14)
+
+
+def contratto_attivo(radice: str, oggi) -> str:
+    """Contratto trimestrale principale: si passa al successivo dal giorno di rollover CME, 8 giorni prima
+    della scadenza (terzo venerdì di marzo, giugno, settembre, dicembre)."""
+    oggi = pd.Timestamp(oggi).normalize()
+    anno, mese = oggi.year, oggi.month
+    while True:
+        m = next((x for x in sorted(MESI_TRIMESTRALI) if x >= mese), None)
+        if m is None:
+            anno, mese = anno + 1, 1
+            continue
+        if oggi < terzo_venerdi(anno, m) - pd.Timedelta(days=8):
+            return f"{radice}{MESI_TRIMESTRALI[m]}{anno % 100:02d}.CME"
+        anno, mese = (anno, m + 1) if m < 12 else (anno + 1, 1)
+
+
+def seduta_futures(ts: pd.Timestamp):
+    """Data della seduta CME a cui appartiene una barra: Globex va dalle 18:00 alle 17:00 ET del giorno dopo."""
+    if ts.tzinfo is None:
+        ts = ts.tz_localize("UTC")
+    return (ts.tz_convert("America/New_York") + pd.Timedelta(hours=7)).date()
+
+
+def variazione_futures(d: pd.DataFrame, m: pd.DataFrame):
+    """Ultimo prezzo (barra 15 min più recente) e riferimento = settlement della seduta precedente
+    (Close giornaliero dello STESSO contratto, riga con data < seduta dell'ultimo prezzo)."""
+    if m is None or m.empty or d is None or d.empty:
+        return None
+    ts = m.index[-1]
+    seduta = seduta_futures(ts)
+    prima = d[[ix.date() < seduta for ix in d.index]]
+    if prima.empty:
+        return None
+    last, ref = float(m["Close"].iloc[-1]), float(prima["Close"].iloc[-1])
+    return {"ultimo": round(last, 3), "variazione_pct": round(100 * (last / ref - 1), 2),
+            "riferimento": round(ref, 3), "riferimento_seduta": prima.index[-1].strftime("%Y-%m-%d"), "ts": ts}
+
+
 def market_snapshot() -> dict:
     """Variazione di ogni mercato rispetto alla sua ultima chiusura, al momento dell'esecuzione."""
     import yfinance as yf
@@ -90,6 +140,24 @@ def market_snapshot() -> dict:
         eta, vecchio = quote_age(t, m.index[-1] if m is not None and not m.empty else day,
                                  pd.Timestamp.now(tz="UTC"))
         out[t]["eta_ore"], out[t]["vecchio"] = eta, vecchio
+        if t in FUTURES_TRIMESTRALI:
+            # stesso contratto per ultimo e riferimento; se non riesce resta il calcolo generico, segnalato
+            c = contratto_attivo(FUTURES_TRIMESTRALI[t], pd.Timestamp.now(tz="America/New_York").tz_localize(None))
+            v = None
+            try:
+                v = variazione_futures(
+                    yf.Ticker(c).history(period="10d", interval="1d", auto_adjust=False).dropna(subset=["Close"]),
+                    yf.Ticker(c).history(period="5d", interval="15m", auto_adjust=False).dropna(subset=["Close"]))
+            except Exception as e:
+                print("errore", c, e)
+            if v:
+                out[t].update({"ultimo": v["ultimo"], "variazione_pct": v["variazione_pct"], "contratto": c,
+                               "riferimento": v["riferimento"], "riferimento_seduta": v["riferimento_seduta"],
+                               "ora": v["ts"].strftime("%Y-%m-%d %H:%M %Z")})
+                out[t]["eta_ore"], out[t]["vecchio"] = quote_age(t, v["ts"], pd.Timestamp.now(tz="UTC"))
+            else:
+                out[t]["contratto"] = None
+                out[t]["contratto_non_verificato"] = True
         if t == "^VIX":
             out[t]["variazione_5g_pct"] = round(100 * (float(d["Close"].iloc[-1]) / float(d["Close"].iloc[-6]) - 1), 2) if len(d) >= 6 else None
     return out
