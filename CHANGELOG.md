@@ -3,6 +3,23 @@
 Ogni modifica automatica o manuale va annotata qui: data, area (tecnica / laboratorio / strategia),
 cosa è cambiato, perché (con i numeri) e come annullarla. Regole: vedi `regole/governance` nel Laboratorio.
 
+## 2026-12-19 — tecnica: variazione dei futures ES/NQ/RTY con lo stesso contratto per ultimo e riferimento
+- **Cosa**: in `lab_data.py` (`market_snapshot`) per ES=F, NQ=F e RTY=F ultimo prezzo e riferimento vengono ora dal
+  contratto esplicito (es. `ESH27.CME`), scelto con la regola di rollover CME (si passa al trimestre successivo 8
+  giorni prima del terzo venerdì di marzo/giugno/settembre/dicembre). Riferimento = settlement (Close giornaliero) della
+  seduta CME precedente a quella dell'ultimo prezzo (Globex 18:00→17:00 ET, quindi dopo le 18:00 il riferimento è il
+  settlement di oggi; lunedì quello di venerdì). Campi nuovi: `contratto`, `riferimento`, `riferimento_seduta`; se il
+  contratto non si scarica resta il calcolo vecchio con `contratto_non_verificato: true`. Petrolio, oro e gli altri
+  mercati invariati. 2 test nuovi con i dati reali del 18/12, 60 test passano.
+- **Perché**: dati Yahoo reali (letti da un'esecuzione di prova su GitHub, branch `prova/2026-12-19-dati-es`): ES=F a
+  15 minuti è passato al contratto di marzo il 14/12, la serie giornaliera è rimasta su dicembre fino al 18/12 (riga
+  18/12 = 7215,06, la liquidazione di dicembre). Variazione pre-apertura di lab_data contro quella corretta (marzo su
+  settlement marzo): 15/12 +1,42 → +0,55; 16/12 +1,42 → +0,48; 17/12 +2,19 → +1,32; 18/12 +0,79 → -0,07. Settlement
+  marzo 15/12 6959,75 confermato da JBizNews. Senza correzione lunedì 21/12 il riferimento sarebbe stato ancora la
+  liquidazione di dicembre (7215,06 contro 7372 di marzo): circa +2,2% finto e divieto gap_futures_forte sbagliato.
+  Provato su GitHub con dati veri (branch `prova/2026-12-19-es-rollover`): ES 7373 su 7260,75 = +1,55% (marzo).
+- **Annullare**: `git revert` di questo commit.
+
 ## 2026-12-16 — tecnica: il bot non scarta più l'ultima barra quando Yahoo la manda incompleta
 - **Cosa**: `bot/data.py` scarica i prezzi NON rettificati (`auto_adjust=False`) e li rettifica da sé con
   `Adj Close / Close` (stesso calcolo di yfinance). Se manca l'`Adj Close` di una barra usa il fattore della

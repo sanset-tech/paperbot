@@ -288,3 +288,37 @@ def test_barra_vuota_completata_dalla_richiesta_breve():
     assert df.loc["2026-12-15", "Close"] == pytest.approx(102)
     # senza richiesta breve la barra vuota resta scartata (comportamento di prima)
     assert "2026-12-15" not in dmod.clean(dmod.adjust(raw, "QQQ"), "QQQ").index.strftime("%Y-%m-%d")
+
+
+def test_futures_contratto_attivo_con_rollover():
+    from lab_data import contratto_attivo
+    # scadenza dicembre 2026 = venerdì 18/12, rollover CME giovedì 10/12
+    assert contratto_attivo("ES", "2026-12-09") == "ESZ26.CME"
+    assert contratto_attivo("ES", "2026-12-10") == "ESH27.CME"
+    assert contratto_attivo("ES", "2026-12-21") == "ESH27.CME"
+    assert contratto_attivo("NQ", "2027-03-11") == "NQM27.CME"   # 19/03/2027 - 8 giorni
+    assert contratto_attivo("RTY", "2026-11-30") == "RTYZ26.CME"
+
+
+def test_variazione_futures_stesso_contratto_dopo_rollover():
+    # dati Yahoo reali del 18/12/2026: ES=F a 15 min era già il contratto di marzo (7255,50 alle 07:15 ET),
+    # la serie giornaliera ancora dicembre (17/12: 7196,25) -> lab_data dava +0,79% invece di -0,07%
+    from lab_data import variazione_futures
+    ny = "America/New_York"
+    giornaliera_marzo = pd.DataFrame({"Close": [7032.75, 7260.75, 7255.5]},
+                                     index=pd.to_datetime(["2026-12-16", "2026-12-17", "2026-12-18"]).tz_localize(ny))
+    m15 = pd.DataFrame({"Close": [7247.5, 7238.0, 7255.5]},
+                       index=pd.to_datetime(["2026-12-17 16:45", "2026-12-17 18:00", "2026-12-18 07:15"]).tz_localize(ny))
+    v = variazione_futures(giornaliera_marzo, m15)
+    assert v["riferimento"] == 7260.75 and v["riferimento_seduta"] == "2026-12-17"
+    assert v["variazione_pct"] == -0.07
+    # il calcolo vecchio: ultimo di marzo contro chiusura di dicembre = salto finto di quasi un punto
+    assert round(100 * (7255.5 / 7196.25 - 1), 2) == 0.82
+    # dopo le 18:00 ET la barra appartiene alla seduta del giorno dopo: riferimento = settlement di oggi
+    m_sera = pd.DataFrame({"Close": [7238.0]}, index=pd.to_datetime(["2026-12-17 18:00"]).tz_localize(ny))
+    assert variazione_futures(giornaliera_marzo, m_sera)["riferimento_seduta"] == "2026-12-17"
+    # lunedì mattina: riferimento il settlement di venerdì, anche se Yahoo ha già la riga di lunedì
+    g = pd.DataFrame({"Close": [7372.0, 7380.0]}, index=pd.to_datetime(["2026-12-18", "2026-12-21"]).tz_localize(ny))
+    m_lun = pd.DataFrame({"Close": [7390.0]}, index=pd.to_datetime(["2026-12-21 07:30"]).tz_localize(ny))
+    v = variazione_futures(g, m_lun)
+    assert v["riferimento_seduta"] == "2026-12-18" and v["variazione_pct"] == 0.24
