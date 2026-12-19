@@ -69,6 +69,9 @@ def quote_age(ticker: str, ts: pd.Timestamp, now: pd.Timestamp) -> tuple[float, 
 # contratto esplicito (es. ESH27.CME), lo stesso per ultimo e riferimento, scelto con la regola di rollover CME.
 FUTURES_TRIMESTRALI = {"ES=F": "ES", "NQ=F": "NQ", "RTY=F": "RTY"}
 MESI_TRIMESTRALI = {3: "H", 6: "M", 9: "U", 12: "Z"}
+CODICI_MESE = "FGHJKMNQUVXZ"
+# Petrolio (mensile, NYMEX) e oro (mesi attivi feb/apr/giu/ago/ott/dic, COMEX): stesso problema di rollover.
+FUTURES_ALTRI = {"CL=F": ("CL", "NYM"), "GC=F": ("GC", "CMX")}
 
 
 def terzo_venerdi(anno: int, mese: int) -> pd.Timestamp:
@@ -89,6 +92,56 @@ def contratto_attivo(radice: str, oggi) -> str:
         if oggi < terzo_venerdi(anno, m) - pd.Timedelta(days=8):
             return f"{radice}{MESI_TRIMESTRALI[m]}{anno % 100:02d}.CME"
         anno, mese = (anno, m + 1) if m < 12 else (anno + 1, 1)
+
+
+def _codice(radice: str, anno: int, mese: int, borsa: str) -> str:
+    return f"{radice}{CODICI_MESE[mese - 1]}{anno % 100:02d}.{borsa}"
+
+
+def contratto_petrolio(oggi) -> str:
+    """WTI: l'ultimo giorno di contrattazione del mese X è 3 giorni lavorativi prima del 25 del mese X-1
+    (o dell'ultimo giorno lavorativo prima del 25). Si passa al mese successivo 7 giorni prima."""
+    oggi = pd.Timestamp(oggi).normalize()
+    anno, mese = oggi.year, oggi.month
+    for _ in range(4):
+        mese += 1
+        if mese > 12:
+            anno, mese = anno + 1, 1
+        prec = pd.Timestamp(anno, mese, 1) - pd.Timedelta(days=1)          # mese X-1
+        d25 = pd.Timestamp(prec.year, prec.month, 25)
+        if d25.weekday() >= 5:
+            d25 -= pd.offsets.BDay(1)
+        ultimo = d25 - pd.offsets.BDay(3)
+        if oggi < ultimo - pd.Timedelta(days=7):
+            return _codice("CL", anno, mese, "NYM")
+    raise ValueError("contratto petrolio non trovato")
+
+
+def contratto_oro(oggi) -> str:
+    """Oro: mesi attivi pari (feb, apr, giu, ago, ott, dic). Si passa al successivo 5 giorni prima
+    dell'ultimo giorno lavorativo del mese precedente (primo avviso di consegna)."""
+    oggi = pd.Timestamp(oggi).normalize()
+    anno, mese = oggi.year, oggi.month
+    for _ in range(8):
+        mese += 1
+        if mese > 12:
+            anno, mese = anno + 1, 1
+        if mese % 2:
+            continue
+        primo_avviso = pd.Timestamp(anno, mese, 1) - pd.offsets.BDay(1)
+        if oggi < primo_avviso - pd.Timedelta(days=5):
+            return _codice("GC", anno, mese, "CMX")
+    raise ValueError("contratto oro non trovato")
+
+
+def contratto_per(ticker: str, oggi):
+    if ticker in FUTURES_TRIMESTRALI:
+        return contratto_attivo(FUTURES_TRIMESTRALI[ticker], oggi)
+    if ticker == "CL=F":
+        return contratto_petrolio(oggi)
+    if ticker == "GC=F":
+        return contratto_oro(oggi)
+    return None
 
 
 def seduta_futures(ts: pd.Timestamp):
@@ -140,9 +193,9 @@ def market_snapshot() -> dict:
         eta, vecchio = quote_age(t, m.index[-1] if m is not None and not m.empty else day,
                                  pd.Timestamp.now(tz="UTC"))
         out[t]["eta_ore"], out[t]["vecchio"] = eta, vecchio
-        if t in FUTURES_TRIMESTRALI:
+        if t in FUTURES_TRIMESTRALI or t in FUTURES_ALTRI:
             # stesso contratto per ultimo e riferimento; se non riesce resta il calcolo generico, segnalato
-            c = contratto_attivo(FUTURES_TRIMESTRALI[t], pd.Timestamp.now(tz="America/New_York").tz_localize(None))
+            c = contratto_per(t, pd.Timestamp.now(tz="America/New_York").tz_localize(None))
             v = None
             try:
                 v = variazione_futures(

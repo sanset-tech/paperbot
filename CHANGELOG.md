@@ -3,6 +3,17 @@
 Ogni modifica automatica o manuale va annotata qui: data, area (tecnica / laboratorio / strategia),
 cosa è cambiato, perché (con i numeri) e come annullarla. Regole: vedi `regole/governance` nel Laboratorio.
 
+## 2026-12-19 — tecnica: stesso controllo di rollover anche per petrolio e oro
+- **Cosa**: in `lab_data.py` anche CL=F e GC=F usano il contratto esplicito (`CLG27.NYM`, `GCG27.CMX`…) per ultimo
+  e riferimento, come ES/NQ/RTY. Regole: WTI passa al mese successivo 7 giorni prima dell'ultima contrattazione
+  (3 giorni lavorativi prima del 25 del mese precedente); oro solo mesi pari, cambio 5 giorni prima del primo
+  avviso. 1 test nuovo, 61 test passano. Richiesta dell'utente del 19/12 ("applica i miglioramenti").
+- **Perché**: dati Yahoo reali (branch `prova/2026-12-19-cl-gc`): CL=F giornaliero = contratto di gennaio
+  (17/12 81,51), CL=F a 15 minuti = febbraio (80,69): stesso difetto dell'ES. Con la correzione il petrolio del
+  18/12 è -0,27% (febbraio 80,69 su settlement febbraio 80,91). L'oro oggi è coerente (GC=F = GCG27 in entrambe).
+  Petrolio e oro non entrano nei filtri del laboratorio ma il briefing li usa per USO/XLE/GLD.
+- **Annullare**: `git revert` di questo commit.
+
 ## 2026-12-19 — tecnica: variazione dei futures ES/NQ/RTY con lo stesso contratto per ultimo e riferimento
 - **Cosa**: in `lab_data.py` (`market_snapshot`) per ES=F, NQ=F e RTY=F ultimo prezzo e riferimento vengono ora dal
   contratto esplicito (es. `ESH27.CME`), scelto con la regola di rollover CME (si passa al trimestre successivo 8
