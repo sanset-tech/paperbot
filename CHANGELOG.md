@@ -3,6 +3,25 @@
 Ogni modifica automatica o manuale va annotata qui: data, area (tecnica / laboratorio / strategia),
 cosa è cambiato, perché (con i numeri) e come annullarla. Regole: vedi `regole/governance` nel Laboratorio.
 
+## 2026-12-21 — tecnica: "Prezzi in diretta" a staffetta, l'avvio non dipende più dal cron di GitHub
+- **Cosa**: nuovo `scripts/staffetta.py`. Ogni job lavora 345 minuti: dalle 10:30 alle 21:20 UTC (lun-ven) fa un
+  giro di prezzi ogni 15 minuti (10:30, 10:45 … 21:15); fuori da quella finestra dorme senza scaricare né
+  pubblicare niente. Allo scadere avvia da solo il job successivo con il token interno di GitHub (`workflow_dispatch`,
+  input `staffetta=si`). Il venerdì dopo le 21:20 si ferma; i cron `13 20 * * 0` (domenica) e `13 1 * * 1` (lunedì)
+  la riavviano per il lunedì. I cron `31 10` e `1 16` ora avviano la staffetta invece dei cicli fissi e servono da
+  riavvio se si interrompe; i giri di riserva singoli restano. Tutti nel gruppo `prezzi-ciclo`: mai due staffette
+  insieme (i cron arrivati mentre è attiva vengono annullati dal job successivo: è normale). Il primo giro di ogni
+  job salta se i prezzi hanno meno di 15 minuti, per non duplicare il giro al cambio di job. Bot, strategia, filtri e
+  stato invariati. Test nuovi: `tests/test_staffetta.py` (orologio finto: settimana intera senza buchi, stop il
+  venerdì, ripartenza domenica sera) e `tests/test_workflow_quotes.py`; 68 test passano.
+- **Perché**: dal 10/12 GitHub consegna i cron con ore di ritardo. Il ciclo `31 10` è partito alle 16:45 (17/12) e
+  alle 16:24 (18/12); il 18/12 i prezzi sono girati 5 volte su ~40 previste, nessuna durante l'apertura USA; il
+  pre-apertura prima delle 13:45 c'è stato solo grazie ai giri Paperbot arrivati per caso alle 12:31-12:52. Gli
+  avvii con `workflow_dispatch` invece partono subito (sveglia del 16/12 22:51). Costo: zero (repo pubblico, minuti
+  Actions gratuiti), nessuna chiave o servizio esterno nuovo, nessun uso di Claude. Il prezzo è un job che dorme
+  di notte (~13 ore lun-gio).
+- **Annullare**: `git revert` di questo commit (tornano i due cicli fissi).
+
 ## 2026-12-19 — tecnica: stesso controllo di rollover anche per petrolio e oro
 - **Cosa**: in `lab_data.py` anche CL=F e GC=F usano il contratto esplicito (`CLG27.NYM`, `GCG27.CMX`…) per ultimo
   e riferimento, come ES/NQ/RTY. Regole: WTI passa al mese successivo 7 giorni prima dell'ultima contrattazione

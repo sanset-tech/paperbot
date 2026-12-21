@@ -2,14 +2,17 @@ name: Prezzi in diretta
 
 on:
   schedule:
-    # CICLI (principali): un job lungo che ripete i prezzi ogni 15 min con sleep, così non dipende
-    # dal cron di GitHub (diagnosi 21/11: solo 10 esecuzioni programmate su 38 al giorno).
-    # 10:31 -> 17:50 UTC e 16:01 -> 21:15 UTC. Ogni ciclo dura al massimo 350 min (timeout 358).
-    # Orari anticipati il 25/11: GitHub ha fatto partire il cron "1 12" alle 13:12 (23/11) e 13:11 (24/11),
-    # quindi niente prezzi pre-apertura tra le 12:00 e le 13:10. Con ~70 min di ritardo il primo ciclo parte
-    # verso le 11:40; il secondo resta in coda (gruppo prezzi-ciclo) e parte appena finisce il primo.
+    # Fino al 20/12 questi due cron avviavano due cicli fissi (10:31->17:50 e 16:01->21:15 UTC), ma GitHub li
+    # consegnava con ore di ritardo (diagnosi 21/11, 25/11, 17-19/12).
+    # STAFFETTA (dal 21/12): ogni job dura 345 min e alla fine avvia da solo il successivo (scripts/staffetta.py),
+    # quindi i prezzi non dipendono più dall'orario in cui GitHub consegna i cron (17-18/12: ciclo '31 10'
+    # partito alle 16:45 e 16:24). Questi cron servono solo a (ri)avviarla: se la staffetta è già attiva
+    # restano in attesa nel gruppo 'prezzi-ciclo' e vengono sostituiti dal job successivo (annullati: normale).
+    # Domenica sera e lunedì notte la riavviano dopo il weekend, con 9-14 ore di margine sul ritardo.
     - cron: "31 10 * * 1-5"
     - cron: "1 16 * * 1-5"
+    - cron: "13 20 * * 0"
+    - cron: "13 1 * * 1"
     # RISERVA: un giro singolo; salta da solo se un ciclo ha aggiornato i prezzi negli ultimi 10 minuti.
     # Minuti "dispari" (non :00/:15/:30/:45): GitHub rinvia o salta spesso le esecuzioni a orari tondi.
     - cron: "7,22,37,52 13-21 * * 1-5"
@@ -20,6 +23,10 @@ on:
         description: "Facoltativo: ripeti ogni 15 min fino a HH:MM UTC (vuoto = un giro solo)"
         required: false
         default: ""
+      staffetta:
+        description: "si = job della staffetta (lo avvia la staffetta stessa; vedi scripts/staffetta.py)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -28,13 +35,13 @@ permissions:
 # Gruppo proprio (prima era 'paperbot', condiviso col bot: un ciclo di ore avrebbe bloccato il bot).
 # I cicli non si sovrappongono tra loro; i giri di riserva hanno un gruppo unico e non restano in coda.
 concurrency:
-  group: ${{ (github.event.schedule == '31 10 * * 1-5' || github.event.schedule == '1 16 * * 1-5') && 'prezzi-ciclo' || format('prezzi-{0}', github.run_id) }}
+  group: ${{ (github.event.schedule == '31 10 * * 1-5' || github.event.schedule == '1 16 * * 1-5' || github.event.schedule == '13 20 * * 0' || github.event.schedule == '13 1 * * 1' || github.event.inputs.staffetta == 'si') && 'prezzi-ciclo' || format('prezzi-{0}', github.run_id) }}
   cancel-in-progress: false
 
 jobs:
   quotes:
     runs-on: ubuntu-latest
-    timeout-minutes: ${{ (github.event.schedule == '31 10 * * 1-5' || github.event.schedule == '1 16 * * 1-5' || github.event.inputs.ciclo_fino_a != '') && 358 || 10 }}
+    timeout-minutes: ${{ (github.event.schedule == '31 10 * * 1-5' || github.event.schedule == '1 16 * * 1-5' || github.event.schedule == '13 20 * * 0' || github.event.schedule == '13 1 * * 1' || github.event.inputs.staffetta == 'si' || github.event.inputs.ciclo_fino_a != '') && 358 || 10 }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -56,13 +63,15 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: python scripts/sveglia_bot.py
 
-      - name: Prezzi e candele (ciclo o giro singolo) e pubblicazione
+      - name: Prezzi e candele (staffetta, ciclo o giro singolo) e pubblicazione
+        env:
+          GITHUB_TOKEN: ${{ github.token }}  # solo per avviare il job successivo della staffetta
         run: |
           case "${{ github.event.schedule }}" in
-            "31 10 * * 1-5") bash scripts/ciclo_prezzi.sh 17:50 ;;
-            "1 16 * * 1-5")  bash scripts/ciclo_prezzi.sh 21:15 ;;
-            "")  # avvio manuale: un giro sempre, oppure un ciclo fino all'ora indicata
-                 if [ -n "${{ github.event.inputs.ciclo_fino_a }}" ]; then bash scripts/ciclo_prezzi.sh "${{ github.event.inputs.ciclo_fino_a }}"
+            "31 10 * * 1-5"|"1 16 * * 1-5"|"13 20 * * 0"|"13 1 * * 1") python -u scripts/staffetta.py ;;
+            "")  # avvio manuale: staffetta, un giro sempre, oppure un ciclo fino all'ora indicata
+                 if [ "${{ github.event.inputs.staffetta }}" = "si" ]; then python -u scripts/staffetta.py
+                 elif [ -n "${{ github.event.inputs.ciclo_fino_a }}" ]; then bash scripts/ciclo_prezzi.sh "${{ github.event.inputs.ciclo_fino_a }}"
                  else SALTA_SE_MIN=0 bash scripts/ciclo_prezzi.sh singolo; fi ;;
             *)               bash scripts/ciclo_prezzi.sh singolo ;;
           esac
