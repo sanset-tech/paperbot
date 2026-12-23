@@ -276,13 +276,34 @@ def closed_bars(df: pd.DataFrame, now_ny: pd.Timestamp) -> pd.DataFrame:
     return df
 
 
+def carica_pubblicato(path: Path) -> dict:
+    """Voci per ticker dell'ultimo lab_data.json pubblicato ({} se manca o non è leggibile)."""
+    try:
+        return json.loads(path.read_text(encoding="utf-8")).get("tickers") or {}
+    except (OSError, ValueError, AttributeError):
+        return {}
+
+
+def non_tornare_indietro(nuovi: dict, pubblicati: dict) -> list[str]:
+    """Di notte Yahoo svuota per qualche ora la barra appena chiusa (23/12/2026: candela del 22/12 presente alle
+    00:26 UTC, vuota alle 02:12 e 03:39): dropna la toglie e il file tornava alla seduta prima. Se la voce già
+    pubblicata ha una candela più recente si tiene quella, intera (candele, pattern e indicatori coerenti).
+    Modifica `nuovi` e ritorna i ticker conservati."""
+    tenuti = []
+    for t, v in nuovi.items():
+        vecchia = pubblicati.get(t)
+        if vecchia and vecchia.get("candele") and vecchia["candele"][-1][0] > v["candele"][-1][0]:
+            nuovi[t] = {**vecchia, "candela_conservata": True}
+            tenuti.append(t)
+    return tenuti
+
+
 def main():
     import yfinance as yf
     now_ny = pd.Timestamp.now(tz="America/New_York")
     out = {"aggiornato_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
            "nota": "candele giornaliere chiuse (prezzi non rettificati), pattern calcolati sull'ultima candela chiusa",
            "tickers": {}}
-    last_days = set()
     for t in UNIVERSE:
         try:
             df = yf.Ticker(t).history(period="14mo", interval="1d", auto_adjust=False)
@@ -298,10 +319,14 @@ def main():
         sma20 = float(df["Close"].rolling(20).mean().iloc[-1])
         bars = [[ix.strftime("%Y-%m-%d")] + [round(float(v), 4) for v in row]
                 for ix, row in df[["Open", "High", "Low", "Close"]].tail(10).iterrows()]
-        last_days.add(bars[-1][0])
         out["tickers"][t] = {"candele": bars, "media20": round(sma20, 4),
                              "sopra_media20": bool(df["Close"].iloc[-1] > sma20), "pattern": patterns(df),
                              "indicatori": indicators(df)}
+    docs = Path(__file__).resolve().parent / "docs"
+    tenuti = non_tornare_indietro(out["tickers"], carica_pubblicato(docs / "lab_data.json"))
+    if tenuti:
+        print("::warning::barra più recente vuota su Yahoo, tengo la candela già pubblicata:", ", ".join(tenuti))
+    last_days = {v["candele"][-1][0] for v in out["tickers"].values()}
     out["ultima_candela_chiusa"] = max(last_days) if last_days else None
     tk = out["tickers"].values()
     out["ampiezza_mercato"] = {
@@ -311,7 +336,6 @@ def main():
         out["mercato_pre_apertura"] = market_snapshot()
     except Exception as e:  # il quadro di mercato è un extra: non deve bloccare le candele
         print("quadro di mercato non disponibile:", e)
-    docs = Path(__file__).resolve().parent / "docs"
     docs.mkdir(exist_ok=True)
     (docs / "lab_data.json").write_text(json.dumps(clean_nan(out), ensure_ascii=False, separators=(",", ":"), allow_nan=False), encoding="utf-8")
     print("ticker:", len(out["tickers"]), "ultima candela:", out["ultima_candela_chiusa"])

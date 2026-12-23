@@ -3,6 +3,19 @@
 Ogni modifica automatica o manuale va annotata qui: data, area (tecnica / laboratorio / strategia),
 cosa è cambiato, perché (con i numeri) e come annullarla. Regole: vedi `regole/governance` nel Laboratorio.
 
+## 2026-12-23 — tecnica: lab_data.json non torna più alla candela del giorno prima
+- **Cosa**: in `lab_data.py`, se la barra più recente scaricata è più vecchia di quella già pubblicata in
+  `docs/lab_data.json`, per quel ticker si tiene la voce pubblicata intera (candele, pattern, indicatori) con
+  `candela_conservata: true`, e il log lo segnala. Appena Yahoo ridà la barra vince il dato nuovo. Formule, filtri,
+  bot, strategia e stato invariati. Test nuovo `tests/test_lab_data.py` (fallisce sul codice vecchio).
+- **Perché**: 23/12, candela del 22/12 presente su 18 ETF su 18 alle 00:26 UTC (commit bff9504), sparita alle 02:12
+  (8f27667) e ancora assente alle 03:39 (49b794e): `ultima_candela_chiusa` tornata al 21/12. Negli stessi giri il bot
+  scrive "scartate 1 barre non valide" su tutti i 10 ETF: Yahoo svuota la barra per qualche ora di notte. Stesso
+  avviso il 17/12 02:18, 18/12 01:27 e 19/12 01:12. Il bot non ne risente (22/12 già processato alle 00:26), ma il
+  briefing avrebbe potuto leggere segnali della seduta sbagliata.
+- **Limite**: se la barra è vuota già al primo giro dopo la chiusura non c'è niente da conservare: arriva al giro dopo.
+- **Annullare**: `git revert` di questo commit.
+
 ## 2026-12-21 — tecnica: "Prezzi in diretta" a staffetta, l'avvio non dipende più dal cron di GitHub
 - **Cosa**: nuovo `scripts/staffetta.py`. Ogni job lavora 345 minuti: dalle 10:30 alle 21:20 UTC (lun-ven) fa un
   giro di prezzi ogni 15 minuti (10:30, 10:45 … 21:15); fuori da quella finestra dorme senza scaricare né
