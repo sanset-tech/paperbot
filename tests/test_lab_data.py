@@ -118,3 +118,34 @@ def test_senza_intraday_resta_la_seduta_prima(tmp_path, monkeypatch):
     out = _prepara(tmp_path, monkeypatch, g, pd.DataFrame())
     lab_data.main()
     assert _leggi(out)["ultima_candela_chiusa"] == "2026-12-21"
+
+
+def test_barra_assente_in_mezzo_ripresa_dal_file_pubblicato(tmp_path, monkeypatch):
+    """Caso reale 23/12 21:15 UTC: arriva la barra del 23/12 ma quella del 22/12 manca del tutto."""
+    intera = _serie("2026-12-23")
+    serie = {"df": intera.iloc[:-1]}
+    monkeypatch.setitem(sys.modules, "yfinance", _yf_finto(serie))
+    monkeypatch.setattr(lab_data, "__file__", str(tmp_path / "lab_data.py"))
+    monkeypatch.setattr(lab_data, "market_snapshot", lambda: {})
+    monkeypatch.setattr(lab_data, "closed_bars", lambda df, now: df)
+
+    def giro(df):
+        serie["df"] = df
+        lab_data.main()
+        return _leggi(tmp_path / "docs" / "lab_data.json")["tickers"]["SPY"]
+
+    giro(intera.iloc[:-1])
+    vuota = intera.copy()
+    vuota.iloc[-2] = np.nan
+    for bucata in (vuota, intera.drop(intera.index[-2])):  # anche al giro dopo la barra ripresa resta nel file
+        spy = giro(bucata)
+        assert spy.pop("barre_riprese") == ["2026-12-22"]
+    atteso = giro(intera)  # Yahoo torna a posto: stesso risultato, senza segnalazione
+    assert spy == atteso and "barre_riprese" not in atteso
+
+
+def test_barra_assente_non_ripresa_se_i_prezzi_non_coincidono():
+    df = _serie("2026-12-23")
+    doppie = [[ix.strftime("%Y-%m-%d"), *(float(x) * 2 for x in r)]
+              for ix, r in df[["Open", "High", "Low", "Close"]].tail(5).iterrows()]  # split 2:1
+    assert lab_data.riempi_buchi(df.drop(df.index[-2]), doppie)[1] == []

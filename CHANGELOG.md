@@ -3,6 +3,17 @@
 Ogni modifica automatica o manuale va annotata qui: data, area (tecnica / laboratorio / strategia),
 cosa è cambiato, perché (con i numeri) e come annullarla. Regole: vedi `regole/governance` nel Laboratorio.
 
+## 2026-12-23 — tecnica: lab_data.json riprende anche le barre assenti dentro la serie
+- **Cosa**: `lab_data.py` riempie le barre del tutto assenti in mezzo alla serie con le candele già pubblicate (campo
+  `barre_riprese`, avviso nel log). Il volume di quelle barre non è pubblicato: `volume_relativo` usa solo le barre
+  reali. Se una chiusura in comune differisce di oltre l'1% (split) non si riempie nulla. Formule, filtri, bot,
+  strategia e stato invariati. 2 test nuovi. Completa 71dae70 (barra più recente) e 61b043b (sola chiusura vuota).
+- **Perché**: 23/12 alle 21:15 e 22:10 UTC c'era la candela del 23/12 ma mancava il 22/12 su 18 ETF su 18. Rispetto
+  alla serie completa, ricostruita dalla storia git, i pattern del 23/12 erano sbagliati su 10 ETF (es. mancava
+  l'engulfing rialzista su SPY, QQQ, XLE, XLK, SMH) e il gap di SMH risultava -5,92% invece di -1,24%.
+- **Limite**: il 22/12 è già fuori dal file pubblicato: rientra quando Yahoo lo ridà, da lì non si perde più.
+- **Annullare**: `git revert` di questo commit.
+
 ## 2026-12-23 — tecnica: lab_data.json non perde più la candela se Yahoo lascia vuota solo la chiusura
 - **Cosa**: in `lab_data.py`, se una delle ultime 5 sedute finite ha apertura, massimo e minimo ma chiusura vuota, la
   chiusura si prende dalla candela già pubblicata oppure dall'ultimo prezzo a 5 minuti di quella seduta. Nel secondo

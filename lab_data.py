@@ -284,6 +284,22 @@ def carica_pubblicato(path: Path) -> dict:
         return {}
 
 
+def riempi_buchi(df: pd.DataFrame, pubblicate: list) -> tuple[pd.DataFrame, list[str]]:
+    """Barre del tutto assenti DENTRO la serie prese dalle candele già pubblicate (23/12/2026 21:15 UTC: arrivata la
+    barra del 23/12, mancava quella del 22/12, e pattern e gap si calcolavano sul 21/12). Volume = NaN: non è
+    pubblicato. Se un giorno in comune ha una chiusura diversa di oltre l'1% (split) non si riempie nulla."""
+    date = {ix.strftime("%Y-%m-%d"): ix for ix in df.index}
+    primo, ultimo = min(date), max(date)
+    if any(c[0] in date and abs(c[4] / float(df.loc[date[c[0]], "Close"]) - 1) > 0.01 for c in pubblicate):
+        return df, []
+    buchi = [c for c in pubblicate if c[0] not in date and primo < c[0] < ultimo]
+    if not buchi:
+        return df, []
+    extra = pd.DataFrame([[*c[1:5], float("nan")] for c in buchi], columns=["Open", "High", "Low", "Close", "Volume"],
+                         index=pd.DatetimeIndex([c[0] for c in buchi]).tz_localize(df.index.tz))
+    return pd.concat([df, extra]).sort_index(), [c[0] for c in buchi]
+
+
 def non_tornare_indietro(nuovi: dict, pubblicati: dict) -> list[str]:
     """Di notte Yahoo svuota per qualche ora la barra appena chiusa (23/12/2026: candela del 22/12 presente alle
     00:26 UTC, vuota alle 02:12 e 03:39): dropna la toglie e il file tornava alla seduta prima. Se la voce già
@@ -356,12 +372,21 @@ def main():
         df = df.dropna()
         if len(df) < 25:
             continue
+        reali, vecchia = df, pubblicati.get(t) or {}
+        df, buchi = riempi_buchi(df, vecchia.get("candele") or [])
+        stimate = sorted({*stimate, *(set(buchi) & set(vecchia.get("chiusure_ricostruite", [])))})
         sma20 = float(df["Close"].rolling(20).mean().iloc[-1])
         bars = [[ix.strftime("%Y-%m-%d")] + [round(float(v), 4) for v in row]
                 for ix, row in df[["Open", "High", "Low", "Close"]].tail(10).iterrows()]
         out["tickers"][t] = {"candele": bars, "media20": round(sma20, 4),
                              "sopra_media20": bool(df["Close"].iloc[-1] > sma20), "pattern": patterns(df),
                              "indicatori": indicators(df)}
+        if buchi:
+            print("::warning::barra assente su Yahoo, ripresa dal file pubblicato:", t, ", ".join(buchi))
+            out["tickers"][t]["barre_riprese"] = buchi
+            v = indicators(reali).get("volume_relativo")  # solo volumi reali, come senza la barra ripresa
+            if v is not None:
+                out["tickers"][t]["indicatori"]["volume_relativo"] = v
         if stimate:
             out["tickers"][t]["chiusure_ricostruite"] = stimate
             print("::warning::chiusura vuota su Yahoo, ricostruita dai prezzi a 5 minuti:", t, ", ".join(stimate))
