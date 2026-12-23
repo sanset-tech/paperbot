@@ -12,7 +12,9 @@ cosa è cambiato, perché (con i numeri) e come annullarla. Regole: vedi `regole
   il 22/12 Open/High/Low/Volume e solo Close vuoto; `dropna` toglieva l'intera candela e il file era fermo al 21/12 in
   piena pre-apertura. Il 24/12 sarebbe rimasto un buco tra il 21 e il 23/12, con pattern, gap e medie sbagliati.
 - **Limite**: la chiusura ricostruita non è quella d'asta: il 22/12 SPY 728,68 contro 728,70, SMH 443,93 contro 443,85,
-  TLT 79,895 contro 79,88 (scarto massimo 0,02%).
+  TLT 79,895 contro 79,88. Primo giro reale (14:00 UTC, commit a1b948f): 18 ETF su 18 con la candela del 22/12, pattern
+  identici a bff9504, scarto massimo 0,036% (XLF). Un filtro al limite può cambiare: XLU passa sopra la media50 per un
+  centesimo e l'ampiezza sale da 11% a 17%.
 - **Annullare**: `git revert` di questo commit.
 
 ## 2026-12-23 — tecnica: la staffetta avvia Paperbot alle 22:10 UTC
