@@ -5,10 +5,11 @@ Diagnosi 11/12/2026: lo scheduler di GitHub non ha creato nessuna esecuzione pro
 dell'11/12, bot fermo al 09/12. Gli eventi di 'Prezzi in diretta' invece sono arrivati (in ritardo,
 alle 03:41, 05:44 e 06:33 UTC) e ogni giorno ce ne sono molti di più.
 
-Regola: dopo le 22:30 UTC di ogni giorno lun-ven deve esistere almeno un'esecuzione di Paperbot (di
+Regola: dopo le 22:05 UTC di ogni giorno lun-ven deve esistere almeno un'esecuzione di Paperbot (di
 qualunque tipo e esito). Se non c'è, questo script la avvia (workflow_dispatch, azione 'esegui').
 Il bot lavora solo su barre chiuse e non invia ordini ad Alpaca a mercato aperto: un giro in più non
-fa danni (nei festivi dice solo "Nessuna nuova barra"). Lo chiama ogni esecuzione di 'Prezzi in diretta'.
+fa danni (nei festivi dice solo "Nessuna nuova barra"). Lo chiama ogni esecuzione di 'Prezzi in diretta'
+e, alle 22:10 UTC, la staffetta (scripts/staffetta.py).
 
 Uso: python scripts/sveglia_bot.py   (servono GITHUB_TOKEN e GITHUB_REPOSITORY; senza, non fa nulla)
 """
@@ -20,12 +21,12 @@ import sys
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
-ORA_LIMITE_UTC = (22, 30)  # dopo la chiusura USA (21:00 UTC d'inverno, 20:00 d'estate) con margine
+ORA_LIMITE_UTC = (22, 5)  # dopo la chiusura USA (21:00 UTC d'inverno, 20:00 d'estate) con margine
 WORKFLOW = "paperbot.yml"
 
 
 def orario_limite(adesso: datetime) -> datetime:
-    """Ultimo istante lun-ven alle 22:30 UTC non successivo ad 'adesso'."""
+    """Ultimo istante lun-ven alle 22:05 UTC non successivo ad 'adesso'."""
     adesso = adesso.astimezone(timezone.utc)
     giorno = adesso.replace(hour=ORA_LIMITE_UTC[0], minute=ORA_LIMITE_UTC[1], second=0, microsecond=0)
     if giorno > adesso:

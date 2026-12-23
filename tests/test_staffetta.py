@@ -101,3 +101,51 @@ def test_job_di_lunedi_mattina_dorme_poi_lavora():
     assert st.esegui(o.ora, o.adesso, o.dormi, o.giro, log=lambda *_: None) is True
     assert o.giri[0] == t("2026-12-21T10:30")
     assert o.ora == t("2026-12-21T13:30")  # 345 minuti esatti, poi il successore
+
+
+def _sveglia():
+    spec = importlib.util.spec_from_file_location("sv", Path(st.__file__).parent / "sveglia_bot.py")
+    sv = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(sv)
+    return sv
+
+
+def catena_bot(partenza, max_job=40):
+    """Come quotes.yml: ogni job chiama la sveglia all'inizio (passo del workflow) e poi la staffetta."""
+    sv, o, runs = _sveglia(), Orologio(partenza), [partenza]  # un giro del bot già fatto prima della partenza
+
+    def sveglia():
+        if sv.serve_avvio(o.ora, runs):
+            runs.append(o.ora)
+    for _ in range(max_job):
+        sveglia()
+        if not st.esegui(o.ora, o.adesso, o.dormi, o.giro, log=lambda *_: None, avvia_bot=sveglia):
+            break
+        o.ora += timedelta(minutes=1)
+    return o, runs[1:]
+
+
+def test_bot_avviato_una_volta_ogni_sera_verso_le_22_10_venerdi_compreso():
+    # 21-22/12/2026: Paperbot arrivato alle 03:16 e 02:12 UTC invece che alle 22:07.
+    # Tutte le partenze possibili, minuto per minuto: anche i cambi di job a cavallo delle 22:10
+    for minuti in range(0, 346, 1):
+        _, avvii = catena_bot(t("2026-12-14T12:00") + timedelta(minutes=minuti))
+        assert [a.date().day for a in avvii] == [14, 15, 16, 17, 18], minuti
+        for a in avvii:
+            assert t(f"{a:%Y-%m-%d}T22:05") <= a <= t(f"{a:%Y-%m-%d}T22:11"), (minuti, a)
+
+
+def test_venerdi_job_che_scade_prima_delle_22_10_passa_il_testimone():
+    # job partito alle 16:00, scade alle 21:45: serve un successore solo per avviare il bot, poi ci si ferma
+    o, avvii = catena_bot(t("2026-12-18T16:00"))
+    assert avvii == [t("2026-12-18T22:10")]
+    assert o.ora == t("2026-12-18T22:10")
+
+
+def test_cambio_di_job_a_cavallo_delle_22_10_coperto_dalla_sveglia():
+    # il job parte alle 22:10:20: ci pensa il passo 'sveglia' a inizio job, il cui limite deve precedere le 22:10
+    sv = _sveglia()
+    assert sv.ORA_LIMITE_UTC < st.ORA_BOT
+    assert st.ora_bot(t("2026-12-18T22:10:20")) is None
+    assert sv.serve_avvio(t("2026-12-18T22:10:40"), [t("2026-12-18T13:52")])
+    assert not sv.serve_avvio(t("2026-12-18T22:40"), [t("2026-12-18T22:10:05")])  # niente doppio avvio

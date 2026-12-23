@@ -19,25 +19,25 @@ RUNS_REALI = [t("2026-12-08T23:03"), t("2026-12-09T00:38"), t("2026-12-09T07:50"
 
 
 def test_caso_reale_11_12_avvia_il_bot():
-    # 'Prezzi in diretta' partito in ritardo alle 03:41 UTC dell'11/12: nessun Paperbot dopo il 10/12 22:30
+    # 'Prezzi in diretta' partito in ritardo alle 03:41 UTC dell'11/12: nessun Paperbot dopo il 10/12 22:05
     assert sveglia.serve_avvio(t("2026-12-11T03:41"), RUNS_REALI)
 
 
 def test_giro_normale_non_avvia():
     # 10/12 05:41: il bot era già partito alle 23:14 del 09/12
     assert not sveglia.serve_avvio(t("2026-12-10T05:41"), RUNS_REALI)
-    # 10/12 13:00: il limite è ancora il 09/12 22:30
+    # 10/12 13:00: il limite è ancora il 09/12 22:05
     assert not sveglia.serve_avvio(t("2026-12-10T13:00"), RUNS_REALI)
 
 
-def test_prima_delle_22_30_il_limite_e_il_giorno_prima():
-    assert sveglia.orario_limite(t("2026-12-10T22:29")) == t("2026-12-09T22:30")
-    assert sveglia.orario_limite(t("2026-12-10T22:30")) == t("2026-12-10T22:30")
+def test_prima_delle_22_05_il_limite_e_il_giorno_prima():
+    assert sveglia.orario_limite(t("2026-12-10T22:04")) == t("2026-12-09T22:05")
+    assert sveglia.orario_limite(t("2026-12-10T22:05")) == t("2026-12-10T22:05")
 
 
 def test_fine_settimana_e_lunedi_guardano_il_venerdi():
-    assert sveglia.orario_limite(t("2026-12-13T12:00")) == t("2026-12-11T22:30")  # domenica
-    assert sveglia.orario_limite(t("2026-12-14T11:00")) == t("2026-12-11T22:30")  # lunedì mattina
+    assert sveglia.orario_limite(t("2026-12-13T12:00")) == t("2026-12-11T22:05")  # domenica
+    assert sveglia.orario_limite(t("2026-12-14T11:00")) == t("2026-12-11T22:05")  # lunedì mattina
     # giro del sabato 06:07 presente: lunedì mattina nulla da fare
     assert not sveglia.serve_avvio(t("2026-12-14T11:00"), [t("2026-12-12T07:10")])
 

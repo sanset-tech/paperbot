@@ -56,7 +56,7 @@ jobs:
         run: pip install pandas numpy yfinance
 
       # Diagnosi 11/12: GitHub ha saltato tutti i giri di Paperbot per ~20 ore, mentre i prezzi sono
-      # ripartiti prima. Se dopo l'ultima chiusura (22:30 UTC) Paperbot non è mai partito, lo avvia.
+      # ripartiti prima. Se dopo l'ultima chiusura (22:05 UTC) Paperbot non è mai partito, lo avvia.
       - name: Sveglia Paperbot se GitHub ha saltato i suoi giri
         continue-on-error: true
         env:

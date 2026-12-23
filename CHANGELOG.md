@@ -3,6 +3,17 @@
 Ogni modifica automatica o manuale va annotata qui: data, area (tecnica / laboratorio / strategia),
 cosa è cambiato, perché (con i numeri) e come annullarla. Regole: vedi `regole/governance` nel Laboratorio.
 
+## 2026-12-23 — tecnica: la staffetta avvia Paperbot alle 22:10 UTC
+- **Cosa**: `scripts/staffetta.py` alle 22:10 UTC lun-ven chiama `scripts/sveglia_bot.py`, che avvia Paperbot (azione
+  `esegui`) solo se non è già partito dopo le 22:05 (il limite della sveglia passa da 22:30 a 22:05). Il venerdì la
+  staffetta aspetta le 22:10 prima di fermarsi. I cron di Paperbot restano come riserva: un giro in più è innocuo.
+  Bot, strategia, filtri e stato invariati. 3 test nuovi. Disattivata inoltre l'attività programmata esterna "avvio
+  prezzi pomeriggio (riserva scheduler)": non riconosceva la staffetta e raddoppiava i giri dalle 16:14 UTC (21-22/12).
+  Entrambe approvate dall'utente in chat il 23/12.
+- **Perché**: cron di Paperbot in ritardo medio di 305 min su 5 giri (22:07 arrivato alle 03:16 il 22/12 e alle 02:12 il
+  23/12), cioè nelle ore in cui Yahoo svuota la barra appena chiusa. Alle 21:29 e 00:26 UTC la barra era completa.
+- **Annullare**: `git revert` di questo commit; l'attività programmata si riattiva dalle sue impostazioni.
+
 ## 2026-12-23 — tecnica: lab_data.json non torna più alla candela del giorno prima
 - **Cosa**: in `lab_data.py`, se la barra più recente scaricata è più vecchia di quella già pubblicata in
   `docs/lab_data.json`, per quel ticker si tiene la voce pubblicata intera (candele, pattern, indicatori) con

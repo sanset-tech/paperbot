@@ -8,7 +8,9 @@ Come funziona: ogni job dura al massimo DURATA_JOB (345 min, sotto il timeout di
 lun-ven 10:30-21:20 UTC fa un giro di prezzi ogni 15 minuti (allineati a :00/:15/:30/:45); fuori dalla
 finestra dorme (nessun commit, nessuna chiamata a Yahoo). Allo scadere avvia il job successivo con il
 token interno di GitHub (vale solo per questo repo e scade a fine esecuzione: niente chiavi nuove).
-- Il venerdì dopo la finestra la staffetta si ferma (prossima finestra a più di 24 ore): niente job nel
+- Alle 22:10 UTC lun-ven (dopo la chiusura USA) avvia Paperbot con scripts/sveglia_bot.py, se non è già partito:
+  i cron del bot arrivano con ~5 ore di ritardo (23/12), nelle ore in cui Yahoo svuota la barra appena chiusa.
+- Il venerdì dopo l'avvio del bot la staffetta si ferma (prossima finestra a più di 24 ore): niente job nel
   weekend. La riavviano i cron di domenica sera / lunedì notte, con 9-14 ore di margine sul ritardo.
 - Niente giri a raffica: il successore parte solo dopo che questo job ha lavorato per tutti i suoi 345
   minuti. Se un job si interrompe prima (errore, timeout, annullato) non avvia nessuno: la staffetta si
@@ -30,6 +32,7 @@ from datetime import datetime, timedelta, timezone
 
 INIZIO_FINESTRA = (10, 30)  # UTC: pre-apertura europea/USA, come il vecchio ciclo '31 10'
 FINE_FINESTRA = (21, 20)    # UTC: ultimo giro alle 21:15, dopo la chiusura USA (21:00 d'inverno)
+ORA_BOT = (22, 10)          # UTC: avvio di Paperbot, dopo sveglia_bot.ORA_LIMITE_UTC (22:05)
 INTERVALLO = timedelta(minutes=15)
 DURATA_JOB = timedelta(minutes=345)
 ATTESA_MAX = timedelta(hours=24)
@@ -51,20 +54,35 @@ def finestra(t: datetime) -> tuple[datetime, datetime]:
     raise RuntimeError("nessuna finestra trovata")  # impossibile
 
 
-def esegui(inizio: datetime, adesso, dormi, giro, log=print) -> bool:
+def ora_bot(t: datetime) -> datetime | None:
+    """Le 22:10 UTC del giorno di t, se è lun-ven e non sono ancora passate (un job da 345 min ne vede al più una)."""
+    t = t.astimezone(timezone.utc)
+    b = t.replace(hour=ORA_BOT[0], minute=ORA_BOT[1], second=0, microsecond=0)
+    return b if b.weekday() < 5 and t < b else None
+
+
+def esegui(inizio: datetime, adesso, dormi, giro, log=print, avvia_bot=lambda: None) -> bool:
     """Lavora fino a inizio+DURATA_JOB. Ritorna True se va avviato il job successivo."""
     scadenza = inizio + DURATA_JOB
+    bot = ora_bot(inizio)
     primo = True
     while True:
         ora = adesso()
         if ora >= scadenza:
             break
+        if bot and ora >= bot:
+            avvia_bot()
+            bot = None
+            continue
         a, b = finestra(ora)
+        if a - ora > ATTESA_MAX and bot:  # venerdì sera: prima di fermarsi aspetta l'avvio del bot
+            dormi((min(bot, scadenza) - ora).total_seconds())
+            continue
         if a - ora > ATTESA_MAX:
             log(f"staffetta: prossima finestra {a:%a %d/%m %H:%M} UTC, oltre 24 ore: mi fermo (weekend)")
             return False
         if ora < a:
-            fino = min(a, scadenza)
+            fino = min(a, scadenza, bot or scadenza)
             log(f"staffetta: attesa fino alle {fino:%H:%M} UTC")
             dormi((fino - ora).total_seconds())
             continue
@@ -77,7 +95,7 @@ def esegui(inizio: datetime, adesso, dormi, giro, log=print) -> bool:
             dormi((prossimo - ora).total_seconds())
     ora = adesso()
     a, _ = finestra(ora)
-    if a - ora > ATTESA_MAX:
+    if a - ora > ATTESA_MAX and not bot:
         log("staffetta: weekend, nessun successore")
         return False
     return True
@@ -90,6 +108,18 @@ def _giro(primo: bool) -> None:
     r = subprocess.run(GIRO_CMD, env=env)
     if r.returncode != 0:
         print("::warning::staffetta: giro prezzi non riuscito, continuo")
+
+
+def _avvia_bot() -> None:
+    # Mai bloccante: se non riesce restano i cron di Paperbot e la sveglia del prossimo job.
+    import sveglia_bot
+    for tentativo in range(3):
+        try:
+            sveglia_bot.main()
+            return
+        except Exception as e:
+            print(f"::warning::staffetta: avvio di Paperbot non riuscito ({e}), tentativo {tentativo + 1}")
+            time.sleep(10)
 
 
 def avvia_successore() -> None:
@@ -117,7 +147,7 @@ def avvia_successore() -> None:
 def main() -> int:
     adesso = lambda: datetime.now(timezone.utc)
     inizio = adesso()
-    if esegui(inizio, adesso, lambda s: time.sleep(max(0.0, s)), _giro):
+    if esegui(inizio, adesso, lambda s: time.sleep(max(0.0, s)), _giro, avvia_bot=_avvia_bot):
         avvia_successore()
     return 0
 
