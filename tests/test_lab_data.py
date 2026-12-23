@@ -58,3 +58,63 @@ def test_file_pubblicato_assente_o_rotto(tmp_path):
     assert lab_data.carica_pubblicato(tmp_path / "manca.json") == {}
     (tmp_path / "rotto.json").write_text("{", encoding="utf-8")
     assert lab_data.carica_pubblicato(tmp_path / "rotto.json") == {}
+
+
+def _yf_chiusura_vuota(giornaliero, intraday):
+    class Ticker:
+        def __init__(self, t):
+            pass
+
+        def history(self, interval="1d", **k):
+            return (intraday if interval == "5m" else giornaliero).copy()
+    return types.SimpleNamespace(Ticker=Ticker)
+
+
+def _prepara(tmp_path, monkeypatch, giornaliero, intraday):
+    monkeypatch.setitem(sys.modules, "yfinance", _yf_chiusura_vuota(giornaliero, intraday))
+    monkeypatch.setattr(lab_data, "__file__", str(tmp_path / "lab_data.py"))
+    monkeypatch.setattr(lab_data, "market_snapshot", lambda: {})
+    monkeypatch.setattr(lab_data, "closed_bars", lambda df, now: df)
+    return tmp_path / "docs" / "lab_data.json"
+
+
+def _leggi(out):
+    return json.loads(out.read_text(encoding="utf-8"))
+
+
+def _intraday(giorno, ultimo):
+    idx = pd.date_range(f"{giorno} 09:30", periods=78, freq="5min", tz="America/New_York")
+    return pd.DataFrame({"Close": [ultimo - 0.3] * 77 + [ultimo]}, index=idx)
+
+
+def test_solo_chiusura_vuota_si_ricostruisce_dai_5_minuti(tmp_path, monkeypatch):
+    """Caso reale 23/12: 22/12 con Open/High/Low/Volume presenti e Close vuoto, file pubblicato fermo al 21/12."""
+    g = _serie("2026-12-22")
+    g.iloc[-1, g.columns.get_loc("Close")] = np.nan
+    vero = float(g["Open"].iloc[-1]) + 0.18
+    out = _prepara(tmp_path, monkeypatch, g, _intraday("2026-12-22", vero))
+    lab_data.main()
+    r = _leggi(out)
+    assert r["ultima_candela_chiusa"] == "2026-12-22"
+    assert r["tickers"]["SPY"]["candele"][-1][4] == round(vero, 4)
+    assert r["tickers"]["SPY"]["chiusure_ricostruite"] == ["2026-12-22"]
+    lab_data.main()  # secondo giro: la chiusura viene dal file pubblicato, ma resta segnalata
+    assert _leggi(out)["tickers"]["SPY"] == r["tickers"]["SPY"]
+
+
+def test_chiusura_ufficiale_gia_pubblicata_non_viene_sostituita(tmp_path, monkeypatch):
+    g = _serie("2026-12-22")
+    out = _prepara(tmp_path, monkeypatch, g, _intraday("2026-12-22", 1.0))
+    lab_data.main()
+    prima = _leggi(out)["tickers"]["SPY"]
+    g.iloc[-1, g.columns.get_loc("Close")] = np.nan
+    lab_data.main()
+    assert _leggi(out)["tickers"]["SPY"] == prima
+
+
+def test_senza_intraday_resta_la_seduta_prima(tmp_path, monkeypatch):
+    g = _serie("2026-12-22")
+    g.iloc[-1, g.columns.get_loc("Close")] = np.nan
+    out = _prepara(tmp_path, monkeypatch, g, pd.DataFrame())
+    lab_data.main()
+    assert _leggi(out)["ultima_candela_chiusa"] == "2026-12-21"

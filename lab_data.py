@@ -298,12 +298,45 @@ def non_tornare_indietro(nuovi: dict, pubblicati: dict) -> list[str]:
     return tenuti
 
 
+def completa_chiusure(df: pd.DataFrame, pubblicata: dict | None, scarica_intraday) -> tuple[pd.DataFrame, list[str]]:
+    """Yahoo può lasciare vuota SOLO la chiusura di una seduta finita (23/12/2026: 22/12 con apertura, massimo e
+    minimo ma Close vuoto, 18 ETF su 18, ancora alle 13:55 UTC): dropna toglieva l'intera candela. Per le ultime 5
+    sedute la chiusura mancante si prende dalla candela già pubblicata oppure, se non c'è, dall'ultimo prezzo a
+    5 minuti di quella seduta (scarto tipico dall'ufficiale: pochi centesimi). Ritorna anche le date ricostruite
+    dall'intraday; se il dato intraday manca la candela resta vuota, come prima."""
+    ohl = df[["Open", "High", "Low"]].notna().all(axis=1)
+    vuote = [ix for ix in df.index[-5:] if ohl[ix] and pd.isna(df.at[ix, "Close"])]
+    if not vuote:
+        return df, []
+    df, stimate, intraday = df.copy(), [], None
+    note = {c[0]: c[4] for c in (pubblicata or {}).get("candele", [])}
+    gia_stimate = set((pubblicata or {}).get("chiusure_ricostruite", []))
+    for ix in vuote:
+        giorno = ix.strftime("%Y-%m-%d")
+        if giorno in note:
+            df.at[ix, "Close"] = note[giorno]
+            if giorno in gia_stimate:
+                stimate.append(giorno)
+            continue
+        if intraday is None:
+            intraday = scarica_intraday()
+            intraday = pd.Series(dtype=float) if intraday is None or intraday.empty else intraday["Close"].dropna()
+        seduta = [v for t, v in intraday.items() if t.tz_convert("America/New_York").strftime("%Y-%m-%d") == giorno]
+        if seduta:
+            # mai fuori dal minimo-massimo ufficiali della giornata
+            df.at[ix, "Close"] = min(max(float(seduta[-1]), df.at[ix, "Low"]), df.at[ix, "High"])
+            stimate.append(giorno)
+    return df, stimate
+
+
 def main():
     import yfinance as yf
     now_ny = pd.Timestamp.now(tz="America/New_York")
     out = {"aggiornato_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
            "nota": "candele giornaliere chiuse (prezzi non rettificati), pattern calcolati sull'ultima candela chiusa",
            "tickers": {}}
+    docs = Path(__file__).resolve().parent / "docs"
+    pubblicati = carica_pubblicato(docs / "lab_data.json")
     for t in UNIVERSE:
         try:
             df = yf.Ticker(t).history(period="14mo", interval="1d", auto_adjust=False)
@@ -313,7 +346,14 @@ def main():
         if df is None or df.empty:
             continue
         df.index = pd.to_datetime(df.index).tz_convert("America/New_York")
-        df = closed_bars(df[["Open", "High", "Low", "Close", "Volume"]].dropna(), now_ny)
+        df = closed_bars(df[["Open", "High", "Low", "Close", "Volume"]], now_ny)
+        try:
+            df, stimate = completa_chiusure(
+                df, pubblicati.get(t), lambda: yf.Ticker(t).history(period="5d", interval="5m", auto_adjust=False))
+        except Exception as e:  # il recupero è un rinforzo: se fallisce si torna al comportamento di prima
+            print("chiusura mancante non recuperata", t, e)
+            stimate = []
+        df = df.dropna()
         if len(df) < 25:
             continue
         sma20 = float(df["Close"].rolling(20).mean().iloc[-1])
@@ -322,8 +362,10 @@ def main():
         out["tickers"][t] = {"candele": bars, "media20": round(sma20, 4),
                              "sopra_media20": bool(df["Close"].iloc[-1] > sma20), "pattern": patterns(df),
                              "indicatori": indicators(df)}
-    docs = Path(__file__).resolve().parent / "docs"
-    tenuti = non_tornare_indietro(out["tickers"], carica_pubblicato(docs / "lab_data.json"))
+        if stimate:
+            out["tickers"][t]["chiusure_ricostruite"] = stimate
+            print("::warning::chiusura vuota su Yahoo, ricostruita dai prezzi a 5 minuti:", t, ", ".join(stimate))
+    tenuti = non_tornare_indietro(out["tickers"], pubblicati)
     if tenuti:
         print("::warning::barra più recente vuota su Yahoo, tengo la candela già pubblicata:", ", ".join(tenuti))
     last_days = {v["candele"][-1][0] for v in out["tickers"].values()}

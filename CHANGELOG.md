@@ -3,6 +3,18 @@
 Ogni modifica automatica o manuale va annotata qui: data, area (tecnica / laboratorio / strategia),
 cosa è cambiato, perché (con i numeri) e come annullarla. Regole: vedi `regole/governance` nel Laboratorio.
 
+## 2026-12-23 — tecnica: lab_data.json non perde più la candela se Yahoo lascia vuota solo la chiusura
+- **Cosa**: in `lab_data.py`, se una delle ultime 5 sedute finite ha apertura, massimo e minimo ma chiusura vuota, la
+  chiusura si prende dalla candela già pubblicata oppure dall'ultimo prezzo a 5 minuti di quella seduta. Nel secondo
+  caso il ticker porta `chiusure_ricostruite: [date]` e il log lo segnala. Appena Yahoo ridà la chiusura vince il dato
+  ufficiale. Formule, filtri, bot, strategia e stato invariati. 3 test nuovi in `tests/test_lab_data.py`.
+- **Perché**: 23/12 alle 13:55 UTC, diagnosi su GitHub (branch `prova/2026-12-23-barra-vuota`): SPY, SMH e TLT hanno per
+  il 22/12 Open/High/Low/Volume e solo Close vuoto; `dropna` toglieva l'intera candela e il file era fermo al 21/12 in
+  piena pre-apertura. Il 24/12 sarebbe rimasto un buco tra il 21 e il 23/12, con pattern, gap e medie sbagliati.
+- **Limite**: la chiusura ricostruita non è quella d'asta: il 22/12 SPY 728,68 contro 728,70, SMH 443,93 contro 443,85,
+  TLT 79,895 contro 79,88 (scarto massimo 0,02%).
+- **Annullare**: `git revert` di questo commit.
+
 ## 2026-12-23 — tecnica: la staffetta avvia Paperbot alle 22:10 UTC
 - **Cosa**: `scripts/staffetta.py` alle 22:10 UTC lun-ven chiama `scripts/sveglia_bot.py`, che avvia Paperbot (azione
   `esegui`) solo se non è già partito dopo le 22:05 (il limite della sveglia passa da 22:30 a 22:05). Il venerdì la
