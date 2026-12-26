@@ -324,6 +324,25 @@ def test_variazione_futures_stesso_contratto_dopo_rollover():
     assert v["riferimento_seduta"] == "2026-12-18" and v["variazione_pct"] == 0.24
 
 
+def test_variazione_futures_di_sera_non_e_sempre_zero():
+    # 23/12/2026 18:30 ET: la riga giornaliera del 23/12 conteneva l'ultimo prezzo della sera (7454,50) invece del
+    # settlement (7441,50): lab_data pubblicava +0,00%
+    from lab_data import variazione_futures
+    ny = "America/New_York"
+    g = pd.DataFrame({"Close": [7383.5, 7454.5]}, index=pd.to_datetime(["2026-12-22", "2026-12-23"]).tz_localize(ny))
+    m = pd.DataFrame({"Close": [7390.0, 7443.0, 7453.25, 7454.5]},
+                     index=pd.to_datetime(["2026-12-22 18:00", "2026-12-23 15:45", "2026-12-23 16:45",
+                                           "2026-12-23 18:30"]).tz_localize(ny))
+    v = variazione_futures(g, m, (16, 0))
+    assert v["riferimento"] == 7443.0 and v["riferimento_seduta"] == "2026-12-23"
+    assert v["variazione_pct"] == 0.15 and v["riferimento_provvisorio"] is True
+    # la mattina dopo la riga contiene il settlement ufficiale: calcolo invariato, nessun segno di provvisorio
+    g.iloc[-1] = 7441.5
+    m2 = pd.concat([m, pd.DataFrame({"Close": [7458.0]}, index=pd.to_datetime(["2026-12-24 07:00"]).tz_localize(ny))])
+    v = variazione_futures(g, m2, (16, 0))
+    assert v["riferimento"] == 7441.5 and "riferimento_provvisorio" not in v
+
+
 def test_contratti_petrolio_e_oro():
     from lab_data import contratto_petrolio, contratto_oro, contratto_per
     # WTI gennaio 2027 scade il 22/12/2026 (3 gg lavorativi prima di ven 25/12): dal 15/12 si usa febbraio
