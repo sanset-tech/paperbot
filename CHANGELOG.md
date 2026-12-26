@@ -3,6 +3,19 @@
 Ogni modifica automatica o manuale va annotata qui: data, area (tecnica / laboratorio / strategia),
 cosa è cambiato, perché (con i numeri) e come annullarla. Regole: vedi `regole/governance` nel Laboratorio.
 
+## 2026-12-26 — tecnica: di sera la variazione dei futures non è più sempre 0,00%
+- **Cosa**: in `lab_data.py` (`variazione_futures`), tra le 18:00 e mezzanotte di New York il riferimento di ES, NQ, RTY,
+  petrolio e oro è il prezzo dello stesso contratto all'ora del settlement (16:00; petrolio 14:30; oro 13:30), segnato
+  `riferimento_provvisorio: true`. Nelle altre ore il calcolo è identico: settlement ufficiale. Filtri, bot, strategia
+  e stato invariati. 1 test nuovo (fallisce sul codice vecchio), 79 passano.
+- **Perché**: in quelle ore Yahoo mette nella riga giornaliera di oggi l'ultimo prezzo della sera, non il settlement:
+  ultimo e riferimento coincidevano e lab_data pubblicava 0,00% in tutti gli 11 giri serali dal 21 al 23/12 (es. 23/12
+  18:30 ET 7454,50 su 7454,50 invece di +0,17% su 7441,50). Il pre-apertura non era toccato: dalle 02:30 ET il
+  riferimento era giusto. Verifica su dati Yahoo veri (branch `prova/2026-12-26-es-sera`, esecuzione 51929011499):
+  30 casi (5 contratti, 6 sere), scarto massimo dalla variazione vera 0,10 punti.
+- **Limite**: tra mezzanotte e le 02:30 ET non ci sono letture per sapere quando Yahoo corregge la riga.
+- **Annullare**: `git revert` di questo commit.
+
 ## 2026-12-23 — tecnica: lab_data.json riprende anche le barre assenti dentro la serie
 - **Cosa**: `lab_data.py` riempie le barre del tutto assenti in mezzo alla serie con le candele già pubblicate (campo
   `barre_riprese`, avviso nel log). Il volume di quelle barre non è pubblicato: `volume_relativo` usa solo le barre

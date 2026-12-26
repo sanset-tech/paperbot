@@ -151,9 +151,16 @@ def seduta_futures(ts: pd.Timestamp):
     return (ts.tz_convert("America/New_York") + pd.Timedelta(hours=7)).date()
 
 
-def variazione_futures(d: pd.DataFrame, m: pd.DataFrame):
+# Ora di New York in cui la borsa fissa il settlement giornaliero (S&P/Nasdaq/Russell, petrolio, oro)
+ORA_SETTLEMENT = {"ES=F": (16, 0), "NQ=F": (16, 0), "RTY=F": (16, 0), "CL=F": (14, 30), "GC=F": (13, 30)}
+
+
+def variazione_futures(d: pd.DataFrame, m: pd.DataFrame, ora_settlement: tuple = (16, 0)):
     """Ultimo prezzo (barra 15 min più recente) e riferimento = settlement della seduta precedente
-    (Close giornaliero dello STESSO contratto, riga con data < seduta dell'ultimo prezzo)."""
+    (Close giornaliero dello STESSO contratto, riga con data < seduta dell'ultimo prezzo).
+    Tra le 18:00 e mezzanotte ET Yahoo scrive nella riga di oggi l'ultimo prezzo della sera, non il settlement: il
+    riferimento era uguale all'ultimo e la variazione sempre 0,00 (21, 22 e 23/12/2026). In quelle ore si usa il prezzo
+    dello stesso contratto all'ora del settlement, segnato con riferimento_provvisorio."""
     if m is None or m.empty or d is None or d.empty:
         return None
     ts = m.index[-1]
@@ -162,8 +169,17 @@ def variazione_futures(d: pd.DataFrame, m: pd.DataFrame):
     if prima.empty:
         return None
     last, ref = float(m["Close"].iloc[-1]), float(prima["Close"].iloc[-1])
+    giorno, extra = prima.index[-1].date(), {}
+    ny = m.index.tz_localize("UTC") if m.index.tz is None else m.index
+    ny = ny.tz_convert("America/New_York")
+    if ny[-1].date() == giorno:
+        fino = m["Close"][[seduta_futures(t) == giorno and (t.date() < giorno or (t.hour, t.minute) < ora_settlement)
+                           for t in ny]]
+        if len(fino):
+            ref = float(fino.iloc[-1])
+        extra = {"riferimento_provvisorio": True}
     return {"ultimo": round(last, 3), "variazione_pct": round(100 * (last / ref - 1), 2),
-            "riferimento": round(ref, 3), "riferimento_seduta": prima.index[-1].strftime("%Y-%m-%d"), "ts": ts}
+            "riferimento": round(ref, 3), "riferimento_seduta": giorno.strftime("%Y-%m-%d"), "ts": ts, **extra}
 
 
 def market_snapshot() -> dict:
@@ -200,13 +216,16 @@ def market_snapshot() -> dict:
             try:
                 v = variazione_futures(
                     yf.Ticker(c).history(period="10d", interval="1d", auto_adjust=False).dropna(subset=["Close"]),
-                    yf.Ticker(c).history(period="5d", interval="15m", auto_adjust=False).dropna(subset=["Close"]))
+                    yf.Ticker(c).history(period="5d", interval="15m", auto_adjust=False).dropna(subset=["Close"]),
+                    ORA_SETTLEMENT[t])
             except Exception as e:
                 print("errore", c, e)
             if v:
                 out[t].update({"ultimo": v["ultimo"], "variazione_pct": v["variazione_pct"], "contratto": c,
                                "riferimento": v["riferimento"], "riferimento_seduta": v["riferimento_seduta"],
                                "ora": v["ts"].strftime("%Y-%m-%d %H:%M %Z")})
+                if v.get("riferimento_provvisorio"):
+                    out[t]["riferimento_provvisorio"] = True
                 out[t]["eta_ore"], out[t]["vecchio"] = quote_age(t, v["ts"], pd.Timestamp.now(tz="UTC"))
             else:
                 out[t]["contratto"] = None
