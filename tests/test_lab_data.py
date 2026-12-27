@@ -149,3 +149,32 @@ def test_barra_assente_non_ripresa_se_i_prezzi_non_coincidono():
     doppie = [[ix.strftime("%Y-%m-%d"), *(float(x) * 2 for x in r)]
               for ix, r in df[["Open", "High", "Low", "Close"]].tail(5).iterrows()]  # split 2:1
     assert lab_data.riempi_buchi(df.drop(df.index[-2]), doppie)[1] == []
+
+
+def _vix(monkeypatch, chiusure, ieri=17.36):
+    """Mercato finto (solo VIX): righe giornaliere fino a oggi e barre a 15 minuti di ieri e di oggi."""
+    oggi = pd.Timestamp.now(tz="America/Chicago").normalize()
+    giorni = [oggi - pd.Timedelta(days=k) for k in range(len(chiusure) - 1, -1, -1)]
+    d = pd.DataFrame({"Close": chiusure}, index=pd.DatetimeIndex(giorni))
+    m = pd.DataFrame({"Close": [17.6, ieri, 17.3, 17.12]}, index=pd.DatetimeIndex(
+        [giorni[-2] + pd.Timedelta(hours=9), giorni[-2] + pd.Timedelta(hours=15),
+         oggi + pd.Timedelta(minutes=15), oggi + pd.Timedelta(minutes=30)]))
+    ticker = lambda t: types.SimpleNamespace(history=lambda interval, **k: (d if interval == "1d" else m).copy())
+    monkeypatch.setitem(sys.modules, "yfinance", types.SimpleNamespace(Ticker=ticker))
+    monkeypatch.setattr(lab_data, "MARKET", {"^VIX": "VIX (paura)"})
+    return lab_data.market_snapshot()["^VIX"], giorni[-2].strftime("%Y-%m-%d")
+
+
+def test_chiusura_di_ieri_vuota_non_sposta_il_riferimento_di_due_sedute(monkeypatch):
+    # 23/12/2026 13:30 UTC: chiusura del 22/12 vuota, VIX +0,71% (sul 21/12) invece di -1,38%
+    v, ieri = _vix(monkeypatch, [16.0, 16.5, 17.39, 17.0, float("nan"), 17.12])
+    assert v["variazione_pct"] == -1.38
+    assert (v["riferimento"], v["riferimento_seduta"], v["riferimento_provvisorio"]) == (17.36, ieri, True)
+
+
+def test_chiusura_ufficiale_presente_resta_il_riferimento(monkeypatch):
+    v, ieri = _vix(monkeypatch, [16.0, 16.5, 17.39, 17.0, 17.4, 17.12])
+    assert v["variazione_pct"] == -1.61 and v["riferimento_seduta"] == ieri and "riferimento_provvisorio" not in v
+    # la riga di oggi vuota non viene inventata: il riferimento resta l'ultima chiusura
+    v, ieri = _vix(monkeypatch, [16.0, 16.5, 17.39, 17.0, 17.4, float("nan")])
+    assert v["seduta_di_oggi"] is False and v["riferimento_seduta"] == ieri

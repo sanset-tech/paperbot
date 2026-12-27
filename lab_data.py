@@ -182,6 +182,23 @@ def variazione_futures(d: pd.DataFrame, m: pd.DataFrame, ora_settlement: tuple =
             "riferimento": round(ref, 3), "riferimento_seduta": giorno.strftime("%Y-%m-%d"), "ts": ts, **extra}
 
 
+def riempi_chiusure_mercato(d: pd.DataFrame, m: pd.DataFrame) -> tuple[pd.DataFrame, list[str]]:
+    """Yahoo può lasciare vuota la chiusura della seduta appena finita: dropna la toglieva e il riferimento diventava
+    la chiusura di due sedute prima (23/12/2026: VIX +0,71% invece di -1,4%). La chiusura vuota di una seduta passata
+    si prende dall'ultima barra a 15 minuti di quel giorno; la riga di oggi non si tocca. Ritorna le date riempite."""
+    if m is None or m.empty or d.empty or d.index.tz is None or m.index.tz is None:
+        return d, []
+    d, date = d.copy(), []
+    oggi = pd.Timestamp.now(tz=d.index.tz).date()
+    giorni = m.index.tz_convert(d.index.tz).date
+    for ix in d.index[d["Close"].isna()]:
+        seduta = m["Close"][giorni == ix.date()]
+        if ix.date() < oggi and len(seduta):
+            d.at[ix, "Close"] = float(seduta.iloc[-1])
+            date.append(ix.strftime("%Y-%m-%d"))
+    return d, date
+
+
 def market_snapshot() -> dict:
     """Variazione di ogni mercato rispetto alla sua ultima chiusura, al momento dell'esecuzione."""
     import yfinance as yf
@@ -193,8 +210,9 @@ def market_snapshot() -> dict:
         except Exception as e:
             print("errore", t, e)
             continue
-        d = d.dropna(subset=["Close"]) if d is not None else d
         m = m.dropna(subset=["Close"]) if m is not None else m
+        d, ricostruite = riempi_chiusure_mercato(d, m) if d is not None else (d, [])
+        d = d.dropna(subset=["Close"]) if d is not None else d
         if d is None or len(d) < 2:
             continue
         last = float(m["Close"].iloc[-1]) if m is not None and not m.empty else float(d["Close"].iloc[-1])
@@ -206,6 +224,11 @@ def market_snapshot() -> dict:
         out[t] = {"nome": name, "ultimo": round(last, 3), "variazione_pct": round(100 * (last / ref - 1), 2),
                   "seduta_di_oggi": traded_today,
                   "ora": (m.index[-1] if m is not None and not m.empty else day).strftime("%Y-%m-%d %H:%M %Z")}
+        rif = d.index[-2 if traded_today else -1].strftime("%Y-%m-%d")
+        out[t].update({"riferimento": round(ref, 3), "riferimento_seduta": rif})
+        if rif in ricostruite:
+            out[t]["riferimento_provvisorio"] = True
+            print("::warning::chiusura vuota su Yahoo, riferimento dai prezzi a 15 minuti:", t, rif)
         eta, vecchio = quote_age(t, m.index[-1] if m is not None and not m.empty else day,
                                  pd.Timestamp.now(tz="UTC"))
         out[t]["eta_ore"], out[t]["vecchio"] = eta, vecchio
@@ -224,6 +247,7 @@ def market_snapshot() -> dict:
                 out[t].update({"ultimo": v["ultimo"], "variazione_pct": v["variazione_pct"], "contratto": c,
                                "riferimento": v["riferimento"], "riferimento_seduta": v["riferimento_seduta"],
                                "ora": v["ts"].strftime("%Y-%m-%d %H:%M %Z")})
+                out[t].pop("riferimento_provvisorio", None)  # vale solo quello del contratto esplicito
                 if v.get("riferimento_provvisorio"):
                     out[t]["riferimento_provvisorio"] = True
                 out[t]["eta_ore"], out[t]["vecchio"] = quote_age(t, v["ts"], pd.Timestamp.now(tz="UTC"))

@@ -3,6 +3,21 @@
 Ogni modifica automatica o manuale va annotata qui: data, area (tecnica / laboratorio / strategia),
 cosa è cambiato, perché (con i numeri) e come annullarla. Regole: vedi `regole/governance` nel Laboratorio.
 
+## 2026-12-27 — tecnica: VIX, Stoxx, Nikkei, Treasury e dollaro non usano più la chiusura di due sedute prima
+- **Cosa**: in `lab_data.py` (`market_snapshot`), se la riga giornaliera di una seduta passata ha la chiusura vuota,
+  si riempie con l'ultima barra a 15 minuti di quel giorno (`riempi_chiusure_mercato`), con
+  `riferimento_provvisorio: true` e un avviso nel log. Tutti i mercati pubblicano ora `riferimento` e
+  `riferimento_seduta`, prima presenti solo sui futures. Futures, filtri, bot, strategia e stato invariati. 2 test nuovi.
+- **Perché**: `dropna` toglieva la riga e il riferimento diventava la chiusura della seduta precedente. Storia git: il
+  23/12 per tutto il pre-apertura il VIX era confrontato con 17,00 (21/12) e non con 17,36 (22/12): alle 13:30 UTC
+  +0,71% invece di -1,38%, segno sbagliato; Stoxx sul 21/12 (6160,50) invece che sul 22/12 (6173,30). Stesso difetto il
+  16/12 alle 08:33 UTC (VIX su 24,61 invece di 25,40), rientrato entro le 13:33. Il filtro `vix_alto` usa il livello,
+  non la variazione: non era toccato.
+- **Limite**: che la riga arrivi con la chiusura vuota è provato sugli ETF lo stesso giorno, non su questi indici: se
+  invece manca del tutto non si riempie, ma `riferimento_seduta` ora lo rende visibile. Ultima barra e chiusura
+  ufficiale possono differire di poco (Nikkei 23/12: 0,09%).
+- **Annullare**: `git revert` di questo commit.
+
 ## 2026-12-26 — tecnica: di sera la variazione dei futures non è più sempre 0,00%
 - **Cosa**: in `lab_data.py` (`variazione_futures`), tra le 18:00 e mezzanotte di New York il riferimento di ES, NQ, RTY,
   petrolio e oro è il prezzo dello stesso contratto all'ora del settlement (16:00; petrolio 14:30; oro 13:30), segnato
