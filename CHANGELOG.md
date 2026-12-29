@@ -3,6 +3,17 @@
 Ogni modifica automatica o manuale va annotata qui: data, area (tecnica / laboratorio / strategia),
 cosa è cambiato, perché (con i numeri) e come annullarla. Regole: vedi `regole/governance` nel Laboratorio.
 
+## 2026-12-29 — tecnica: un riferimento di mercato già pubblicato non si perde se Yahoo toglie la seduta
+- **Cosa**: in `lab_data.py` (`market_snapshot`, `riferimento_pubblicato`), per VIX, Stoxx, Nikkei, Treasury e dollaro, se
+  il riferimento calcolato è di una seduta più vecchia di quello già in `docs/lab_data.json`, si tiene quello pubblicato
+  con `riferimento_conservato: true` e un avviso nel log. Appena Yahoo ridà la riga vince il dato nuovo. Futures, filtri,
+  bot, strategia e stato invariati. 1 test nuovo. Completa 2396448 (che riempie solo le chiusure con barre a 15 minuti).
+- **Perché**: il 27/12 il file aveva la chiusura Stoxx del 24/12 (6257,19); il 28/12 dalle 10:30 UTC per tutta la seduta il
+  riferimento è tornato al 23/12 (6241,50). Alle 13:30 UTC: +0,29% invece di +0,04%; a fine seduta +0,70% invece di +0,45%.
+- **Limite**: serve che la chiusura sia stata pubblicata almeno una volta come riferimento. Non verificato se su Yahoo la
+  riga fosse assente o vuota: la correzione copre entrambi i casi.
+- **Annullare**: `git revert` di questo commit.
+
 ## 2026-12-27 — tecnica: VIX, Stoxx, Nikkei, Treasury e dollaro non usano più la chiusura di due sedute prima
 - **Cosa**: in `lab_data.py` (`market_snapshot`), se la riga giornaliera di una seduta passata ha la chiusura vuota,
   si riempie con l'ultima barra a 15 minuti di quel giorno (`riempi_chiusure_mercato`), con

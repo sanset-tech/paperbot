@@ -31,7 +31,7 @@ def test_barra_svuotata_da_yahoo_non_fa_tornare_indietro(tmp_path, monkeypatch):
     serie = {"df": _serie("2026-12-22")}
     monkeypatch.setitem(sys.modules, "yfinance", _yf_finto(serie))
     monkeypatch.setattr(lab_data, "__file__", str(tmp_path / "lab_data.py"))
-    monkeypatch.setattr(lab_data, "market_snapshot", lambda: {})
+    monkeypatch.setattr(lab_data, "market_snapshot", lambda *a: {})
     monkeypatch.setattr(lab_data, "closed_bars", lambda df, now: df)
     out = tmp_path / "docs" / "lab_data.json"
 
@@ -73,7 +73,7 @@ def _yf_chiusura_vuota(giornaliero, intraday):
 def _prepara(tmp_path, monkeypatch, giornaliero, intraday):
     monkeypatch.setitem(sys.modules, "yfinance", _yf_chiusura_vuota(giornaliero, intraday))
     monkeypatch.setattr(lab_data, "__file__", str(tmp_path / "lab_data.py"))
-    monkeypatch.setattr(lab_data, "market_snapshot", lambda: {})
+    monkeypatch.setattr(lab_data, "market_snapshot", lambda *a: {})
     monkeypatch.setattr(lab_data, "closed_bars", lambda df, now: df)
     return tmp_path / "docs" / "lab_data.json"
 
@@ -126,7 +126,7 @@ def test_barra_assente_in_mezzo_ripresa_dal_file_pubblicato(tmp_path, monkeypatc
     serie = {"df": intera.iloc[:-1]}
     monkeypatch.setitem(sys.modules, "yfinance", _yf_finto(serie))
     monkeypatch.setattr(lab_data, "__file__", str(tmp_path / "lab_data.py"))
-    monkeypatch.setattr(lab_data, "market_snapshot", lambda: {})
+    monkeypatch.setattr(lab_data, "market_snapshot", lambda *a: {})
     monkeypatch.setattr(lab_data, "closed_bars", lambda df, now: df)
 
     def giro(df):
@@ -178,3 +178,30 @@ def test_chiusura_ufficiale_presente_resta_il_riferimento(monkeypatch):
     # la riga di oggi vuota non viene inventata: il riferimento resta l'ultima chiusura
     v, ieri = _vix(monkeypatch, [16.0, 16.5, 17.39, 17.0, 17.4, float("nan")])
     assert v["seduta_di_oggi"] is False and v["riferimento_seduta"] == ieri
+
+
+def test_seduta_sparita_non_sposta_il_riferimento_gia_pubblicato(monkeypatch):
+    # 28/12/2026: chiusura Stoxx del 24/12 (6257,19) pubblicata il 27/12, poi riga assente su Yahoo: riferimento al 23/12
+    oggi = pd.Timestamp.now(tz="Europe/Berlin").normalize()
+    g = [oggi - pd.Timedelta(days=k) for k in (5, 4, 1, 0)]
+    iso = [x.strftime("%Y-%m-%d") for x in g]
+    m = pd.DataFrame({"Close": [6259.68]}, index=pd.DatetimeIndex([oggi + pd.Timedelta(minutes=1)]))
+
+    def stoxx(giornaliere, voce):
+        d = pd.DataFrame({"Close": list(giornaliere.values())}, index=pd.DatetimeIndex(list(giornaliere)))
+        ticker = lambda t: types.SimpleNamespace(history=lambda interval, **k: (d if interval == "1d" else m).copy())
+        monkeypatch.setitem(sys.modules, "yfinance", types.SimpleNamespace(Ticker=ticker))
+        monkeypatch.setattr(lab_data, "MARKET", {"^STOXX50E": "Euro Stoxx 50"})
+        return lab_data.market_snapshot({"^STOXX50E": voce})["^STOXX50E"]
+
+    buco = {g[0]: 6200.0, g[1]: 6241.5, g[3]: 6259.68}
+    pubblicata = {"riferimento": 6257.19, "riferimento_seduta": iso[2]}
+    v = stoxx(buco, pubblicata)
+    assert (v["variazione_pct"], v["riferimento"], v["riferimento_seduta"]) == (0.04, 6257.19, iso[2])
+    assert v["riferimento_conservato"] is True and "riferimento_provvisorio" not in v
+    assert stoxx(buco, v)["riferimento_seduta"] == iso[2]  # resta anche nei giri successivi
+    # se Yahoo ridà la riga vince il dato nuovo; un riferimento più vecchio, di oggi o mancante non si usa
+    v = stoxx({**{g[1]: 6241.5, g[2]: 6258.0}, g[3]: 6259.68}, pubblicata)
+    assert v["riferimento"] == 6258.0 and "riferimento_conservato" not in v
+    for voce in ({"riferimento": 1.0, "riferimento_seduta": iso[0]}, {"riferimento": 1.0, "riferimento_seduta": iso[3]}, {}):
+        assert stoxx(buco, voce)["riferimento"] == 6241.5

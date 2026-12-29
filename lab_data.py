@@ -199,8 +199,17 @@ def riempi_chiusure_mercato(d: pd.DataFrame, m: pd.DataFrame) -> tuple[pd.DataFr
     return d, date
 
 
-def market_snapshot() -> dict:
-    """Variazione di ogni mercato rispetto alla sua ultima chiusura, al momento dell'esecuzione."""
+def riferimento_pubblicato(voce: dict | None, rif: str, oggi: str):
+    """Se Yahoo non dà più la riga di una seduta già pubblicata come riferimento, il confronto tornava alla seduta prima
+    (28/12/2026: Stoxx sul 23/12, 6241,50, con il 24/12, 6257,19, già pubblicato il 27/12: +0,29% invece di +0,04%).
+    Ritorna (riferimento, data) già pubblicati se sono più recenti di `rif` e precedenti a oggi, altrimenti None."""
+    ref, data = (voce or {}).get("riferimento"), (voce or {}).get("riferimento_seduta")
+    return (float(ref), data) if ref and data and rif < data < oggi else None
+
+
+def market_snapshot(pubblicato: dict | None = None) -> dict:
+    """Variazione di ogni mercato rispetto alla sua ultima chiusura, al momento dell'esecuzione.
+    `pubblicato`: mercato_pre_apertura dell'ultimo lab_data.json, per non perdere un riferimento già noto."""
     import yfinance as yf
     out = {}
     for t, name in MARKET.items():
@@ -221,11 +230,21 @@ def market_snapshot() -> dict:
         # seduta di oggi già iniziata: confronto con la chiusura precedente; altrimenti con l'ultima chiusura
         traded_today = day.date() == today
         ref = float(d["Close"].iloc[-2]) if traded_today else float(d["Close"].iloc[-1])
+        rif = d.index[-2 if traded_today else -1].strftime("%Y-%m-%d")
+        voce = (pubblicato or {}).get(t)
+        # i futures hanno il loro riferimento (stesso contratto), calcolato sotto
+        noto = None if contratto_per(t, today) else riferimento_pubblicato(voce, rif, today.strftime("%Y-%m-%d"))
+        if noto:
+            print("::warning::seduta assente su Yahoo, tengo il riferimento già pubblicato:", t, noto[1], "invece di", rif)
+            ref, rif = noto
         out[t] = {"nome": name, "ultimo": round(last, 3), "variazione_pct": round(100 * (last / ref - 1), 2),
                   "seduta_di_oggi": traded_today,
                   "ora": (m.index[-1] if m is not None and not m.empty else day).strftime("%Y-%m-%d %H:%M %Z")}
-        rif = d.index[-2 if traded_today else -1].strftime("%Y-%m-%d")
         out[t].update({"riferimento": round(ref, 3), "riferimento_seduta": rif})
+        if noto:
+            out[t]["riferimento_conservato"] = True
+            if voce.get("riferimento_provvisorio"):
+                out[t]["riferimento_provvisorio"] = True
         if rif in ricostruite:
             out[t]["riferimento_provvisorio"] = True
             print("::warning::chiusura vuota su Yahoo, riferimento dai prezzi a 15 minuti:", t, rif)
@@ -319,10 +338,10 @@ def closed_bars(df: pd.DataFrame, now_ny: pd.Timestamp) -> pd.DataFrame:
     return df
 
 
-def carica_pubblicato(path: Path) -> dict:
-    """Voci per ticker dell'ultimo lab_data.json pubblicato ({} se manca o non è leggibile)."""
+def carica_pubblicato(path: Path, chiave: str = "tickers") -> dict:
+    """Sezione `chiave` (per ticker) dell'ultimo lab_data.json pubblicato ({} se manca o non è leggibile)."""
     try:
-        return json.loads(path.read_text(encoding="utf-8")).get("tickers") or {}
+        return json.loads(path.read_text(encoding="utf-8")).get(chiave) or {}
     except (OSError, ValueError, AttributeError):
         return {}
 
@@ -443,7 +462,7 @@ def main():
         "pct_sopra_media50": round(100 * sum(1 for v in tk if v["indicatori"]["sopra_media50"]) / max(1, len(tk))),
         "pct_sopra_media20": round(100 * sum(1 for v in tk if v["sopra_media20"]) / max(1, len(tk)))}
     try:
-        out["mercato_pre_apertura"] = market_snapshot()
+        out["mercato_pre_apertura"] = market_snapshot(carica_pubblicato(docs / "lab_data.json", "mercato_pre_apertura"))
     except Exception as e:  # il quadro di mercato è un extra: non deve bloccare le candele
         print("quadro di mercato non disponibile:", e)
     docs.mkdir(exist_ok=True)
