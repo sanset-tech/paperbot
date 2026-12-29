@@ -340,3 +340,5 @@
 2026-12-29 04:12:17,509 [INFO] Alpaca: posizioni allineate al simulatore
 2026-12-29 04:57:06,474 [INFO] Nessuna nuova barra chiusa da processare (ultima: 2026-12-28).
 2026-12-29 04:57:06,737 [INFO] Alpaca: posizioni allineate al simulatore
+2026-12-29 14:54:09,263 [INFO] Nessuna nuova barra chiusa da processare (ultima: 2026-12-28).
+2026-12-29 14:54:09,463 [INFO] Alpaca: mercato aperto, ordini non inviati (eseguirebbero a prezzi diversi dall'apertura simulata); riprovo alla prossima esecuzione
