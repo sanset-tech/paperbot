@@ -6,6 +6,7 @@ import math
 import os
 import tempfile
 from dataclasses import asdict, dataclass, field
+from datetime import date
 from pathlib import Path
 
 
@@ -72,9 +73,11 @@ class PaperBroker:
         scende senza contropartita. Nel backtest NON va usato: i prezzi rettificati contengono già i dividendi.
         Si può ripetere: ogni stacco si accredita una volta sola. Se arriva in ritardo corregge anche i giorni
         già registrati, dallo stacco in poi. Importi lordi, alla data di stacco (come nel backtest)."""
-        done = {(d["date"], d["ticker"]) for d in self.dividends}
+        def done(ds, t):  # anche con una data vicina: due fonti possono differire di un giorno
+            return any(d["ticker"] == t and abs((date.fromisoformat(d["date"]) - date.fromisoformat(ds)).days) <= 5
+                       for d in self.dividends)
         new = sorted((ds, t, float(per)) for t, s in divs.items() for ds, per in s.items()
-                     if per > 0 and (ds, t) not in done and self.last_processed and ds <= self.last_processed)
+                     if per > 0 and not done(ds, t) and self.last_processed and ds <= self.last_processed)
         events = []
         for ds, t, per in new:
             qty = self.qty_before(t, ds)

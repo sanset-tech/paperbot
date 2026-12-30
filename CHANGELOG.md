@@ -3,6 +3,17 @@
 Ogni modifica automatica o manuale va annotata qui: data, area (tecnica / laboratorio / strategia),
 cosa è cambiato, perché (con i numeri) e come annullarla. Regole: vedi `regole/governance` nel Laboratorio.
 
+## 2026-12-30 — tecnica: dividendi che Yahoo non riporta (DBC del 21/12)
+- **Cosa**: nuovo `dividendi_manuali.csv` (data di stacco, ETF, importo, fonte). Un dividendo scritto lì si usa solo se
+  Yahoo non ne ha uno entro 5 giorni: entra in cassa e rettifica i prezzi prima dello stacco, con la stessa formula di
+  Yahoo. Formule, soglie e ordini invariati; cambia il dato di DBC su cui lavora il segnale. 3 test nuovi, 93 passano.
+- **Perché**: primo giro con i dividendi (07:40 UTC): accreditati SPY e VNQ, non DBC. Yahoo non riporta lo stacco del
+  21/12 (0,8643 $, confermato da Fidelity e CNBC). Senza rettifica la storia di DBC è sfasata di circa il 3% verso
+  l'alto: momentum e confronto con la media a 200 giorni risultano peggiori del vero, a ridosso del ribilanciamento del
+  4/1. I valori con e senza sono nel ramo `ricerca/2026-12-30-migliorie`.
+- **Limite**: il file si compila a mano; un altro dividendo mancante si scopre solo controllando.
+- **Annullare**: `git revert` di questo commit (l'accredito già fatto resta nello stato).
+
 ## 2026-12-30 — tecnica: i dividendi entrano nel portafoglio virtuale
 - **Cosa**: a ogni giro il bot legge da Yahoo i dividendi degli ETF comprati e accredita in cassa quelli staccati e non
   ancora incassati (`PaperBroker.credit_dividends`, elenco `dividends` nello stato, riga nel report e casella nella

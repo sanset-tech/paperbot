@@ -1,0 +1,4 @@
+# Dividendi che Yahoo non riporta. Si usano solo se Yahoo non ne ha uno entro 5 giorni: se poi lo aggiunge, vince Yahoo.
+# date = giorno di stacco (ex-date), per_share = $ lordi per quota, fonte = dove è stato verificato
+date,ticker,per_share,fonte
+2026-12-21,DBC,0.8643,Fidelity e CNBC (controllati il 30/12/2026)

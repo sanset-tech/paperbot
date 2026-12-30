@@ -13,6 +13,8 @@ import pandas as pd
 
 log = logging.getLogger(__name__)
 COLS = ["Open", "High", "Low", "Close", "Volume"]
+MANUAL_DIVIDENDS = Path(__file__).resolve().parent.parent / "dividendi_manuali.csv"
+SAME_DIVIDEND_DAYS = 5  # due date di stacco più vicine di così sono lo stesso dividendo letto da due fonti
 
 
 def clean(df: pd.DataFrame, ticker: str) -> pd.DataFrame:
@@ -84,15 +86,42 @@ def adjust(raw: pd.DataFrame, ticker: str, recent: pd.DataFrame | None = None) -
     return df[COLS]
 
 
+def manual_dividends(path: Path = MANUAL_DIVIDENDS) -> dict:
+    """Dividendi che Yahoo non riporta, scritti a mano con la fonte: {ticker: {"YYYY-MM-DD": $ per quota}}."""
+    if not Path(path).exists():
+        return {}
+    out: dict = {}
+    for r in pd.read_csv(path, comment="#").itertuples():
+        out.setdefault(r.ticker, {})[str(pd.Timestamp(r.date).date())] = float(r.per_share)
+    return out
+
+
+def missing_dividends(manual: dict, yahoo: dict) -> dict:
+    """Dei dividendi scritti a mano, solo quelli che Yahoo non ha (nemmeno con una data vicina)."""
+    return {d: v for d, v in manual.items()
+            if all(abs((pd.Timestamp(d) - pd.Timestamp(y)).days) > SAME_DIVIDEND_DAYS for y in yahoo)}
+
+
+def apply_missing(df: pd.DataFrame, divs: dict) -> pd.DataFrame:
+    """Rettifica i prezzi prima dello stacco, come fa Yahoo quando il dividendo ce l'ha:
+    fattore = 1 - dividendo / chiusura della seduta prima dello stacco."""
+    df = df.copy()
+    for d, per in sorted(divs.items(), reverse=True):
+        before = df.index < pd.Timestamp(d)
+        if before.any() and (df.index >= pd.Timestamp(d)).any():  # prima dello stacco non c'è niente da rettificare
+            df.loc[before, ["Open", "High", "Low", "Close"]] *= 1 - per / float(df.loc[before, "Close"].iloc[-1])
+    return df
+
+
 def load_yfinance(tickers, start, end=None) -> dict[str, pd.DataFrame]:
     try:
         import yfinance as yf
     except ImportError as e:
         raise RuntimeError("yfinance non installato: pip install yfinance") from e
-    out = {}
+    out, manual = {}, manual_dividends()
     for t in tickers:
         tk = yf.Ticker(t)
-        raw = tk.history(start=start, end=end, auto_adjust=False, actions=False)
+        raw = tk.history(start=start, end=end, auto_adjust=False, actions=True)
         if raw is None or raw.empty:
             log.error("%s: nessun dato da yfinance, escluso", t)
             continue
@@ -103,6 +132,9 @@ def load_yfinance(tickers, start, end=None) -> dict[str, pd.DataFrame]:
             except Exception as e:  # la richiesta breve è solo un rinforzo
                 log.warning("%s: richiesta breve fallita (%s)", t, e)
         out[t] = clean(adjust(raw, t, recent), t)
+        if t in manual and (miss := missing_dividends(manual[t], corporate_actions(raw)[0])):
+            log.warning("%s: dividendi assenti su Yahoo, presi da %s: %s", t, MANUAL_DIVIDENDS.name, miss)
+            out[t] = apply_missing(out[t], miss)
     return out
 
 
@@ -125,7 +157,7 @@ def corporate_actions(raw: pd.DataFrame | None) -> tuple[dict, dict]:
 def load_actions(tickers, start) -> tuple[dict, dict]:
     """Dividendi e split degli ETF indicati da `start` in poi. Un errore di rete non ferma il bot:
     il ticker si salta e si ritenta alla prossima esecuzione."""
-    divs, splits = {}, {}
+    divs, splits, manual = {}, {}, manual_dividends()
     try:
         import yfinance as yf
     except ImportError:
@@ -135,6 +167,8 @@ def load_actions(tickers, start) -> tuple[dict, dict]:
             divs[t], splits[t] = corporate_actions(yf.Ticker(t).history(start=start, auto_adjust=False, actions=True))
         except Exception as e:
             log.warning("%s: dividendi e split non leggibili (%s), riprovo alla prossima esecuzione", t, e)
+            continue  # senza l'elenco di Yahoo non si sa se quelli scritti a mano sono doppi
+        divs[t].update(missing_dividends(manual.get(t, {}), divs[t]))
     return divs, splits
 
 

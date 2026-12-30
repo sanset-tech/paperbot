@@ -82,3 +82,26 @@ def test_il_backtest_non_accredita_dividendi():
     import run_backtest
     from bot import engine
     assert "dividend" not in inspect.getsource(run_backtest) + inspect.getsource(engine)
+
+
+def test_dividendo_mancante_su_yahoo_si_prende_dal_file(tmp_path):
+    f = tmp_path / "d.csv"
+    f.write_text("# nota\ndate,ticker,per_share,fonte\n2026-12-21,DBC,0.8643,prova\n")
+    man = dmod.manual_dividends(f)
+    assert man == {"DBC": {"2026-12-21": 0.8643}} and dmod.manual_dividends(tmp_path / "no.csv") == {}
+    assert dmod.missing_dividends(man["DBC"], {"2025-12-22": 0.7442}) == {"2026-12-21": 0.8643}
+    assert dmod.missing_dividends(man["DBC"], {"2026-12-22": 0.86}) == {}  # Yahoo lo ha: vince Yahoo
+
+
+def test_prezzi_rettificati_per_il_dividendo_mancante():
+    idx = pd.DatetimeIndex(["2026-12-17", "2026-12-18", "2026-12-21"])
+    df = pd.DataFrame({c: [20.0, 10.0, 9.0] for c in ("Open", "High", "Low", "Close")} | {"Volume": [1.0, 1, 1]}, index=idx)
+    out = dmod.apply_missing(df, {"2026-12-21": 1.0})
+    assert out["Close"].tolist() == pytest.approx([18.0, 9.0, 9.0]) and out["Volume"].tolist() == [1, 1, 1]
+    assert dmod.apply_missing(df, {"2026-12-22": 1.0}).equals(df)  # stacco non ancora avvenuto
+
+
+def test_stesso_dividendo_con_data_vicina_non_si_accredita_due_volte():
+    b = conto([("2026-12-10", "BUY", 5)], [("2026-12-18", 1000.0), ("2026-12-22", 1000.0)], 5)
+    b.credit_dividends({"X": {"2026-12-21": 0.8}})
+    assert b.credit_dividends({"X": {"2026-12-22": 0.8}}) == []
