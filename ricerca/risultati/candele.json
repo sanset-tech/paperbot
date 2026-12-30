@@ -1,0 +1,3003 @@
+{
+ "controllo_definizioni": {
+  "finestre": 1080,
+  "diverse": 0
+ },
+ "prove": 124,
+ "insiemi": {
+  "tutti": {
+   "n": 33850,
+   "giorni": 5195,
+   "media_netta": -0.134,
+   "ic90": [
+    -0.151,
+    -0.117
+   ],
+   "giusti_%": 43.8,
+   "eccesso_spy": -0.01,
+   "media_stop": -0.116,
+   "2006_2015": -0.155,
+   "dal_2016": -0.115,
+   "p": 1.0,
+   "dopo_3g": -0.146,
+   "dopo_5g": -0.167,
+   "dopo_10g": -0.131,
+   "eccesso_5g": -0.001
+  },
+  "in_osservazione (senza doji)": {
+   "n": 24355,
+   "giorni": 4993,
+   "media_netta": -0.152,
+   "ic90": [
+    -0.173,
+    -0.131
+   ],
+   "giusti_%": 43.3,
+   "eccesso_spy": -0.018,
+   "media_stop": -0.129,
+   "2006_2015": -0.178,
+   "dal_2016": -0.128,
+   "p": 1.0,
+   "dopo_3g": -0.186,
+   "dopo_5g": -0.195,
+   "dopo_10g": -0.189,
+   "eccesso_5g": -0.015
+  },
+  "ammessi oggi (senza doji, futures non concordi)": {
+   "n": 16498,
+   "giorni": 4356,
+   "media_netta": -0.156,
+   "ic90": [
+    -0.181,
+    -0.132
+   ],
+   "giusti_%": 42.4,
+   "eccesso_spy": -0.015,
+   "media_stop": -0.138,
+   "2006_2015": -0.206,
+   "dal_2016": -0.111,
+   "p": 1.0,
+   "dopo_3g": -0.206,
+   "dopo_5g": -0.227,
+   "dopo_10g": -0.196,
+   "eccesso_5g": -0.008
+  },
+  "vietati oggi (futures concordi)": {
+   "n": 7857,
+   "giorni": 2494,
+   "media_netta": -0.142,
+   "ic90": [
+    -0.191,
+    -0.094
+   ],
+   "giusti_%": 45.1,
+   "eccesso_spy": -0.025,
+   "media_stop": -0.111,
+   "2006_2015": -0.121,
+   "dal_2016": -0.163,
+   "p": 1.0,
+   "dopo_3g": -0.142,
+   "dopo_5g": -0.128,
+   "dopo_10g": -0.174,
+   "eccesso_5g": -0.032
+  }
+ },
+ "pattern": {
+  "doji": {
+   "n": 9495,
+   "giorni": 4035,
+   "media_netta": -0.088,
+   "ic90": [
+    -0.115,
+    -0.062
+   ],
+   "giusti_%": 45.3,
+   "eccesso_spy": 0.012,
+   "media_stop": -0.083,
+   "2006_2015": -0.093,
+   "dal_2016": -0.084,
+   "p": 1.0,
+   "dopo_3g": -0.043,
+   "dopo_5g": -0.097,
+   "dopo_10g": 0.019,
+   "eccesso_5g": 0.037,
+   "funziona": false
+  },
+  "doji + trend_concorde": {
+   "n": 7748,
+   "giorni": 3695,
+   "media_netta": -0.082,
+   "ic90": [
+    -0.112,
+    -0.053
+   ],
+   "giusti_%": 45.6,
+   "eccesso_spy": 0.019,
+   "media_stop": -0.081,
+   "2006_2015": -0.076,
+   "dal_2016": -0.089,
+   "p": 1.0,
+   "dopo_3g": -0.031,
+   "dopo_5g": -0.096,
+   "dopo_10g": 0.05,
+   "eccesso_5g": 0.042,
+   "funziona": false
+  },
+  "doji + non trend_concorde": {
+   "n": 1747,
+   "giorni": 1306,
+   "media_netta": -0.114,
+   "ic90": [
+    -0.166,
+    -0.062
+   ],
+   "giusti_%": 44.0,
+   "eccesso_spy": -0.017,
+   "media_stop": -0.092,
+   "2006_2015": -0.175,
+   "dal_2016": -0.062,
+   "p": 0.99984,
+   "dopo_3g": -0.095,
+   "dopo_5g": -0.1,
+   "dopo_10g": -0.115,
+   "eccesso_5g": 0.014,
+   "funziona": false
+  },
+  "doji + estremo_rsi2": {
+   "n": 133,
+   "giorni": 123,
+   "media_netta": 0.094,
+   "ic90": [
+    -0.068,
+    0.256
+   ],
+   "giusti_%": 53.4,
+   "eccesso_spy": 0.065,
+   "media_stop": 0.086,
+   "2006_2015": 0.056,
+   "dal_2016": 0.116,
+   "p": 0.16889,
+   "dopo_3g": -0.011,
+   "dopo_5g": -0.022,
+   "dopo_10g": 0.116,
+   "eccesso_5g": -0.227,
+   "funziona": false
+  },
+  "doji + non estremo_rsi2": {
+   "n": 9362,
+   "giorni": 4010,
+   "media_netta": -0.091,
+   "ic90": [
+    -0.118,
+    -0.064
+   ],
+   "giusti_%": 45.2,
+   "eccesso_spy": 0.011,
+   "media_stop": -0.085,
+   "2006_2015": -0.095,
+   "dal_2016": -0.087,
+   "p": 1.0,
+   "dopo_3g": -0.043,
+   "dopo_5g": -0.098,
+   "dopo_10g": 0.018,
+   "eccesso_5g": 0.041,
+   "funziona": false
+  },
+  "doji + volume_alto": {
+   "n": 852,
+   "giorni": 608,
+   "media_netta": 0.008,
+   "ic90": [
+    -0.12,
+    0.136
+   ],
+   "giusti_%": 45.4,
+   "eccesso_spy": -0.013,
+   "media_stop": -0.003,
+   "2006_2015": 0.004,
+   "dal_2016": 0.012,
+   "p": 0.4601,
+   "dopo_3g": -0.042,
+   "dopo_5g": -0.3,
+   "dopo_10g": -0.135,
+   "eccesso_5g": -0.046,
+   "funziona": false
+  },
+  "doji + non volume_alto": {
+   "n": 8643,
+   "giorni": 3866,
+   "media_netta": -0.098,
+   "ic90": [
+    -0.123,
+    -0.073
+   ],
+   "giusti_%": 45.3,
+   "eccesso_spy": 0.015,
+   "media_stop": -0.091,
+   "2006_2015": -0.104,
+   "dal_2016": -0.092,
+   "p": 1.0,
+   "dopo_3g": -0.043,
+   "dopo_5g": -0.077,
+   "dopo_10g": 0.035,
+   "eccesso_5g": 0.045,
+   "funziona": false
+  },
+  "doji + vix_alto": {
+   "n": 3123,
+   "giorni": 1294,
+   "media_netta": -0.098,
+   "ic90": [
+    -0.167,
+    -0.029
+   ],
+   "giusti_%": 45.5,
+   "eccesso_spy": 0.032,
+   "media_stop": -0.084,
+   "2006_2015": -0.1,
+   "dal_2016": -0.095,
+   "p": 0.99031,
+   "dopo_3g": -0.035,
+   "dopo_5g": -0.175,
+   "dopo_10g": -0.005,
+   "eccesso_5g": 0.079,
+   "funziona": false
+  },
+  "doji + non vix_alto": {
+   "n": 6372,
+   "giorni": 2741,
+   "media_netta": -0.083,
+   "ic90": [
+    -0.104,
+    -0.063
+   ],
+   "giusti_%": 45.3,
+   "eccesso_spy": 0.002,
+   "media_stop": -0.082,
+   "2006_2015": -0.089,
+   "dal_2016": -0.079,
+   "p": 1.0,
+   "dopo_3g": -0.047,
+   "dopo_5g": -0.058,
+   "dopo_10g": 0.031,
+   "eccesso_5g": 0.016,
+   "funziona": false
+  },
+  "doji + ampiezza_concorde": {
+   "n": 6471,
+   "giorni": 3135,
+   "media_netta": -0.092,
+   "ic90": [
+    -0.127,
+    -0.057
+   ],
+   "giusti_%": 45.2,
+   "eccesso_spy": 0.003,
+   "media_stop": -0.09,
+   "2006_2015": -0.077,
+   "dal_2016": -0.107,
+   "p": 0.99999,
+   "dopo_3g": -0.03,
+   "dopo_5g": -0.11,
+   "dopo_10g": 0.053,
+   "eccesso_5g": -0.014,
+   "funziona": false
+  },
+  "doji + non ampiezza_concorde": {
+   "n": 3024,
+   "giorni": 1916,
+   "media_netta": -0.08,
+   "ic90": [
+    -0.125,
+    -0.036
+   ],
+   "giusti_%": 45.7,
+   "eccesso_spy": 0.031,
+   "media_stop": -0.067,
+   "2006_2015": -0.132,
+   "dal_2016": -0.038,
+   "p": 0.99861,
+   "dopo_3g": -0.07,
+   "dopo_5g": -0.068,
+   "dopo_10g": -0.053,
+   "eccesso_5g": 0.142,
+   "funziona": false
+  },
+  "doji + futures_concordi": {
+   "n": 3005,
+   "giorni": 1651,
+   "media_netta": -0.104,
+   "ic90": [
+    -0.154,
+    -0.054
+   ],
+   "giusti_%": 47.0,
+   "eccesso_spy": 0.008,
+   "media_stop": -0.103,
+   "2006_2015": -0.086,
+   "dal_2016": -0.121,
+   "p": 0.99969,
+   "dopo_3g": 0.012,
+   "dopo_5g": -0.065,
+   "dopo_10g": 0.14,
+   "eccesso_5g": 0.076,
+   "funziona": false
+  },
+  "doji + non futures_concordi": {
+   "n": 6490,
+   "giorni": 3116,
+   "media_netta": -0.081,
+   "ic90": [
+    -0.113,
+    -0.048
+   ],
+   "giusti_%": 44.6,
+   "eccesso_spy": 0.014,
+   "media_stop": -0.073,
+   "2006_2015": -0.097,
+   "dal_2016": -0.066,
+   "p": 0.99998,
+   "dopo_3g": -0.068,
+   "dopo_5g": -0.111,
+   "dopo_10g": -0.037,
+   "eccesso_5g": 0.019,
+   "funziona": false
+  },
+  "hammer": {
+   "n": 1854,
+   "giorni": 1089,
+   "media_netta": -0.131,
+   "ic90": [
+    -0.229,
+    -0.033
+   ],
+   "giusti_%": 48.1,
+   "eccesso_spy": -0.004,
+   "media_stop": -0.071,
+   "2006_2015": -0.18,
+   "dal_2016": -0.083,
+   "p": 0.98615,
+   "dopo_3g": -0.047,
+   "dopo_5g": 0.155,
+   "dopo_10g": 0.235,
+   "eccesso_5g": -0.088,
+   "funziona": false
+  },
+  "hammer + trend_concorde": {
+   "n": 522,
+   "giorni": 401,
+   "media_netta": -0.09,
+   "ic90": [
+    -0.174,
+    -0.007
+   ],
+   "giusti_%": 48.3,
+   "eccesso_spy": -0.016,
+   "media_stop": -0.069,
+   "2006_2015": -0.042,
+   "dal_2016": -0.128,
+   "p": 0.9629,
+   "dopo_3g": -0.05,
+   "dopo_5g": 0.072,
+   "dopo_10g": -0.029,
+   "eccesso_5g": -0.111,
+   "funziona": false
+  },
+  "hammer + non trend_concorde": {
+   "n": 1332,
+   "giorni": 809,
+   "media_netta": -0.147,
+   "ic90": [
+    -0.275,
+    -0.018
+   ],
+   "giusti_%": 48.0,
+   "eccesso_spy": 0.001,
+   "media_stop": -0.071,
+   "2006_2015": -0.226,
+   "dal_2016": -0.063,
+   "p": 0.96995,
+   "dopo_3g": -0.046,
+   "dopo_5g": 0.188,
+   "dopo_10g": 0.338,
+   "eccesso_5g": -0.079,
+   "funziona": false
+  },
+  "hammer + estremo_rsi2": {
+   "n": 332,
+   "giorni": 236,
+   "media_netta": -0.298,
+   "ic90": [
+    -0.554,
+    -0.041
+   ],
+   "giusti_%": 40.7,
+   "eccesso_spy": 0.009,
+   "media_stop": -0.156,
+   "2006_2015": -0.793,
+   "dal_2016": 0.106,
+   "p": 0.97171,
+   "dopo_3g": -0.536,
+   "dopo_5g": 0.212,
+   "dopo_10g": -0.336,
+   "eccesso_5g": 0.021,
+   "funziona": false
+  },
+  "hammer + non estremo_rsi2": {
+   "n": 1522,
+   "giorni": 940,
+   "media_netta": -0.094,
+   "ic90": [
+    -0.192,
+    0.003
+   ],
+   "giusti_%": 49.7,
+   "eccesso_spy": -0.007,
+   "media_stop": -0.052,
+   "2006_2015": -0.06,
+   "dal_2016": -0.129,
+   "p": 0.94504,
+   "dopo_3g": 0.059,
+   "dopo_5g": 0.143,
+   "dopo_10g": 0.359,
+   "eccesso_5g": -0.112,
+   "funziona": false
+  },
+  "hammer + volume_alto": {
+   "n": 347,
+   "giorni": 217,
+   "media_netta": -0.422,
+   "ic90": [
+    -0.692,
+    -0.152
+   ],
+   "giusti_%": 39.8,
+   "eccesso_spy": 0.02,
+   "media_stop": -0.216,
+   "2006_2015": -0.659,
+   "dal_2016": -0.103,
+   "p": 0.99497,
+   "dopo_3g": -0.195,
+   "dopo_5g": 0.032,
+   "dopo_10g": -0.397,
+   "eccesso_5g": 0.047,
+   "funziona": false
+  },
+  "hammer + non volume_alto": {
+   "n": 1507,
+   "giorni": 973,
+   "media_netta": -0.064,
+   "ic90": [
+    -0.149,
+    0.022
+   ],
+   "giusti_%": 50.0,
+   "eccesso_spy": -0.009,
+   "media_stop": -0.037,
+   "2006_2015": -0.046,
+   "dal_2016": -0.079,
+   "p": 0.89053,
+   "dopo_3g": -0.013,
+   "dopo_5g": 0.183,
+   "dopo_10g": 0.381,
+   "eccesso_5g": -0.118,
+   "funziona": false
+  },
+  "hammer + vix_alto": {
+   "n": 796,
+   "giorni": 393,
+   "media_netta": -0.258,
+   "ic90": [
+    -0.469,
+    -0.047
+   ],
+   "giusti_%": 47.2,
+   "eccesso_spy": -0.003,
+   "media_stop": -0.1,
+   "2006_2015": -0.381,
+   "dal_2016": -0.113,
+   "p": 0.97781,
+   "dopo_3g": -0.156,
+   "dopo_5g": 0.24,
+   "dopo_10g": 0.427,
+   "eccesso_5g": -0.023,
+   "funziona": false
+  },
+  "hammer + non vix_alto": {
+   "n": 1058,
+   "giorni": 696,
+   "media_netta": -0.035,
+   "ic90": [
+    -0.094,
+    0.024
+   ],
+   "giusti_%": 48.7,
+   "eccesso_spy": -0.005,
+   "media_stop": -0.049,
+   "2006_2015": -0.001,
+   "dal_2016": -0.064,
+   "p": 0.83579,
+   "dopo_3g": 0.035,
+   "dopo_5g": 0.09,
+   "dopo_10g": 0.09,
+   "eccesso_5g": -0.135,
+   "funziona": false
+  },
+  "hammer + ampiezza_concorde": {
+   "n": 763,
+   "giorni": 563,
+   "media_netta": -0.036,
+   "ic90": [
+    -0.099,
+    0.027
+   ],
+   "giusti_%": 49.4,
+   "eccesso_spy": -0.019,
+   "media_stop": -0.042,
+   "2006_2015": 0.012,
+   "dal_2016": -0.074,
+   "p": 0.82716,
+   "dopo_3g": -0.121,
+   "dopo_5g": -0.104,
+   "dopo_10g": -0.055,
+   "eccesso_5g": -0.207,
+   "funziona": false
+  },
+  "hammer + non ampiezza_concorde": {
+   "n": 1091,
+   "giorni": 526,
+   "media_netta": -0.197,
+   "ic90": [
+    -0.356,
+    -0.038
+   ],
+   "giusti_%": 47.1,
+   "eccesso_spy": 0.007,
+   "media_stop": -0.09,
+   "2006_2015": -0.292,
+   "dal_2016": -0.09,
+   "p": 0.97917,
+   "dopo_3g": 0.005,
+   "dopo_5g": 0.337,
+   "dopo_10g": 0.438,
+   "eccesso_5g": -0.0,
+   "funziona": false
+  },
+  "hammer + futures_concordi": {
+   "n": 750,
+   "giorni": 437,
+   "media_netta": -0.126,
+   "ic90": [
+    -0.274,
+    0.022
+   ],
+   "giusti_%": 48.3,
+   "eccesso_spy": -0.025,
+   "media_stop": -0.07,
+   "2006_2015": -0.182,
+   "dal_2016": -0.07,
+   "p": 0.91982,
+   "dopo_3g": -0.011,
+   "dopo_5g": 0.208,
+   "dopo_10g": 0.204,
+   "eccesso_5g": -0.229,
+   "funziona": false
+  },
+  "hammer + non futures_concordi": {
+   "n": 1104,
+   "giorni": 652,
+   "media_netta": -0.134,
+   "ic90": [
+    -0.264,
+    -0.004
+   ],
+   "giusti_%": 47.9,
+   "eccesso_spy": 0.01,
+   "media_stop": -0.071,
+   "2006_2015": -0.178,
+   "dal_2016": -0.092,
+   "p": 0.95521,
+   "dopo_3g": -0.071,
+   "dopo_5g": 0.119,
+   "dopo_10g": 0.255,
+   "eccesso_5g": 0.007,
+   "funziona": false
+  },
+  "shooting star": {
+   "n": 1823,
+   "giorni": 1189,
+   "media_netta": -0.13,
+   "ic90": [
+    -0.179,
+    -0.081
+   ],
+   "giusti_%": 41.3,
+   "eccesso_spy": -0.001,
+   "media_stop": -0.119,
+   "2006_2015": -0.178,
+   "dal_2016": -0.089,
+   "p": 0.99999,
+   "dopo_3g": -0.325,
+   "dopo_5g": -0.332,
+   "dopo_10g": -0.637,
+   "eccesso_5g": -0.013,
+   "funziona": false
+  },
+  "shooting star + trend_concorde": {
+   "n": 265,
+   "giorni": 202,
+   "media_netta": -0.118,
+   "ic90": [
+    -0.29,
+    0.054
+   ],
+   "giusti_%": 45.7,
+   "eccesso_spy": 0.057,
+   "media_stop": -0.074,
+   "2006_2015": -0.199,
+   "dal_2016": -0.046,
+   "p": 0.86976,
+   "dopo_3g": -0.29,
+   "dopo_5g": -0.228,
+   "dopo_10g": -0.256,
+   "eccesso_5g": 0.217,
+   "funziona": false
+  },
+  "shooting star + non trend_concorde": {
+   "n": 1558,
+   "giorni": 1062,
+   "media_netta": -0.132,
+   "ic90": [
+    -0.178,
+    -0.085
+   ],
+   "giusti_%": 40.5,
+   "eccesso_spy": -0.011,
+   "media_stop": -0.127,
+   "2006_2015": -0.174,
+   "dal_2016": -0.096,
+   "p": 1.0,
+   "dopo_3g": -0.331,
+   "dopo_5g": -0.35,
+   "dopo_10g": -0.702,
+   "eccesso_5g": -0.052,
+   "funziona": false
+  },
+  "shooting star + estremo_rsi2": {
+   "n": 362,
+   "giorni": 296,
+   "media_netta": -0.099,
+   "ic90": [
+    -0.18,
+    -0.017
+   ],
+   "giusti_%": 43.4,
+   "eccesso_spy": 0.038,
+   "media_stop": -0.092,
+   "2006_2015": -0.17,
+   "dal_2016": -0.04,
+   "p": 0.97637,
+   "dopo_3g": -0.05,
+   "dopo_5g": -0.15,
+   "dopo_10g": -0.538,
+   "eccesso_5g": -0.049,
+   "funziona": false
+  },
+  "shooting star + non estremo_rsi2": {
+   "n": 1461,
+   "giorni": 988,
+   "media_netta": -0.138,
+   "ic90": [
+    -0.194,
+    -0.081
+   ],
+   "giusti_%": 40.7,
+   "eccesso_spy": -0.011,
+   "media_stop": -0.126,
+   "2006_2015": -0.18,
+   "dal_2016": -0.102,
+   "p": 0.99997,
+   "dopo_3g": -0.393,
+   "dopo_5g": -0.377,
+   "dopo_10g": -0.662,
+   "eccesso_5g": -0.003,
+   "funziona": false
+  },
+  "shooting star + volume_alto": {
+   "n": 128,
+   "giorni": 115,
+   "media_netta": -0.16,
+   "ic90": [
+    -0.376,
+    0.055
+   ],
+   "giusti_%": 42.2,
+   "eccesso_spy": -0.091,
+   "media_stop": -0.065,
+   "2006_2015": -0.268,
+   "dal_2016": -0.062,
+   "p": 0.88939,
+   "dopo_3g": -0.091,
+   "dopo_5g": -0.152,
+   "dopo_10g": -0.486,
+   "eccesso_5g": 0.324,
+   "funziona": false
+  },
+  "shooting star + non volume_alto": {
+   "n": 1695,
+   "giorni": 1119,
+   "media_netta": -0.128,
+   "ic90": [
+    -0.177,
+    -0.079
+   ],
+   "giusti_%": 41.2,
+   "eccesso_spy": 0.006,
+   "media_stop": -0.123,
+   "2006_2015": -0.171,
+   "dal_2016": -0.091,
+   "p": 0.99999,
+   "dopo_3g": -0.342,
+   "dopo_5g": -0.346,
+   "dopo_10g": -0.649,
+   "eccesso_5g": -0.039,
+   "funziona": false
+  },
+  "shooting star + vix_alto": {
+   "n": 545,
+   "giorni": 326,
+   "media_netta": -0.188,
+   "ic90": [
+    -0.321,
+    -0.054
+   ],
+   "giusti_%": 42.2,
+   "eccesso_spy": 0.031,
+   "media_stop": -0.151,
+   "2006_2015": -0.214,
+   "dal_2016": -0.16,
+   "p": 0.98959,
+   "dopo_3g": -0.595,
+   "dopo_5g": -0.693,
+   "dopo_10g": -1.227,
+   "eccesso_5g": -0.062,
+   "funziona": false
+  },
+  "shooting star + non vix_alto": {
+   "n": 1278,
+   "giorni": 863,
+   "media_netta": -0.105,
+   "ic90": [
+    -0.146,
+    -0.064
+   ],
+   "giusti_%": 40.8,
+   "eccesso_spy": -0.015,
+   "media_stop": -0.105,
+   "2006_2015": -0.16,
+   "dal_2016": -0.063,
+   "p": 0.99999,
+   "dopo_3g": -0.209,
+   "dopo_5g": -0.178,
+   "dopo_10g": -0.385,
+   "eccesso_5g": 0.008,
+   "funziona": false
+  },
+  "shooting star + ampiezza_concorde": {
+   "n": 249,
+   "giorni": 181,
+   "media_netta": -0.098,
+   "ic90": [
+    -0.306,
+    0.111
+   ],
+   "giusti_%": 47.4,
+   "eccesso_spy": 0.02,
+   "media_stop": -0.026,
+   "2006_2015": -0.282,
+   "dal_2016": 0.101,
+   "p": 0.77926,
+   "dopo_3g": -0.39,
+   "dopo_5g": -0.556,
+   "dopo_10g": -0.201,
+   "eccesso_5g": -0.229,
+   "funziona": false
+  },
+  "shooting star + non ampiezza_concorde": {
+   "n": 1574,
+   "giorni": 1008,
+   "media_netta": -0.135,
+   "ic90": [
+    -0.181,
+    -0.089
+   ],
+   "giusti_%": 40.3,
+   "eccesso_spy": -0.004,
+   "media_stop": -0.134,
+   "2006_2015": -0.159,
+   "dal_2016": -0.116,
+   "p": 1.0,
+   "dopo_3g": -0.314,
+   "dopo_5g": -0.297,
+   "dopo_10g": -0.706,
+   "eccesso_5g": 0.022,
+   "funziona": false
+  },
+  "shooting star + futures_concordi": {
+   "n": 467,
+   "giorni": 314,
+   "media_netta": -0.143,
+   "ic90": [
+    -0.271,
+    -0.015
+   ],
+   "giusti_%": 40.3,
+   "eccesso_spy": -0.009,
+   "media_stop": -0.115,
+   "2006_2015": -0.296,
+   "dal_2016": 0.004,
+   "p": 0.96672,
+   "dopo_3g": -0.379,
+   "dopo_5g": -0.371,
+   "dopo_10g": -0.701,
+   "eccesso_5g": 0.11,
+   "funziona": false
+  },
+  "shooting star + non futures_concordi": {
+   "n": 1356,
+   "giorni": 875,
+   "media_netta": -0.125,
+   "ic90": [
+    -0.174,
+    -0.076
+   ],
+   "giusti_%": 41.6,
+   "eccesso_spy": 0.002,
+   "media_stop": -0.12,
+   "2006_2015": -0.133,
+   "dal_2016": -0.119,
+   "p": 0.99999,
+   "dopo_3g": -0.306,
+   "dopo_5g": -0.319,
+   "dopo_10g": -0.615,
+   "eccesso_5g": -0.055,
+   "funziona": false
+  },
+  "engulfing rialzista": {
+   "n": 2848,
+   "giorni": 1502,
+   "media_netta": -0.142,
+   "ic90": [
+    -0.198,
+    -0.085
+   ],
+   "giusti_%": 45.0,
+   "eccesso_spy": -0.032,
+   "media_stop": -0.119,
+   "2006_2015": -0.127,
+   "dal_2016": -0.157,
+   "p": 0.99998,
+   "dopo_3g": -0.079,
+   "dopo_5g": -0.055,
+   "dopo_10g": 0.281,
+   "eccesso_5g": -0.038,
+   "funziona": false
+  },
+  "engulfing rialzista + trend_concorde": {
+   "n": 1979,
+   "giorni": 1148,
+   "media_netta": -0.133,
+   "ic90": [
+    -0.179,
+    -0.087
+   ],
+   "giusti_%": 43.9,
+   "eccesso_spy": -0.022,
+   "media_stop": -0.128,
+   "2006_2015": -0.107,
+   "dal_2016": -0.158,
+   "p": 1.0,
+   "dopo_3g": -0.122,
+   "dopo_5g": -0.115,
+   "dopo_10g": 0.128,
+   "eccesso_5g": -0.044,
+   "funziona": false
+  },
+  "engulfing rialzista + non trend_concorde": {
+   "n": 869,
+   "giorni": 534,
+   "media_netta": -0.163,
+   "ic90": [
+    -0.302,
+    -0.023
+   ],
+   "giusti_%": 47.5,
+   "eccesso_spy": -0.055,
+   "media_stop": -0.098,
+   "2006_2015": -0.173,
+   "dal_2016": -0.153,
+   "p": 0.97258,
+   "dopo_3g": 0.018,
+   "dopo_5g": 0.082,
+   "dopo_10g": 0.631,
+   "eccesso_5g": -0.024,
+   "funziona": false
+  },
+  "engulfing rialzista + estremo_rsi2": {
+   "n": 0
+  },
+  "engulfing rialzista + non estremo_rsi2": {
+   "n": 2848,
+   "giorni": 1502,
+   "media_netta": -0.142,
+   "ic90": [
+    -0.198,
+    -0.085
+   ],
+   "giusti_%": 45.0,
+   "eccesso_spy": -0.032,
+   "media_stop": -0.119,
+   "2006_2015": -0.127,
+   "dal_2016": -0.157,
+   "p": 0.99998,
+   "dopo_3g": -0.079,
+   "dopo_5g": -0.055,
+   "dopo_10g": 0.281,
+   "eccesso_5g": -0.038,
+   "funziona": false
+  },
+  "engulfing rialzista + volume_alto": {
+   "n": 277,
+   "giorni": 197,
+   "media_netta": -0.342,
+   "ic90": [
+    -0.587,
+    -0.096
+   ],
+   "giusti_%": 38.6,
+   "eccesso_spy": -0.06,
+   "media_stop": -0.273,
+   "2006_2015": -0.276,
+   "dal_2016": -0.434,
+   "p": 0.98902,
+   "dopo_3g": 0.106,
+   "dopo_5g": -0.04,
+   "dopo_10g": 0.583,
+   "eccesso_5g": 0.148,
+   "funziona": false
+  },
+  "engulfing rialzista + non volume_alto": {
+   "n": 2571,
+   "giorni": 1404,
+   "media_netta": -0.12,
+   "ic90": [
+    -0.173,
+    -0.068
+   ],
+   "giusti_%": 45.7,
+   "eccesso_spy": -0.029,
+   "media_stop": -0.102,
+   "2006_2015": -0.108,
+   "dal_2016": -0.133,
+   "p": 0.99992,
+   "dopo_3g": -0.099,
+   "dopo_5g": -0.057,
+   "dopo_10g": 0.248,
+   "eccesso_5g": -0.058,
+   "funziona": false
+  },
+  "engulfing rialzista + vix_alto": {
+   "n": 898,
+   "giorni": 437,
+   "media_netta": -0.171,
+   "ic90": [
+    -0.323,
+    -0.018
+   ],
+   "giusti_%": 49.1,
+   "eccesso_spy": -0.032,
+   "media_stop": -0.115,
+   "2006_2015": -0.095,
+   "dal_2016": -0.275,
+   "p": 0.96677,
+   "dopo_3g": -0.061,
+   "dopo_5g": -0.055,
+   "dopo_10g": 0.476,
+   "eccesso_5g": -0.003,
+   "funziona": false
+  },
+  "engulfing rialzista + non vix_alto": {
+   "n": 1950,
+   "giorni": 1065,
+   "media_netta": -0.129,
+   "ic90": [
+    -0.172,
+    -0.085
+   ],
+   "giusti_%": 43.1,
+   "eccesso_spy": -0.032,
+   "media_stop": -0.121,
+   "2006_2015": -0.146,
+   "dal_2016": -0.114,
+   "p": 1.0,
+   "dopo_3g": -0.087,
+   "dopo_5g": -0.056,
+   "dopo_10g": 0.191,
+   "eccesso_5g": -0.054,
+   "funziona": false
+  },
+  "engulfing rialzista + ampiezza_concorde": {
+   "n": 1941,
+   "giorni": 1053,
+   "media_netta": -0.136,
+   "ic90": [
+    -0.182,
+    -0.09
+   ],
+   "giusti_%": 44.0,
+   "eccesso_spy": -0.022,
+   "media_stop": -0.123,
+   "2006_2015": -0.133,
+   "dal_2016": -0.138,
+   "p": 1.0,
+   "dopo_3g": -0.136,
+   "dopo_5g": -0.071,
+   "dopo_10g": 0.228,
+   "eccesso_5g": -0.052,
+   "funziona": false
+  },
+  "engulfing rialzista + non ampiezza_concorde": {
+   "n": 907,
+   "giorni": 449,
+   "media_netta": -0.155,
+   "ic90": [
+    -0.303,
+    -0.007
+   ],
+   "giusti_%": 47.0,
+   "eccesso_spy": -0.053,
+   "media_stop": -0.11,
+   "2006_2015": -0.112,
+   "dal_2016": -0.195,
+   "p": 0.95712,
+   "dopo_3g": 0.044,
+   "dopo_5g": -0.022,
+   "dopo_10g": 0.394,
+   "eccesso_5g": -0.009,
+   "funziona": false
+  },
+  "engulfing rialzista + futures_concordi": {
+   "n": 1054,
+   "giorni": 533,
+   "media_netta": -0.08,
+   "ic90": [
+    -0.186,
+    0.027
+   ],
+   "giusti_%": 49.1,
+   "eccesso_spy": -0.001,
+   "media_stop": -0.061,
+   "2006_2015": -0.052,
+   "dal_2016": -0.108,
+   "p": 0.89107,
+   "dopo_3g": -0.193,
+   "dopo_5g": -0.128,
+   "dopo_10g": 0.383,
+   "eccesso_5g": -0.091,
+   "funziona": false
+  },
+  "engulfing rialzista + non futures_concordi": {
+   "n": 1794,
+   "giorni": 969,
+   "media_netta": -0.178,
+   "ic90": [
+    -0.243,
+    -0.114
+   ],
+   "giusti_%": 42.5,
+   "eccesso_spy": -0.05,
+   "media_stop": -0.152,
+   "2006_2015": -0.172,
+   "dal_2016": -0.185,
+   "p": 1.0,
+   "dopo_3g": -0.012,
+   "dopo_5g": -0.013,
+   "dopo_10g": 0.221,
+   "eccesso_5g": -0.007,
+   "funziona": false
+  },
+  "engulfing ribassista": {
+   "n": 3317,
+   "giorni": 1585,
+   "media_netta": -0.178,
+   "ic90": [
+    -0.238,
+    -0.117
+   ],
+   "giusti_%": 39.9,
+   "eccesso_spy": -0.039,
+   "media_stop": -0.161,
+   "2006_2015": -0.191,
+   "dal_2016": -0.166,
+   "p": 1.0,
+   "dopo_3g": -0.447,
+   "dopo_5g": -0.566,
+   "dopo_10g": -0.707,
+   "eccesso_5g": -0.045,
+   "funziona": false
+  },
+  "engulfing ribassista + trend_concorde": {
+   "n": 1294,
+   "giorni": 720,
+   "media_netta": -0.241,
+   "ic90": [
+    -0.364,
+    -0.118
+   ],
+   "giusti_%": 42.0,
+   "eccesso_spy": -0.061,
+   "media_stop": -0.19,
+   "2006_2015": -0.305,
+   "dal_2016": -0.179,
+   "p": 0.99938,
+   "dopo_3g": -0.763,
+   "dopo_5g": -0.823,
+   "dopo_10g": -0.876,
+   "eccesso_5g": -0.021,
+   "funziona": false
+  },
+  "engulfing ribassista + non trend_concorde": {
+   "n": 2023,
+   "giorni": 1129,
+   "media_netta": -0.137,
+   "ic90": [
+    -0.187,
+    -0.087
+   ],
+   "giusti_%": 38.5,
+   "eccesso_spy": -0.025,
+   "media_stop": -0.142,
+   "2006_2015": -0.111,
+   "dal_2016": -0.158,
+   "p": 1.0,
+   "dopo_3g": -0.246,
+   "dopo_5g": -0.401,
+   "dopo_10g": -0.598,
+   "eccesso_5g": -0.06,
+   "funziona": false
+  },
+  "engulfing ribassista + estremo_rsi2": {
+   "n": 2
+  },
+  "engulfing ribassista + non estremo_rsi2": {
+   "n": 3315,
+   "giorni": 1585,
+   "media_netta": -0.177,
+   "ic90": [
+    -0.238,
+    -0.117
+   ],
+   "giusti_%": 39.9,
+   "eccesso_spy": -0.038,
+   "media_stop": -0.16,
+   "2006_2015": -0.19,
+   "dal_2016": -0.166,
+   "p": 1.0,
+   "dopo_3g": -0.447,
+   "dopo_5g": -0.565,
+   "dopo_10g": -0.705,
+   "eccesso_5g": -0.044,
+   "funziona": false
+  },
+  "engulfing ribassista + volume_alto": {
+   "n": 471,
+   "giorni": 291,
+   "media_netta": -0.252,
+   "ic90": [
+    -0.384,
+    -0.12
+   ],
+   "giusti_%": 35.9,
+   "eccesso_spy": -0.076,
+   "media_stop": -0.252,
+   "2006_2015": -0.331,
+   "dal_2016": -0.182,
+   "p": 0.99918,
+   "dopo_3g": -0.523,
+   "dopo_5g": -0.567,
+   "dopo_10g": -0.587,
+   "eccesso_5g": -0.045,
+   "funziona": false
+  },
+  "engulfing ribassista + non volume_alto": {
+   "n": 2846,
+   "giorni": 1472,
+   "media_netta": -0.165,
+   "ic90": [
+    -0.228,
+    -0.102
+   ],
+   "giusti_%": 40.5,
+   "eccesso_spy": -0.033,
+   "media_stop": -0.146,
+   "2006_2015": -0.167,
+   "dal_2016": -0.163,
+   "p": 0.99999,
+   "dopo_3g": -0.435,
+   "dopo_5g": -0.566,
+   "dopo_10g": -0.727,
+   "eccesso_5g": -0.045,
+   "funziona": false
+  },
+  "engulfing ribassista + vix_alto": {
+   "n": 1189,
+   "giorni": 492,
+   "media_netta": -0.301,
+   "ic90": [
+    -0.446,
+    -0.156
+   ],
+   "giusti_%": 38.9,
+   "eccesso_spy": -0.106,
+   "media_stop": -0.244,
+   "2006_2015": -0.305,
+   "dal_2016": -0.297,
+   "p": 0.99967,
+   "dopo_3g": -0.787,
+   "dopo_5g": -0.886,
+   "dopo_10g": -1.08,
+   "eccesso_5g": -0.104,
+   "funziona": false
+  },
+  "engulfing ribassista + non vix_alto": {
+   "n": 2128,
+   "giorni": 1093,
+   "media_netta": -0.109,
+   "ic90": [
+    -0.155,
+    -0.063
+   ],
+   "giusti_%": 40.4,
+   "eccesso_spy": -0.002,
+   "media_stop": -0.114,
+   "2006_2015": -0.117,
+   "dal_2016": -0.102,
+   "p": 0.99995,
+   "dopo_3g": -0.258,
+   "dopo_5g": -0.387,
+   "dopo_10g": -0.498,
+   "eccesso_5g": -0.012,
+   "funziona": false
+  },
+  "engulfing ribassista + ampiezza_concorde": {
+   "n": 903,
+   "giorni": 363,
+   "media_netta": -0.253,
+   "ic90": [
+    -0.427,
+    -0.078
+   ],
+   "giusti_%": 42.6,
+   "eccesso_spy": -0.085,
+   "media_stop": -0.181,
+   "2006_2015": -0.33,
+   "dal_2016": -0.164,
+   "p": 0.99134,
+   "dopo_3g": -1.001,
+   "dopo_5g": -1.085,
+   "dopo_10g": -0.993,
+   "eccesso_5g": -0.153,
+   "funziona": false
+  },
+  "engulfing ribassista + non ampiezza_concorde": {
+   "n": 2414,
+   "giorni": 1222,
+   "media_netta": -0.15,
+   "ic90": [
+    -0.2,
+    -0.099
+   ],
+   "giusti_%": 38.8,
+   "eccesso_spy": -0.022,
+   "media_stop": -0.153,
+   "2006_2015": -0.128,
+   "dal_2016": -0.167,
+   "p": 1.0,
+   "dopo_3g": -0.241,
+   "dopo_5g": -0.372,
+   "dopo_10g": -0.6,
+   "eccesso_5g": -0.004,
+   "funziona": false
+  },
+  "engulfing ribassista + futures_concordi": {
+   "n": 891,
+   "giorni": 424,
+   "media_netta": -0.151,
+   "ic90": [
+    -0.309,
+    0.008
+   ],
+   "giusti_%": 42.3,
+   "eccesso_spy": -0.094,
+   "media_stop": -0.126,
+   "2006_2015": -0.054,
+   "dal_2016": -0.238,
+   "p": 0.94109,
+   "dopo_3g": -0.493,
+   "dopo_5g": -0.527,
+   "dopo_10g": -1.015,
+   "eccesso_5g": -0.066,
+   "funziona": false
+  },
+  "engulfing ribassista + non futures_concordi": {
+   "n": 2426,
+   "giorni": 1161,
+   "media_netta": -0.188,
+   "ic90": [
+    -0.246,
+    -0.129
+   ],
+   "giusti_%": 39.0,
+   "eccesso_spy": -0.019,
+   "media_stop": -0.173,
+   "2006_2015": -0.241,
+   "dal_2016": -0.14,
+   "p": 1.0,
+   "dopo_3g": -0.431,
+   "dopo_5g": -0.58,
+   "dopo_10g": -0.593,
+   "eccesso_5g": -0.037,
+   "funziona": false
+  },
+  "morning star": {
+   "n": 1942,
+   "giorni": 996,
+   "media_netta": -0.128,
+   "ic90": [
+    -0.199,
+    -0.056
+   ],
+   "giusti_%": 47.9,
+   "eccesso_spy": -0.016,
+   "media_stop": -0.105,
+   "2006_2015": -0.149,
+   "dal_2016": -0.108,
+   "p": 0.9983,
+   "dopo_3g": -0.116,
+   "dopo_5g": -0.096,
+   "dopo_10g": -0.008,
+   "eccesso_5g": 0.007,
+   "funziona": false
+  },
+  "morning star + trend_concorde": {
+   "n": 1252,
+   "giorni": 740,
+   "media_netta": -0.103,
+   "ic90": [
+    -0.171,
+    -0.035
+   ],
+   "giusti_%": 48.2,
+   "eccesso_spy": -0.012,
+   "media_stop": -0.084,
+   "2006_2015": -0.107,
+   "dal_2016": -0.099,
+   "p": 0.99349,
+   "dopo_3g": -0.169,
+   "dopo_5g": -0.172,
+   "dopo_10g": -0.03,
+   "eccesso_5g": -0.0,
+   "funziona": false
+  },
+  "morning star + non trend_concorde": {
+   "n": 690,
+   "giorni": 384,
+   "media_netta": -0.172,
+   "ic90": [
+    -0.312,
+    -0.033
+   ],
+   "giusti_%": 47.5,
+   "eccesso_spy": -0.023,
+   "media_stop": -0.144,
+   "2006_2015": -0.225,
+   "dal_2016": -0.125,
+   "p": 0.97892,
+   "dopo_3g": -0.021,
+   "dopo_5g": 0.042,
+   "dopo_10g": 0.032,
+   "eccesso_5g": 0.02,
+   "funziona": false
+  },
+  "morning star + estremo_rsi2": {
+   "n": 0
+  },
+  "morning star + non estremo_rsi2": {
+   "n": 1942,
+   "giorni": 996,
+   "media_netta": -0.128,
+   "ic90": [
+    -0.199,
+    -0.056
+   ],
+   "giusti_%": 47.9,
+   "eccesso_spy": -0.016,
+   "media_stop": -0.105,
+   "2006_2015": -0.149,
+   "dal_2016": -0.108,
+   "p": 0.9983,
+   "dopo_3g": -0.116,
+   "dopo_5g": -0.096,
+   "dopo_10g": -0.008,
+   "eccesso_5g": 0.007,
+   "funziona": false
+  },
+  "morning star + volume_alto": {
+   "n": 182,
+   "giorni": 138,
+   "media_netta": -0.16,
+   "ic90": [
+    -0.371,
+    0.05
+   ],
+   "giusti_%": 45.1,
+   "eccesso_spy": -0.155,
+   "media_stop": -0.111,
+   "2006_2015": -0.063,
+   "dal_2016": -0.309,
+   "p": 0.89463,
+   "dopo_3g": -0.226,
+   "dopo_5g": -0.107,
+   "dopo_10g": -0.634,
+   "eccesso_5g": 0.135,
+   "funziona": false
+  },
+  "morning star + non volume_alto": {
+   "n": 1760,
+   "giorni": 926,
+   "media_netta": -0.124,
+   "ic90": [
+    -0.197,
+    -0.051
+   ],
+   "giusti_%": 48.2,
+   "eccesso_spy": -0.002,
+   "media_stop": -0.105,
+   "2006_2015": -0.161,
+   "dal_2016": -0.093,
+   "p": 0.99748,
+   "dopo_3g": -0.105,
+   "dopo_5g": -0.095,
+   "dopo_10g": 0.057,
+   "eccesso_5g": -0.007,
+   "funziona": false
+  },
+  "morning star + vix_alto": {
+   "n": 620,
+   "giorni": 301,
+   "media_netta": -0.159,
+   "ic90": [
+    -0.33,
+    0.012
+   ],
+   "giusti_%": 49.0,
+   "eccesso_spy": -0.045,
+   "media_stop": -0.096,
+   "2006_2015": -0.109,
+   "dal_2016": -0.209,
+   "p": 0.93737,
+   "dopo_3g": -0.192,
+   "dopo_5g": 0.025,
+   "dopo_10g": 0.076,
+   "eccesso_5g": 0.104,
+   "funziona": false
+  },
+  "morning star + non vix_alto": {
+   "n": 1322,
+   "giorni": 695,
+   "media_netta": -0.113,
+   "ic90": [
+    -0.181,
+    -0.045
+   ],
+   "giusti_%": 47.4,
+   "eccesso_spy": -0.003,
+   "media_stop": -0.109,
+   "2006_2015": -0.169,
+   "dal_2016": -0.064,
+   "p": 0.99676,
+   "dopo_3g": -0.081,
+   "dopo_5g": -0.153,
+   "dopo_10g": -0.047,
+   "eccesso_5g": -0.039,
+   "funziona": false
+  },
+  "morning star + ampiezza_concorde": {
+   "n": 1199,
+   "giorni": 668,
+   "media_netta": -0.13,
+   "ic90": [
+    -0.198,
+    -0.062
+   ],
+   "giusti_%": 46.3,
+   "eccesso_spy": -0.021,
+   "media_stop": -0.116,
+   "2006_2015": -0.121,
+   "dal_2016": -0.138,
+   "p": 0.99916,
+   "dopo_3g": -0.269,
+   "dopo_5g": -0.252,
+   "dopo_10g": -0.055,
+   "eccesso_5g": -0.01,
+   "funziona": false
+  },
+  "morning star + non ampiezza_concorde": {
+   "n": 743,
+   "giorni": 328,
+   "media_netta": -0.124,
+   "ic90": [
+    -0.276,
+    0.028
+   ],
+   "giusti_%": 50.6,
+   "eccesso_spy": -0.008,
+   "media_stop": -0.088,
+   "2006_2015": -0.193,
+   "dal_2016": -0.059,
+   "p": 0.91058,
+   "dopo_3g": 0.131,
+   "dopo_5g": 0.156,
+   "dopo_10g": 0.069,
+   "eccesso_5g": 0.035,
+   "funziona": false
+  },
+  "morning star + futures_concordi": {
+   "n": 700,
+   "giorni": 339,
+   "media_netta": -0.149,
+   "ic90": [
+    -0.269,
+    -0.029
+   ],
+   "giusti_%": 47.4,
+   "eccesso_spy": -0.052,
+   "media_stop": -0.106,
+   "2006_2015": -0.123,
+   "dal_2016": -0.171,
+   "p": 0.97906,
+   "dopo_3g": -0.17,
+   "dopo_5g": -0.088,
+   "dopo_10g": 0.105,
+   "eccesso_5g": -0.071,
+   "funziona": false
+  },
+  "morning star + non futures_concordi": {
+   "n": 1242,
+   "giorni": 657,
+   "media_netta": -0.116,
+   "ic90": [
+    -0.205,
+    -0.026
+   ],
+   "giusti_%": 48.2,
+   "eccesso_spy": 0.004,
+   "media_stop": -0.105,
+   "2006_2015": -0.163,
+   "dal_2016": -0.071,
+   "p": 0.98356,
+   "dopo_3g": -0.086,
+   "dopo_5g": -0.1,
+   "dopo_10g": -0.072,
+   "eccesso_5g": 0.051,
+   "funziona": false
+  },
+  "evening star": {
+   "n": 1634,
+   "giorni": 972,
+   "media_netta": -0.111,
+   "ic90": [
+    -0.178,
+    -0.043
+   ],
+   "giusti_%": 41.3,
+   "eccesso_spy": 0.019,
+   "media_stop": -0.115,
+   "2006_2015": -0.141,
+   "dal_2016": -0.084,
+   "p": 0.99663,
+   "dopo_3g": -0.117,
+   "dopo_5g": -0.301,
+   "dopo_10g": -0.528,
+   "eccesso_5g": 0.081,
+   "funziona": false
+  },
+  "evening star + trend_concorde": {
+   "n": 682,
+   "giorni": 419,
+   "media_netta": -0.098,
+   "ic90": [
+    -0.228,
+    0.032
+   ],
+   "giusti_%": 45.6,
+   "eccesso_spy": 0.036,
+   "media_stop": -0.088,
+   "2006_2015": -0.21,
+   "dal_2016": -0.011,
+   "p": 0.89275,
+   "dopo_3g": 0.074,
+   "dopo_5g": -0.155,
+   "dopo_10g": -0.585,
+   "eccesso_5g": 0.123,
+   "funziona": false
+  },
+  "evening star + non trend_concorde": {
+   "n": 952,
+   "giorni": 651,
+   "media_netta": -0.12,
+   "ic90": [
+    -0.181,
+    -0.058
+   ],
+   "giusti_%": 38.2,
+   "eccesso_spy": 0.007,
+   "media_stop": -0.134,
+   "2006_2015": -0.096,
+   "dal_2016": -0.142,
+   "p": 0.99932,
+   "dopo_3g": -0.254,
+   "dopo_5g": -0.404,
+   "dopo_10g": -0.487,
+   "eccesso_5g": 0.051,
+   "funziona": false
+  },
+  "evening star + estremo_rsi2": {
+   "n": 0
+  },
+  "evening star + non estremo_rsi2": {
+   "n": 1634,
+   "giorni": 972,
+   "media_netta": -0.111,
+   "ic90": [
+    -0.178,
+    -0.043
+   ],
+   "giusti_%": 41.3,
+   "eccesso_spy": 0.019,
+   "media_stop": -0.115,
+   "2006_2015": -0.141,
+   "dal_2016": -0.084,
+   "p": 0.99663,
+   "dopo_3g": -0.117,
+   "dopo_5g": -0.301,
+   "dopo_10g": -0.528,
+   "eccesso_5g": 0.081,
+   "funziona": false
+  },
+  "evening star + volume_alto": {
+   "n": 257,
+   "giorni": 178,
+   "media_netta": -0.027,
+   "ic90": [
+    -0.212,
+    0.159
+   ],
+   "giusti_%": 45.1,
+   "eccesso_spy": 0.067,
+   "media_stop": 0.007,
+   "2006_2015": -0.167,
+   "dal_2016": 0.109,
+   "p": 0.59296,
+   "dopo_3g": -0.119,
+   "dopo_5g": -0.415,
+   "dopo_10g": -0.598,
+   "eccesso_5g": 0.253,
+   "funziona": false
+  },
+  "evening star + non volume_alto": {
+   "n": 1377,
+   "giorni": 861,
+   "media_netta": -0.126,
+   "ic90": [
+    -0.195,
+    -0.057
+   ],
+   "giusti_%": 40.6,
+   "eccesso_spy": 0.01,
+   "media_stop": -0.138,
+   "2006_2015": -0.135,
+   "dal_2016": -0.118,
+   "p": 0.99867,
+   "dopo_3g": -0.117,
+   "dopo_5g": -0.279,
+   "dopo_10g": -0.515,
+   "eccesso_5g": 0.049,
+   "funziona": false
+  },
+  "evening star + vix_alto": {
+   "n": 601,
+   "giorni": 318,
+   "media_netta": -0.064,
+   "ic90": [
+    -0.215,
+    0.086
+   ],
+   "giusti_%": 46.8,
+   "eccesso_spy": 0.072,
+   "media_stop": -0.07,
+   "2006_2015": -0.126,
+   "dal_2016": -0.014,
+   "p": 0.75887,
+   "dopo_3g": -0.052,
+   "dopo_5g": -0.28,
+   "dopo_10g": -0.91,
+   "eccesso_5g": 0.081,
+   "funziona": false
+  },
+  "evening star + non vix_alto": {
+   "n": 1033,
+   "giorni": 654,
+   "media_netta": -0.137,
+   "ic90": [
+    -0.197,
+    -0.078
+   ],
+   "giusti_%": 38.1,
+   "eccesso_spy": -0.012,
+   "media_stop": -0.141,
+   "2006_2015": -0.149,
+   "dal_2016": -0.127,
+   "p": 0.99992,
+   "dopo_3g": -0.155,
+   "dopo_5g": -0.313,
+   "dopo_10g": -0.305,
+   "eccesso_5g": 0.081,
+   "funziona": false
+  },
+  "evening star + ampiezza_concorde": {
+   "n": 464,
+   "giorni": 224,
+   "media_netta": -0.104,
+   "ic90": [
+    -0.282,
+    0.073
+   ],
+   "giusti_%": 46.8,
+   "eccesso_spy": 0.069,
+   "media_stop": -0.092,
+   "2006_2015": -0.259,
+   "dal_2016": 0.041,
+   "p": 0.83365,
+   "dopo_3g": 0.136,
+   "dopo_5g": -0.135,
+   "dopo_10g": -0.461,
+   "eccesso_5g": 0.129,
+   "funziona": false
+  },
+  "evening star + non ampiezza_concorde": {
+   "n": 1170,
+   "giorni": 748,
+   "media_netta": -0.113,
+   "ic90": [
+    -0.175,
+    -0.051
+   ],
+   "giusti_%": 39.1,
+   "eccesso_spy": -0.0,
+   "media_stop": -0.124,
+   "2006_2015": -0.091,
+   "dal_2016": -0.132,
+   "p": 0.99866,
+   "dopo_3g": -0.218,
+   "dopo_5g": -0.366,
+   "dopo_10g": -0.554,
+   "eccesso_5g": 0.062,
+   "funziona": false
+  },
+  "evening star + futures_concordi": {
+   "n": 434,
+   "giorni": 250,
+   "media_netta": -0.127,
+   "ic90": [
+    -0.296,
+    0.042
+   ],
+   "giusti_%": 43.1,
+   "eccesso_spy": 0.009,
+   "media_stop": -0.096,
+   "2006_2015": -0.176,
+   "dal_2016": -0.081,
+   "p": 0.89219,
+   "dopo_3g": 0.097,
+   "dopo_5g": -0.267,
+   "dopo_10g": -0.658,
+   "eccesso_5g": 0.112,
+   "funziona": false
+  },
+  "evening star + non futures_concordi": {
+   "n": 1200,
+   "giorni": 722,
+   "media_netta": -0.105,
+   "ic90": [
+    -0.172,
+    -0.037
+   ],
+   "giusti_%": 40.7,
+   "eccesso_spy": 0.023,
+   "media_stop": -0.122,
+   "2006_2015": -0.127,
+   "dal_2016": -0.086,
+   "p": 0.99428,
+   "dopo_3g": -0.195,
+   "dopo_5g": -0.313,
+   "dopo_10g": -0.481,
+   "eccesso_5g": 0.07,
+   "funziona": false
+  },
+  "three white soldiers": {
+   "n": 639,
+   "giorni": 455,
+   "media_netta": -0.114,
+   "ic90": [
+    -0.179,
+    -0.05
+   ],
+   "giusti_%": 43.7,
+   "eccesso_spy": -0.031,
+   "media_stop": -0.131,
+   "2006_2015": -0.162,
+   "dal_2016": -0.067,
+   "p": 0.99828,
+   "dopo_3g": -0.152,
+   "dopo_5g": -0.086,
+   "dopo_10g": 0.124,
+   "eccesso_5g": -0.095,
+   "funziona": false
+  },
+  "three white soldiers + trend_concorde": {
+   "n": 533,
+   "giorni": 391,
+   "media_netta": -0.115,
+   "ic90": [
+    -0.173,
+    -0.057
+   ],
+   "giusti_%": 42.8,
+   "eccesso_spy": -0.021,
+   "media_stop": -0.125,
+   "2006_2015": -0.137,
+   "dal_2016": -0.093,
+   "p": 0.99943,
+   "dopo_3g": -0.141,
+   "dopo_5g": -0.074,
+   "dopo_10g": 0.153,
+   "eccesso_5g": -0.102,
+   "funziona": false
+  },
+  "three white soldiers + non trend_concorde": {
+   "n": 106,
+   "giorni": 84,
+   "media_netta": -0.111,
+   "ic90": [
+    -0.339,
+    0.118
+   ],
+   "giusti_%": 48.1,
+   "eccesso_spy": -0.083,
+   "media_stop": -0.162,
+   "2006_2015": -0.296,
+   "dal_2016": 0.055,
+   "p": 0.78733,
+   "dopo_3g": -0.208,
+   "dopo_5g": -0.146,
+   "dopo_10g": -0.022,
+   "eccesso_5g": -0.061,
+   "funziona": false
+  },
+  "three white soldiers + estremo_rsi2": {
+   "n": 0
+  },
+  "three white soldiers + non estremo_rsi2": {
+   "n": 639,
+   "giorni": 455,
+   "media_netta": -0.114,
+   "ic90": [
+    -0.179,
+    -0.05
+   ],
+   "giusti_%": 43.7,
+   "eccesso_spy": -0.031,
+   "media_stop": -0.131,
+   "2006_2015": -0.162,
+   "dal_2016": -0.067,
+   "p": 0.99828,
+   "dopo_3g": -0.152,
+   "dopo_5g": -0.086,
+   "dopo_10g": 0.124,
+   "eccesso_5g": -0.095,
+   "funziona": false
+  },
+  "three white soldiers + volume_alto": {
+   "n": 42,
+   "giorni": 38,
+   "media_netta": -0.114,
+   "ic90": [
+    -0.376,
+    0.148
+   ],
+   "giusti_%": 42.9,
+   "eccesso_spy": 0.02,
+   "media_stop": -0.102,
+   "2006_2015": -0.115,
+   "dal_2016": -0.113,
+   "p": 0.76347,
+   "dopo_3g": -0.254,
+   "dopo_5g": -0.912,
+   "dopo_10g": -0.735,
+   "eccesso_5g": -0.67,
+   "funziona": false
+  },
+  "three white soldiers + non volume_alto": {
+   "n": 597,
+   "giorni": 426,
+   "media_netta": -0.114,
+   "ic90": [
+    -0.18,
+    -0.048
+   ],
+   "giusti_%": 43.7,
+   "eccesso_spy": -0.035,
+   "media_stop": -0.133,
+   "2006_2015": -0.166,
+   "dal_2016": -0.065,
+   "p": 0.99777,
+   "dopo_3g": -0.145,
+   "dopo_5g": -0.028,
+   "dopo_10g": 0.184,
+   "eccesso_5g": -0.052,
+   "funziona": false
+  },
+  "three white soldiers + vix_alto": {
+   "n": 145,
+   "giorni": 89,
+   "media_netta": -0.129,
+   "ic90": [
+    -0.325,
+    0.066
+   ],
+   "giusti_%": 46.2,
+   "eccesso_spy": -0.044,
+   "media_stop": -0.177,
+   "2006_2015": -0.207,
+   "dal_2016": -0.022,
+   "p": 0.86128,
+   "dopo_3g": -0.426,
+   "dopo_5g": 0.029,
+   "dopo_10g": 0.444,
+   "eccesso_5g": -0.434,
+   "funziona": false
+  },
+  "three white soldiers + non vix_alto": {
+   "n": 494,
+   "giorni": 366,
+   "media_netta": -0.11,
+   "ic90": [
+    -0.17,
+    -0.05
+   ],
+   "giusti_%": 42.9,
+   "eccesso_spy": -0.027,
+   "media_stop": -0.118,
+   "2006_2015": -0.146,
+   "dal_2016": -0.078,
+   "p": 0.99872,
+   "dopo_3g": -0.072,
+   "dopo_5g": -0.12,
+   "dopo_10g": 0.03,
+   "eccesso_5g": 0.007,
+   "funziona": false
+  },
+  "three white soldiers + ampiezza_concorde": {
+   "n": 494,
+   "giorni": 357,
+   "media_netta": -0.118,
+   "ic90": [
+    -0.179,
+    -0.057
+   ],
+   "giusti_%": 42.7,
+   "eccesso_spy": -0.021,
+   "media_stop": -0.127,
+   "2006_2015": -0.154,
+   "dal_2016": -0.081,
+   "p": 0.99924,
+   "dopo_3g": -0.063,
+   "dopo_5g": 0.01,
+   "dopo_10g": 0.295,
+   "eccesso_5g": -0.026,
+   "funziona": false
+  },
+  "three white soldiers + non ampiezza_concorde": {
+   "n": 145,
+   "giorni": 98,
+   "media_netta": -0.103,
+   "ic90": [
+    -0.296,
+    0.09
+   ],
+   "giusti_%": 46.9,
+   "eccesso_spy": -0.065,
+   "media_stop": -0.146,
+   "2006_2015": -0.19,
+   "dal_2016": -0.024,
+   "p": 0.81034,
+   "dopo_3g": -0.455,
+   "dopo_5g": -0.416,
+   "dopo_10g": -0.461,
+   "eccesso_5g": -0.322,
+   "funziona": false
+  },
+  "three white soldiers + futures_concordi": {
+   "n": 186,
+   "giorni": 136,
+   "media_netta": -0.115,
+   "ic90": [
+    -0.255,
+    0.025
+   ],
+   "giusti_%": 46.2,
+   "eccesso_spy": -0.09,
+   "media_stop": -0.104,
+   "2006_2015": -0.301,
+   "dal_2016": 0.063,
+   "p": 0.91233,
+   "dopo_3g": 0.025,
+   "dopo_5g": -0.003,
+   "dopo_10g": 0.386,
+   "eccesso_5g": -0.012,
+   "funziona": false
+  },
+  "three white soldiers + non futures_concordi": {
+   "n": 453,
+   "giorni": 319,
+   "media_netta": -0.114,
+   "ic90": [
+    -0.184,
+    -0.044
+   ],
+   "giusti_%": 42.6,
+   "eccesso_spy": -0.007,
+   "media_stop": -0.142,
+   "2006_2015": -0.106,
+   "dal_2016": -0.122,
+   "p": 0.99622,
+   "dopo_3g": -0.225,
+   "dopo_5g": -0.121,
+   "dopo_10g": 0.016,
+   "eccesso_5g": -0.129,
+   "funziona": false
+  },
+  "three black crows": {
+   "n": 548,
+   "giorni": 367,
+   "media_netta": -0.131,
+   "ic90": [
+    -0.259,
+    -0.003
+   ],
+   "giusti_%": 43.1,
+   "eccesso_spy": -0.061,
+   "media_stop": -0.133,
+   "2006_2015": -0.136,
+   "dal_2016": -0.127,
+   "p": 0.95446,
+   "dopo_3g": -0.304,
+   "dopo_5g": -0.474,
+   "dopo_10g": -0.449,
+   "eccesso_5g": -0.086,
+   "funziona": false
+  },
+  "three black crows + trend_concorde": {
+   "n": 348,
+   "giorni": 235,
+   "media_netta": -0.156,
+   "ic90": [
+    -0.332,
+    0.02
+   ],
+   "giusti_%": 42.8,
+   "eccesso_spy": -0.07,
+   "media_stop": -0.151,
+   "2006_2015": -0.199,
+   "dal_2016": -0.115,
+   "p": 0.92724,
+   "dopo_3g": -0.406,
+   "dopo_5g": -0.6,
+   "dopo_10g": -0.39,
+   "eccesso_5g": -0.086,
+   "funziona": false
+  },
+  "three black crows + non trend_concorde": {
+   "n": 200,
+   "giorni": 162,
+   "media_netta": -0.087,
+   "ic90": [
+    -0.22,
+    0.045
+   ],
+   "giusti_%": 43.5,
+   "eccesso_spy": -0.046,
+   "media_stop": -0.103,
+   "2006_2015": -0.006,
+   "dal_2016": -0.145,
+   "p": 0.86202,
+   "dopo_3g": -0.126,
+   "dopo_5g": -0.254,
+   "dopo_10g": -0.552,
+   "eccesso_5g": -0.087,
+   "funziona": false
+  },
+  "three black crows + estremo_rsi2": {
+   "n": 0
+  },
+  "three black crows + non estremo_rsi2": {
+   "n": 548,
+   "giorni": 367,
+   "media_netta": -0.131,
+   "ic90": [
+    -0.259,
+    -0.003
+   ],
+   "giusti_%": 43.1,
+   "eccesso_spy": -0.061,
+   "media_stop": -0.133,
+   "2006_2015": -0.136,
+   "dal_2016": -0.127,
+   "p": 0.95446,
+   "dopo_3g": -0.304,
+   "dopo_5g": -0.474,
+   "dopo_10g": -0.449,
+   "eccesso_5g": -0.086,
+   "funziona": false
+  },
+  "three black crows + volume_alto": {
+   "n": 79,
+   "giorni": 56,
+   "media_netta": 0.102,
+   "ic90": [
+    -0.265,
+    0.47
+   ],
+   "giusti_%": 46.8,
+   "eccesso_spy": -0.037,
+   "media_stop": -0.063,
+   "2006_2015": -0.113,
+   "dal_2016": 0.292,
+   "p": 0.3233,
+   "dopo_3g": -0.26,
+   "dopo_5g": -0.509,
+   "dopo_10g": 0.124,
+   "eccesso_5g": 0.385,
+   "funziona": false
+  },
+  "three black crows + non volume_alto": {
+   "n": 469,
+   "giorni": 328,
+   "media_netta": -0.17,
+   "ic90": [
+    -0.294,
+    -0.047
+   ],
+   "giusti_%": 42.4,
+   "eccesso_spy": -0.065,
+   "media_stop": -0.145,
+   "2006_2015": -0.14,
+   "dal_2016": -0.196,
+   "p": 0.98846,
+   "dopo_3g": -0.311,
+   "dopo_5g": -0.468,
+   "dopo_10g": -0.546,
+   "eccesso_5g": -0.165,
+   "funziona": false
+  },
+  "three black crows + vix_alto": {
+   "n": 218,
+   "giorni": 123,
+   "media_netta": -0.165,
+   "ic90": [
+    -0.453,
+    0.122
+   ],
+   "giusti_%": 42.7,
+   "eccesso_spy": -0.078,
+   "media_stop": -0.179,
+   "2006_2015": -0.139,
+   "dal_2016": -0.198,
+   "p": 0.82753,
+   "dopo_3g": -0.391,
+   "dopo_5g": -0.631,
+   "dopo_10g": -0.725,
+   "eccesso_5g": 0.031,
+   "funziona": false
+  },
+  "three black crows + non vix_alto": {
+   "n": 330,
+   "giorni": 244,
+   "media_netta": -0.109,
+   "ic90": [
+    -0.203,
+    -0.014
+   ],
+   "giusti_%": 43.3,
+   "eccesso_spy": -0.05,
+   "media_stop": -0.103,
+   "2006_2015": -0.133,
+   "dal_2016": -0.093,
+   "p": 0.96991,
+   "dopo_3g": -0.246,
+   "dopo_5g": -0.37,
+   "dopo_10g": -0.268,
+   "eccesso_5g": -0.161,
+   "funziona": false
+  },
+  "three black crows + ampiezza_concorde": {
+   "n": 245,
+   "giorni": 132,
+   "media_netta": -0.178,
+   "ic90": [
+    -0.425,
+    0.069
+   ],
+   "giusti_%": 42.9,
+   "eccesso_spy": -0.045,
+   "media_stop": -0.191,
+   "2006_2015": -0.276,
+   "dal_2016": -0.067,
+   "p": 0.88256,
+   "dopo_3g": -0.379,
+   "dopo_5g": -0.502,
+   "dopo_10g": -0.528,
+   "eccesso_5g": 0.196,
+   "funziona": false
+  },
+  "three black crows + non ampiezza_concorde": {
+   "n": 303,
+   "giorni": 235,
+   "media_netta": -0.093,
+   "ic90": [
+    -0.209,
+    0.023
+   ],
+   "giusti_%": 43.2,
+   "eccesso_spy": -0.074,
+   "media_stop": -0.087,
+   "2006_2015": 0.014,
+   "dal_2016": -0.165,
+   "p": 0.90605,
+   "dopo_3g": -0.243,
+   "dopo_5g": -0.452,
+   "dopo_10g": -0.385,
+   "eccesso_5g": -0.305,
+   "funziona": false
+  },
+  "three black crows + futures_concordi": {
+   "n": 172,
+   "giorni": 107,
+   "media_netta": 0.146,
+   "ic90": [
+    -0.151,
+    0.442
+   ],
+   "giusti_%": 54.7,
+   "eccesso_spy": -0.052,
+   "media_stop": 0.112,
+   "2006_2015": 0.412,
+   "dal_2016": -0.055,
+   "p": 0.20978,
+   "dopo_3g": -0.04,
+   "dopo_5g": -0.194,
+   "dopo_10g": -1.039,
+   "eccesso_5g": -0.166,
+   "funziona": false
+  },
+  "three black crows + non futures_concordi": {
+   "n": 376,
+   "giorni": 260,
+   "media_netta": -0.258,
+   "ic90": [
+    -0.374,
+    -0.141
+   ],
+   "giusti_%": 37.8,
+   "eccesso_spy": -0.065,
+   "media_stop": -0.245,
+   "2006_2015": -0.363,
+   "dal_2016": -0.163,
+   "p": 0.99987,
+   "dopo_3g": -0.424,
+   "dopo_5g": -0.602,
+   "dopo_10g": -0.178,
+   "eccesso_5g": -0.05,
+   "funziona": false
+  },
+  "inside bar": {
+   "n": 9750,
+   "giorni": 3398,
+   "media_netta": -0.17,
+   "ic90": [
+    -0.202,
+    -0.138
+   ],
+   "giusti_%": 42.8,
+   "eccesso_spy": -0.017,
+   "media_stop": -0.142,
+   "2006_2015": -0.204,
+   "dal_2016": -0.137,
+   "p": 1.0,
+   "dopo_3g": -0.149,
+   "dopo_5g": -0.144,
+   "dopo_10g": -0.132,
+   "eccesso_5g": 0.003,
+   "funziona": false
+  },
+  "inside bar + trend_concorde": {
+   "n": 7900,
+   "giorni": 3080,
+   "media_netta": -0.174,
+   "ic90": [
+    -0.212,
+    -0.136
+   ],
+   "giusti_%": 42.9,
+   "eccesso_spy": -0.015,
+   "media_stop": -0.144,
+   "2006_2015": -0.224,
+   "dal_2016": -0.125,
+   "p": 1.0,
+   "dopo_3g": -0.118,
+   "dopo_5g": -0.105,
+   "dopo_10g": -0.083,
+   "eccesso_5g": 0.019,
+   "funziona": false
+  },
+  "inside bar + non trend_concorde": {
+   "n": 1850,
+   "giorni": 1226,
+   "media_netta": -0.153,
+   "ic90": [
+    -0.214,
+    -0.092
+   ],
+   "giusti_%": 42.1,
+   "eccesso_spy": -0.026,
+   "media_stop": -0.133,
+   "2006_2015": -0.115,
+   "dal_2016": -0.188,
+   "p": 0.99998,
+   "dopo_3g": -0.278,
+   "dopo_5g": -0.308,
+   "dopo_10g": -0.341,
+   "eccesso_5g": -0.062,
+   "funziona": false
+  },
+  "inside bar + estremo_rsi2": {
+   "n": 64,
+   "giorni": 59,
+   "media_netta": 0.036,
+   "ic90": [
+    -0.164,
+    0.237
+   ],
+   "giusti_%": 48.4,
+   "eccesso_spy": 0.004,
+   "media_stop": 0.045,
+   "2006_2015": -0.026,
+   "dal_2016": 0.067,
+   "p": 0.38219,
+   "dopo_3g": 0.048,
+   "dopo_5g": 0.031,
+   "dopo_10g": 0.712,
+   "eccesso_5g": -0.148,
+   "funziona": false
+  },
+  "inside bar + non estremo_rsi2": {
+   "n": 9686,
+   "giorni": 3393,
+   "media_netta": -0.171,
+   "ic90": [
+    -0.203,
+    -0.139
+   ],
+   "giusti_%": 42.7,
+   "eccesso_spy": -0.017,
+   "media_stop": -0.143,
+   "2006_2015": -0.205,
+   "dal_2016": -0.139,
+   "p": 1.0,
+   "dopo_3g": -0.15,
+   "dopo_5g": -0.145,
+   "dopo_10g": -0.137,
+   "eccesso_5g": 0.004,
+   "funziona": false
+  },
+  "inside bar + volume_alto": {
+   "n": 507,
+   "giorni": 329,
+   "media_netta": -0.484,
+   "ic90": [
+    -0.735,
+    -0.233
+   ],
+   "giusti_%": 36.1,
+   "eccesso_spy": -0.064,
+   "media_stop": -0.306,
+   "2006_2015": -0.487,
+   "dal_2016": -0.48,
+   "p": 0.99924,
+   "dopo_3g": -0.756,
+   "dopo_5g": -0.626,
+   "dopo_10g": -0.303,
+   "eccesso_5g": -0.007,
+   "funziona": false
+  },
+  "inside bar + non volume_alto": {
+   "n": 9243,
+   "giorni": 3319,
+   "media_netta": -0.153,
+   "ic90": [
+    -0.182,
+    -0.123
+   ],
+   "giusti_%": 43.1,
+   "eccesso_spy": -0.014,
+   "media_stop": -0.133,
+   "2006_2015": -0.186,
+   "dal_2016": -0.121,
+   "p": 1.0,
+   "dopo_3g": -0.115,
+   "dopo_5g": -0.117,
+   "dopo_10g": -0.122,
+   "eccesso_5g": 0.004,
+   "funziona": false
+  },
+  "inside bar + vix_alto": {
+   "n": 3219,
+   "giorni": 1043,
+   "media_netta": -0.281,
+   "ic90": [
+    -0.366,
+    -0.196
+   ],
+   "giusti_%": 42.1,
+   "eccesso_spy": -0.046,
+   "media_stop": -0.187,
+   "2006_2015": -0.328,
+   "dal_2016": -0.225,
+   "p": 1.0,
+   "dopo_3g": -0.24,
+   "dopo_5g": -0.26,
+   "dopo_10g": -0.23,
+   "eccesso_5g": 0.009,
+   "funziona": false
+  },
+  "inside bar + non vix_alto": {
+   "n": 6531,
+   "giorni": 2355,
+   "media_netta": -0.115,
+   "ic90": [
+    -0.136,
+    -0.093
+   ],
+   "giusti_%": 43.1,
+   "eccesso_spy": -0.002,
+   "media_stop": -0.12,
+   "2006_2015": -0.131,
+   "dal_2016": -0.101,
+   "p": 1.0,
+   "dopo_3g": -0.104,
+   "dopo_5g": -0.086,
+   "dopo_10g": -0.083,
+   "eccesso_5g": -0.0,
+   "funziona": false
+  },
+  "inside bar + ampiezza_concorde": {
+   "n": 6509,
+   "giorni": 2588,
+   "media_netta": -0.194,
+   "ic90": [
+    -0.24,
+    -0.148
+   ],
+   "giusti_%": 42.9,
+   "eccesso_spy": -0.025,
+   "media_stop": -0.163,
+   "2006_2015": -0.218,
+   "dal_2016": -0.17,
+   "p": 1.0,
+   "dopo_3g": -0.118,
+   "dopo_5g": -0.103,
+   "dopo_10g": -0.043,
+   "eccesso_5g": 0.0,
+   "funziona": false
+  },
+  "inside bar + non ampiezza_concorde": {
+   "n": 3241,
+   "giorni": 1749,
+   "media_netta": -0.121,
+   "ic90": [
+    -0.167,
+    -0.075
+   ],
+   "giusti_%": 42.6,
+   "eccesso_spy": -0.001,
+   "media_stop": -0.101,
+   "2006_2015": -0.174,
+   "dal_2016": -0.073,
+   "p": 0.99999,
+   "dopo_3g": -0.211,
+   "dopo_5g": -0.225,
+   "dopo_10g": -0.311,
+   "eccesso_5g": 0.009,
+   "funziona": false
+  },
+  "inside bar + futures_concordi": {
+   "n": 3203,
+   "giorni": 1392,
+   "media_netta": -0.182,
+   "ic90": [
+    -0.254,
+    -0.111
+   ],
+   "giusti_%": 43.8,
+   "eccesso_spy": -0.008,
+   "media_stop": -0.148,
+   "2006_2015": -0.129,
+   "dal_2016": -0.235,
+   "p": 0.99999,
+   "dopo_3g": -0.065,
+   "dopo_5g": -0.054,
+   "dopo_10g": -0.116,
+   "eccesso_5g": 0.017,
+   "funziona": false
+  },
+  "inside bar + non futures_concordi": {
+   "n": 6547,
+   "giorni": 2681,
+   "media_netta": -0.164,
+   "ic90": [
+    -0.201,
+    -0.126
+   ],
+   "giusti_%": 42.3,
+   "eccesso_spy": -0.021,
+   "media_stop": -0.139,
+   "2006_2015": -0.241,
+   "dal_2016": -0.09,
+   "p": 1.0,
+   "dopo_3g": -0.19,
+   "dopo_5g": -0.187,
+   "dopo_10g": -0.14,
+   "eccesso_5g": -0.004,
+   "funziona": false
+  }
+ },
+ "per_ticker": {
+  "DIA": {
+   "n": 1415,
+   "giorni": 1344,
+   "media_netta": -0.174,
+   "ic90": [
+    -0.21,
+    -0.139
+   ],
+   "giusti_%": 39.3,
+   "eccesso_spy": 0.006,
+   "media_stop": -0.156,
+   "2006_2015": -0.207,
+   "dal_2016": -0.146,
+   "p": 1.0,
+   "dopo_3g": -0.234,
+   "dopo_5g": -0.251,
+   "dopo_10g": -0.281,
+   "eccesso_5g": -0.025
+  },
+  "EEM": {
+   "n": 1185,
+   "giorni": 1125,
+   "media_netta": -0.15,
+   "ic90": [
+    -0.204,
+    -0.096
+   ],
+   "giusti_%": 44.5,
+   "eccesso_spy": -0.019,
+   "media_stop": -0.113,
+   "2006_2015": -0.203,
+   "dal_2016": -0.093,
+   "p": 1.0,
+   "dopo_3g": -0.231,
+   "dopo_5g": -0.23,
+   "dopo_10g": -0.186,
+   "eccesso_5g": -0.055
+  },
+  "EFA": {
+   "n": 1090,
+   "giorni": 1037,
+   "media_netta": -0.156,
+   "ic90": [
+    -0.199,
+    -0.114
+   ],
+   "giusti_%": 43.2,
+   "eccesso_spy": 0.021,
+   "media_stop": -0.136,
+   "2006_2015": -0.204,
+   "dal_2016": -0.108,
+   "p": 1.0,
+   "dopo_3g": -0.16,
+   "dopo_5g": -0.134,
+   "dopo_10g": -0.089,
+   "eccesso_5g": 0.049
+  },
+  "GLD": {
+   "n": 1324,
+   "giorni": 1263,
+   "media_netta": -0.1,
+   "ic90": [
+    -0.137,
+    -0.062
+   ],
+   "giusti_%": 42.1,
+   "eccesso_spy": -0.021,
+   "media_stop": -0.085,
+   "2006_2015": -0.096,
+   "dal_2016": -0.103,
+   "p": 0.99999,
+   "dopo_3g": -0.048,
+   "dopo_5g": -0.074,
+   "dopo_10g": -0.121,
+   "eccesso_5g": 0.031
+  },
+  "IWM": {
+   "n": 1442,
+   "giorni": 1353,
+   "media_netta": -0.177,
+   "ic90": [
+    -0.234,
+    -0.121
+   ],
+   "giusti_%": 45.0,
+   "eccesso_spy": -0.005,
+   "media_stop": -0.137,
+   "2006_2015": -0.229,
+   "dal_2016": -0.128,
+   "p": 1.0,
+   "dopo_3g": -0.239,
+   "dopo_5g": -0.256,
+   "dopo_10g": -0.207,
+   "eccesso_5g": -0.01
+  },
+  "QQQ": {
+   "n": 1379,
+   "giorni": 1313,
+   "media_netta": -0.189,
+   "ic90": [
+    -0.24,
+    -0.138
+   ],
+   "giusti_%": 43.6,
+   "eccesso_spy": -0.019,
+   "media_stop": -0.167,
+   "2006_2015": -0.199,
+   "dal_2016": -0.18,
+   "p": 1.0,
+   "dopo_3g": -0.169,
+   "dopo_5g": -0.241,
+   "dopo_10g": -0.263,
+   "eccesso_5g": -0.046
+  },
+  "SMH": {
+   "n": 1357,
+   "giorni": 1283,
+   "media_netta": -0.193,
+   "ic90": [
+    -0.261,
+    -0.126
+   ],
+   "giusti_%": 45.9,
+   "eccesso_spy": -0.051,
+   "media_stop": -0.155,
+   "2006_2015": -0.18,
+   "dal_2016": -0.206,
+   "p": 1.0,
+   "dopo_3g": -0.267,
+   "dopo_5g": -0.182,
+   "dopo_10g": -0.212,
+   "eccesso_5g": -0.057
+  },
+  "SPY": {
+   "n": 1349,
+   "giorni": 1260,
+   "media_netta": -0.112,
+   "ic90": [
+    -0.154,
+    -0.07
+   ],
+   "giusti_%": 44.2,
+   "eccesso_spy": NaN,
+   "media_stop": -0.109,
+   "2006_2015": -0.124,
+   "dal_2016": -0.102,
+   "p": 0.99999,
+   "dopo_3g": -0.197,
+   "dopo_5g": -0.248,
+   "dopo_10g": -0.298,
+   "eccesso_5g": NaN
+  },
+  "TLT": {
+   "n": 1206,
+   "giorni": 1156,
+   "media_netta": -0.115,
+   "ic90": [
+    -0.146,
+    -0.083
+   ],
+   "giusti_%": 41.5,
+   "eccesso_spy": -0.009,
+   "media_stop": -0.108,
+   "2006_2015": -0.113,
+   "dal_2016": -0.116,
+   "p": 1.0,
+   "dopo_3g": -0.149,
+   "dopo_5g": -0.144,
+   "dopo_10g": -0.117,
+   "eccesso_5g": -0.07
+  },
+  "USO": {
+   "n": 1341,
+   "giorni": 1272,
+   "media_netta": -0.138,
+   "ic90": [
+    -0.212,
+    -0.063
+   ],
+   "giusti_%": 45.4,
+   "eccesso_spy": -0.027,
+   "media_stop": -0.119,
+   "2006_2015": -0.161,
+   "dal_2016": -0.115,
+   "p": 0.99881,
+   "dopo_3g": 0.006,
+   "dopo_5g": 0.151,
+   "dopo_10g": 0.18,
+   "eccesso_5g": 0.168
+  },
+  "XLE": {
+   "n": 1323,
+   "giorni": 1250,
+   "media_netta": -0.232,
+   "ic90": [
+    -0.297,
+    -0.168
+   ],
+   "giusti_%": 41.0,
+   "eccesso_spy": -0.056,
+   "media_stop": -0.194,
+   "2006_2015": -0.307,
+   "dal_2016": -0.164,
+   "p": 1.0,
+   "dopo_3g": -0.38,
+   "dopo_5g": -0.394,
+   "dopo_10g": -0.32,
+   "eccesso_5g": -0.125
+  },
+  "XLF": {
+   "n": 1373,
+   "giorni": 1298,
+   "media_netta": -0.204,
+   "ic90": [
+    -0.27,
+    -0.139
+   ],
+   "giusti_%": 42.0,
+   "eccesso_spy": -0.053,
+   "media_stop": -0.13,
+   "2006_2015": -0.29,
+   "dal_2016": -0.13,
+   "p": 1.0,
+   "dopo_3g": -0.24,
+   "dopo_5g": -0.335,
+   "dopo_10g": -0.307,
+   "eccesso_5g": -0.088
+  },
+  "XLI": {
+   "n": 1399,
+   "giorni": 1324,
+   "media_netta": -0.147,
+   "ic90": [
+    -0.194,
+    -0.099
+   ],
+   "giusti_%": 43.4,
+   "eccesso_spy": -0.024,
+   "media_stop": -0.119,
+   "2006_2015": -0.158,
+   "dal_2016": -0.136,
+   "p": 1.0,
+   "dopo_3g": -0.17,
+   "dopo_5g": -0.194,
+   "dopo_10g": -0.178,
+   "eccesso_5g": -0.003
+  },
+  "XLK": {
+   "n": 1384,
+   "giorni": 1310,
+   "media_netta": -0.162,
+   "ic90": [
+    -0.213,
+    -0.112
+   ],
+   "giusti_%": 44.2,
+   "eccesso_spy": -0.031,
+   "media_stop": -0.143,
+   "2006_2015": -0.17,
+   "dal_2016": -0.156,
+   "p": 1.0,
+   "dopo_3g": -0.215,
+   "dopo_5g": -0.283,
+   "dopo_10g": -0.254,
+   "eccesso_5g": -0.085
+  },
+  "XLP": {
+   "n": 1454,
+   "giorni": 1364,
+   "media_netta": -0.122,
+   "ic90": [
+    -0.16,
+    -0.085
+   ],
+   "giusti_%": 42.5,
+   "eccesso_spy": -0.019,
+   "media_stop": -0.117,
+   "2006_2015": -0.153,
+   "dal_2016": -0.095,
+   "p": 1.0,
+   "dopo_3g": -0.098,
+   "dopo_5g": -0.091,
+   "dopo_10g": -0.094,
+   "eccesso_5g": 0.014
+  },
+  "XLU": {
+   "n": 1575,
+   "giorni": 1480,
+   "media_netta": -0.118,
+   "ic90": [
+    -0.158,
+    -0.078
+   ],
+   "giusti_%": 44.2,
+   "eccesso_spy": 0.003,
+   "media_stop": -0.124,
+   "2006_2015": -0.139,
+   "dal_2016": -0.101,
+   "p": 1.0,
+   "dopo_3g": -0.16,
+   "dopo_5g": -0.163,
+   "dopo_10g": -0.225,
+   "eccesso_5g": 0.066
+  },
+  "XLV": {
+   "n": 1421,
+   "giorni": 1342,
+   "media_netta": -0.132,
+   "ic90": [
+    -0.171,
+    -0.094
+   ],
+   "giusti_%": 42.5,
+   "eccesso_spy": -0.007,
+   "media_stop": -0.125,
+   "2006_2015": -0.131,
+   "dal_2016": -0.133,
+   "p": 1.0,
+   "dopo_3g": -0.189,
+   "dopo_5g": -0.216,
+   "dopo_10g": -0.264,
+   "eccesso_5g": 0.001
+  },
+  "XLY": {
+   "n": 1338,
+   "giorni": 1267,
+   "media_netta": -0.113,
+   "ic90": [
+    -0.167,
+    -0.058
+   ],
+   "giusti_%": 44.2,
+   "eccesso_spy": 0.001,
+   "media_stop": -0.09,
+   "2006_2015": -0.152,
+   "dal_2016": -0.075,
+   "p": 0.99965,
+   "dopo_3g": -0.201,
+   "dopo_5g": -0.21,
+   "dopo_10g": -0.125,
+   "eccesso_5g": -0.039
+  }
+ },
+ "notte_contro_giorno": {
+  "SPY": {
+   "notte_annuo_%": 8.4,
+   "giorno_annuo_%": 3.6
+  },
+  "QQQ": {
+   "notte_annuo_%": 11.5,
+   "giorno_annuo_%": 5.1
+  },
+  "IWM": {
+   "notte_annuo_%": 12.0,
+   "giorno_annuo_%": -1.1
+  },
+  "DIA": {
+   "notte_annuo_%": 7.6,
+   "giorno_annuo_%": 3.5
+  },
+  "EFA": {
+   "notte_annuo_%": 0.6,
+   "giorno_annuo_%": 7.0
+  },
+  "EEM": {
+   "notte_annuo_%": 5.9,
+   "giorno_annuo_%": 2.8
+  },
+  "TLT": {
+   "notte_annuo_%": 0.3,
+   "giorno_annuo_%": 3.3
+  },
+  "GLD": {
+   "notte_annuo_%": 10.8,
+   "giorno_annuo_%": -0.3
+  },
+  "USO": {
+   "notte_annuo_%": -0.5,
+   "giorno_annuo_%": 0.5
+  },
+  "XLE": {
+   "notte_annuo_%": 11.2,
+   "giorno_annuo_%": 0.3
+  },
+  "XLF": {
+   "notte_annuo_%": 10.5,
+   "giorno_annuo_%": -0.4
+  },
+  "XLK": {
+   "notte_annuo_%": 12.3,
+   "giorno_annuo_%": 5.0
+  },
+  "XLV": {
+   "notte_annuo_%": 6.8,
+   "giorno_annuo_%": 4.8
+  },
+  "XLI": {
+   "notte_annuo_%": 11.0,
+   "giorno_annuo_%": 1.2
+  },
+  "XLY": {
+   "notte_annuo_%": 11.2,
+   "giorno_annuo_%": 2.2
+  },
+  "XLP": {
+   "notte_annuo_%": 5.1,
+   "giorno_annuo_%": 5.2
+  },
+  "XLU": {
+   "notte_annuo_%": 7.9,
+   "giorno_annuo_%": 2.2
+  },
+  "SMH": {
+   "notte_annuo_%": 16.0,
+   "giorno_annuo_%": 4.7
+  }
+ }
+}

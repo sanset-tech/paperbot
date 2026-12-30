@@ -1,0 +1,80 @@
+1080 0 124
+{
+ "tutti": {
+  "n": 33850,
+  "giorni": 5195,
+  "media_netta": -0.134,
+  "ic90": [
+   -0.151,
+   -0.117
+  ],
+  "giusti_%": 43.8,
+  "eccesso_spy": -0.01,
+  "media_stop": -0.116,
+  "2006_2015": -0.155,
+  "dal_2016": -0.115,
+  "p": 1.0,
+  "dopo_3g": -0.146,
+  "dopo_5g": -0.167,
+  "dopo_10g": -0.131,
+  "eccesso_5g": -0.001
+ },
+ "in_osservazione (senza doji)": {
+  "n": 24355,
+  "giorni": 4993,
+  "media_netta": -0.152,
+  "ic90": [
+   -0.173,
+   -0.131
+  ],
+  "giusti_%": 43.3,
+  "eccesso_spy": -0.018,
+  "media_stop": -0.129,
+  "2006_2015": -0.178,
+  "dal_2016": -0.128,
+  "p": 1.0,
+  "dopo_3g": -0.186,
+  "dopo_5g": -0.195,
+  "dopo_10g": -0.189,
+  "eccesso_5g": -0.015
+ },
+ "ammessi oggi (senza doji, futures non concordi)": {
+  "n": 16498,
+  "giorni": 4356,
+  "media_netta": -0.156,
+  "ic90": [
+   -0.181,
+   -0.132
+  ],
+  "giusti_%": 42.4,
+  "eccesso_spy": -0.015,
+  "media_stop": -0.138,
+  "2006_2015": -0.206,
+  "dal_2016": -0.111,
+  "p": 1.0,
+  "dopo_3g": -0.206,
+  "dopo_5g": -0.227,
+  "dopo_10g": -0.196,
+  "eccesso_5g": -0.008
+ },
+ "vietati oggi (futures concordi)": {
+  "n": 7857,
+  "giorni": 2494,
+  "media_netta": -0.142,
+  "ic90": [
+   -0.191,
+   -0.094
+  ],
+  "giusti_%": 45.1,
+  "eccesso_spy": -0.025,
+  "media_stop": -0.111,
+  "2006_2015": -0.121,
+  "dal_2016": -0.163,
+  "p": 1.0,
+  "dopo_3g": -0.142,
+  "dopo_5g": -0.128,
+  "dopo_10g": -0.174,
+  "eccesso_5g": -0.032
+ }
+}
+set()
