@@ -347,3 +347,7 @@
 2026-12-30 02:38:58,645 [INFO] Alpaca: posizioni allineate al simulatore
 2026-12-30 03:43:55,846 [INFO] Nessuna nuova barra chiusa da processare (ultima: 2026-12-29).
 2026-12-30 03:43:55,990 [INFO] Alpaca: posizioni allineate al simulatore
+2026-12-30 07:40:17,381 [INFO] Nessuna nuova barra chiusa da processare (ultima: 2026-12-29).
+2026-12-30 07:40:17,382 [INFO] 2026-12-18 dividendo SPY: 2.337 x 11 quote = 25.71
+2026-12-30 07:40:17,382 [INFO] 2026-12-21 dividendo VNQ: 0.795 x 103 quote = 81.89
+2026-12-30 07:40:17,741 [INFO] Alpaca: posizioni allineate al simulatore
