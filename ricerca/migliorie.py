@@ -82,7 +82,8 @@ def pesi(D, p, i, ok, rank, vol, score, tenuti):
     """Pesi obiettivo alla chiusura del giorno i, stesse regole di bot/strategy.py + bot/engine.py."""
     n, w = len(D.uni), np.zeros(len(D.uni))
     if p.get("canarino"):  # emergenti e obbligazioni medie: se uno dei due scende si dimezza, se tutti e due si esce
-        giu = sum(score[i, D.uni.index(t)] <= 0 for t in ("EEM", "IEF"))
+        coppia = p["canarino"] if isinstance(p["canarino"], tuple) else ("EEM", "IEF")
+        giu = sum(score[i, D.uni.index(t)] <= 0 for t in coppia)
         if giu == 2:
             return w
     cand = [j for j in np.argsort(-np.nan_to_num(rank[i], nan=-9e9), kind="stable") if ok[i, j]]

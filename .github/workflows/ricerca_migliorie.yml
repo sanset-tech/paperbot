@@ -18,9 +18,9 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12", cache: pip }
       - run: pip install pandas numpy yfinance
-      - run: python run_backtest.py --out out_bot --tactical off > /dev/null
-      - run: mkdir -p ricerca/risultati && python ricerca/migliorie.py --bot-equity out_bot/equity.csv 2>&1 | tee ricerca/risultati/log.txt
-      - run: python ricerca/candele.py 2>&1 | tee ricerca/risultati/log_candele.txt
+
+      - run: python ricerca/verifica.py 2>&1 | tee ricerca/risultati/log_verifica.txt
+
       - if: always()
         run: |
           git config user.name "paperbot-ricerca"
