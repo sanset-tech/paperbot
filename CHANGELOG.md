@@ -3,6 +3,23 @@
 Ogni modifica automatica o manuale va annotata qui: data, area (tecnica / laboratorio / strategia),
 cosa è cambiato, perché (con i numeri) e come annullarla. Regole: vedi `regole/governance` nel Laboratorio.
 
+## 2026-12-30 — tecnica: i dividendi entrano nel portafoglio virtuale
+- **Cosa**: a ogni giro il bot legge da Yahoo i dividendi degli ETF comprati e accredita in cassa quelli staccati e non
+  ancora incassati (`PaperBroker.credit_dividends`, elenco `dividends` nello stato, riga nel report e casella nella
+  dashboard). Incassa chi aveva le quote alla chiusura della seduta prima dello stacco. Ogni stacco una volta sola; se
+  arriva in ritardo si correggono anche i giorni già scritti (`equity_curve`, `equity.csv`). Importi lordi. In più: se
+  un ETF in portafoglio fa uno split non ancora processato, il bot si ferma senza toccare nulla (quote da correggere a
+  mano). Strategia, segnali, ordini e backtest invariati. 8 test nuovi, 90 passano. Approvata dall'utente il 30/12.
+- **Perché**: le posizioni restano ai prezzi reali, quindi allo stacco il prezzo scende senza contropartita; la cassa era
+  uguale al centesimo a eseguiti + interessi. Mancavano DBC 0,8643 x 319 = 275,71, VNQ 0,7949 x 103 = 81,87 (stacco
+  21/12) e SPY 2,3365 x 11 = 25,70 (18/12): 383,28 $, un terzo della perdita registrata. Equity al 29/12 da 48.869,94
+  (-2,26%) a 49.253,22 (-1,49%). Il backtest usa prezzi rettificati e i dividendi li ha sempre contati.
+- **Limite**: se il bot resta fermo più giorni a cavallo di uno stacco e in quei giorni compra lo stesso ETF, il prezzo di
+  carico è già rettificato (scarto pari al dividendo). Il conto tattico, spento, non è coperto. Il conto paper di Alpaca
+  non è toccato: si confrontano le quote, non la cassa.
+- **Annullare**: `git revert` di questo commit e togliere la chiave `dividends` da `state/paper_state.json` (il codice
+  vecchio non la riconosce) insieme agli importi accreditati.
+
 ## 2026-12-29 — tecnica: un riferimento di mercato già pubblicato non si perde se Yahoo toglie la seduta
 - **Cosa**: in `lab_data.py` (`market_snapshot`, `riferimento_pubblicato`), per VIX, Stoxx, Nikkei, Treasury e dollaro, se
   il riferimento calcolato è di una seduta più vecchia di quello già in `docs/lab_data.json`, si tiene quello pubblicato

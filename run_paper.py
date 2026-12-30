@@ -56,6 +56,7 @@ def status(b: PaperBroker) -> str:
              f"Equity: {eq:,.2f} | Cassa: {b.cash:,.2f} | Picco: {b.peak_equity:,.2f} | "
              f"Drawdown: {100 * (1 - eq / b.peak_equity) if b.peak_equity else 0:.1f}%",
              f"Interessi maturati sulla liquidità: {b.interest_earned:,.2f}",
+             f"Dividendi incassati: {sum(d['amount'] for d in b.dividends):,.2f}",
              f"Ultimo ribilanciamento: {b.last_rebalance or '-'}",
              f"Bloccato (kill switch): {'SI' if b.halted else 'no'}", "Posizioni:"]
     for t, p in b.positions.items():
@@ -90,6 +91,31 @@ def append_csv(path: Path, rows: list[dict]):
         if new:
             w.writeheader()
         w.writerows(rows)
+
+
+def load_live_actions(cfg, b: PaperBroker | None) -> tuple[dict, dict]:
+    """Dividendi e split degli ETF comprati almeno una volta, dal primo acquisto in poi."""
+    if cfg["data"]["source"] != "yfinance" or b is None or not b.fills:
+        return {}, {}
+    return dmod.load_actions(sorted({f["ticker"] for f in b.fills}), min(f["date"] for f in b.fills))
+
+
+def unprocessed_splits(b: PaperBroker, splits: dict) -> dict:
+    """Split su posizioni aperte dopo l'ultimo giorno processato: prezzo e quote non tornerebbero più."""
+    return {t: s for t in b.positions
+            if (s := {d: r for d, r in splits.get(t, {}).items() if d > (b.last_processed or "")})}
+
+
+def credit_dividends(b: PaperBroker, divs: dict, journal: Path) -> list[str]:
+    events = b.credit_dividends(divs)
+    if events:  # un accredito può correggere giorni già scritti: equity.csv si riscrive dalla curva
+        with (journal / "equity.csv").open("w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f)
+            w.writerow(["date", "equity"])
+            w.writerows(b.equity_curve)
+    for ev in events:
+        log.info(ev)
+    return events
 
 
 def main():
@@ -145,6 +171,10 @@ def main():
     if not data:
         log.error("Nessun dato utilizzabile. Nessuna modifica.")
         sys.exit(2)
+    divs, splits = load_live_actions(cfg, broker)
+    if broker and (bad := unprocessed_splits(broker, splits)):
+        log.error("Split su posizioni aperte %s: quote da correggere a mano, esecuzione interrotta, nessuna modifica.", bad)
+        sys.exit(2)
 
     first_run = broker is None
     if first_run:
@@ -160,6 +190,9 @@ def main():
         todo = cal[cal > pd.Timestamp(broker.last_processed)]
     if len(todo) == 0:
         log.info("Nessuna nuova barra chiusa da processare (ultima: %s).", broker.last_processed)
+        if credit_dividends(broker, divs, journal):
+            broker.save(state_path)
+            (journal / "ultimo_report.txt").write_text(status(broker), encoding="utf-8")
         alpaca_sync(cfg, broker, "main")  # ritenta gli invii falliti; i doppioni sono bloccati
         print(status(broker))
         return
@@ -169,10 +202,12 @@ def main():
         for ev in eng.step(d):
             log.info(ev)
 
+    credited = credit_dividends(broker, divs, journal)
     broker.save(state_path)
     append_csv(journal / "fills.csv", broker.fills[n_fills:])
     append_csv(journal / "trades_closed.csv", broker.trades[n_trades:])
-    append_csv(journal / "equity.csv", [{"date": d, "equity": e} for d, e in broker.equity_curve[-len(todo):]])
+    if not credited:  # altrimenti è già stato riscritto per intero
+        append_csv(journal / "equity.csv", [{"date": d, "equity": e} for d, e in broker.equity_curve[-len(todo):]])
     report = status(broker) + alpaca_sync(cfg, broker, "main")
 
     # conto tattico (operazioni brevi), separato dal portafoglio principale

@@ -92,6 +92,7 @@ def build(cfg, out_dir: Path):
     <div><span class="muted">Da inizio</span><br><b class="{"pos" if tot >= 0 else "neg"}">{tot:+.2f}%</b></div>
     <div><span class="muted">Drawdown</span><br><b>{fmt(dd, 1)}%</b></div>
     <div><span class="muted">Interessi</span><br><b>{fmt(state.get("interest_earned", 0))}</b></div>
+    <div><span class="muted">Dividendi</span><br><b>{fmt(sum(d["amount"] for d in state.get("dividends", [])))}</b></div>
   </div>
   {spark(state["equity_curve"])}
 </div>

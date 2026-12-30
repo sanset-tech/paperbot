@@ -106,6 +106,38 @@ def load_yfinance(tickers, start, end=None) -> dict[str, pd.DataFrame]:
     return out
 
 
+def corporate_actions(raw: pd.DataFrame | None) -> tuple[dict, dict]:
+    """Da una storia Yahoo con actions=True: ({data: dividendo per quota}, {data: rapporto di split})."""
+    if raw is None or raw.empty:
+        return {}, {}
+    idx = pd.to_datetime(raw.index)
+    if idx.tz is not None:
+        idx = idx.tz_localize(None)
+    days = idx.strftime("%Y-%m-%d")
+    # le distribuzioni di plusvalenze degli ETF sono in una colonna a parte ma sono denaro incassato allo stesso modo
+    paid = sum((raw[c].fillna(0).astype(float) for c in ("Dividends", "Capital Gains") if c in raw.columns),
+               pd.Series(0.0, index=raw.index))
+    split = raw["Stock Splits"].fillna(0).astype(float) if "Stock Splits" in raw.columns else pd.Series(0.0, index=raw.index)
+    return ({d: float(v) for d, v in zip(days, paid) if v > 0},
+            {d: float(v) for d, v in zip(days, split) if v > 0 and v != 1})
+
+
+def load_actions(tickers, start) -> tuple[dict, dict]:
+    """Dividendi e split degli ETF indicati da `start` in poi. Un errore di rete non ferma il bot:
+    il ticker si salta e si ritenta alla prossima esecuzione."""
+    divs, splits = {}, {}
+    try:
+        import yfinance as yf
+    except ImportError:
+        return divs, splits
+    for t in tickers:
+        try:
+            divs[t], splits[t] = corporate_actions(yf.Ticker(t).history(start=start, auto_adjust=False, actions=True))
+        except Exception as e:
+            log.warning("%s: dividendi e split non leggibili (%s), riprovo alla prossima esecuzione", t, e)
+    return divs, splits
+
+
 def load_csv(tickers, csv_dir) -> dict[str, pd.DataFrame]:
     out = {}
     for t in tickers:

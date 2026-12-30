@@ -49,6 +49,7 @@ class PaperBroker:
     last_processed: str | None = None
     last_rebalance: str | None = None
     interest_earned: float = 0.0
+    dividends: list = field(default_factory=list)    # dividendi accreditati [{date, ticker, qty, per_share, amount}]
 
     def accrue_interest(self, annual_rate: float, days: float) -> None:
         """Interessi sulla liquidità (come un conto deposito / BOT a breve)."""
@@ -56,6 +57,36 @@ class PaperBroker:
             i = self.cash * annual_rate * days / 365.0
             self.cash += i
             self.interest_earned += i
+
+    # ---------- dividendi (solo portafoglio dal vivo) ----------
+    def qty_before(self, ticker: str, date: str) -> float:
+        """Quote possedute alla chiusura della seduta PRIMA di `date`: chi compra nel giorno di stacco
+        non incassa il dividendo, chi vende all'apertura di quel giorno sì."""
+        return sum(f["qty"] if f["side"] == "BUY" else -f["qty"] for f in self.fills
+                   if f["ticker"] == ticker and f["side"] in ("BUY", "SELL") and f["date"] < date)
+
+    def credit_dividends(self, divs: dict) -> list[str]:
+        """Accredita i dividendi staccati e non ancora incassati. divs = {ticker: {"YYYY-MM-DD": $ per quota}}.
+
+        Serve solo dal vivo: le posizioni restano ai prezzi reali del giorno, quindi allo stacco il prezzo
+        scende senza contropartita. Nel backtest NON va usato: i prezzi rettificati contengono già i dividendi.
+        Si può ripetere: ogni stacco si accredita una volta sola. Se arriva in ritardo corregge anche i giorni
+        già registrati, dallo stacco in poi. Importi lordi, alla data di stacco (come nel backtest)."""
+        done = {(d["date"], d["ticker"]) for d in self.dividends}
+        new = sorted((ds, t, float(per)) for t, s in divs.items() for ds, per in s.items()
+                     if per > 0 and (ds, t) not in done and self.last_processed and ds <= self.last_processed)
+        events = []
+        for ds, t, per in new:
+            qty = self.qty_before(t, ds)
+            if qty <= 0:
+                continue
+            amount = qty * per
+            self.cash += amount
+            self.equity_curve = [[d, round(v + amount, 2)] if d >= ds else [d, v] for d, v in self.equity_curve]
+            self.peak_equity = max([self.peak_equity] + [v for d, v in self.equity_curve if d >= ds])
+            self.dividends.append({"date": ds, "ticker": t, "qty": qty, "per_share": per, "amount": round(amount, 2)})
+            events.append(f"{ds} dividendo {t}: {per:g} x {qty:g} quote = {amount:.2f}")
+        return events
 
     # ---------- costi ----------
     def commission(self, notional: float) -> float:
