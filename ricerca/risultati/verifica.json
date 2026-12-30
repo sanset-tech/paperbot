@@ -1,0 +1,1826 @@
+{
+ "base": {
+  "dal_2006": {
+   "CAGR": 8.19,
+   "vol": 10.54,
+   "sharpe": 0.8,
+   "dd": -13.17
+  },
+  "dal_2015": {
+   "CAGR": 7.75,
+   "vol": 9.89,
+   "sharpe": 0.804,
+   "dd": -12.42
+  },
+  "dal_2021": {
+   "CAGR": 9.77,
+   "vol": 10.69,
+   "sharpe": 0.926,
+   "dd": -10.27
+  },
+  "ultimi_3_anni": {
+   "CAGR": 13.88,
+   "vol": 11.62,
+   "sharpe": 1.177,
+   "dd": -10.27
+  }
+ },
+ "coppie": {
+  "SPY+QQQ": {
+   "dal_2006": {
+    "CAGR": 7.78,
+    "vol": 10.02,
+    "sharpe": 0.798,
+    "dd": -13.17
+   },
+   "dal_2015": {
+    "CAGR": 7.56,
+    "vol": 9.47,
+    "sharpe": 0.817,
+    "dd": -11.94
+   },
+   "dal_2021": {
+    "CAGR": 10.21,
+    "vol": 10.06,
+    "sharpe": 1.016,
+    "dd": -8.35
+   },
+   "ultimi_3_anni": {
+    "CAGR": 14.6,
+    "vol": 11.12,
+    "sharpe": 1.282,
+    "dd": -8.33
+   },
+   "governance": false,
+   "esposizione": 71.6
+  },
+  "SPY+IWM": {
+   "dal_2006": {
+    "CAGR": 7.18,
+    "vol": 9.88,
+    "sharpe": 0.751,
+    "dd": -13.17
+   },
+   "dal_2015": {
+    "CAGR": 7.08,
+    "vol": 9.23,
+    "sharpe": 0.788,
+    "dd": -10.96
+   },
+   "dal_2021": {
+    "CAGR": 9.3,
+    "vol": 9.83,
+    "sharpe": 0.954,
+    "dd": -10.23
+   },
+   "ultimi_3_anni": {
+    "CAGR": 13.66,
+    "vol": 11.06,
+    "sharpe": 1.213,
+    "dd": -10.23
+   },
+   "governance": false,
+   "esposizione": 67.8
+  },
+  "SPY+EFA": {
+   "dal_2006": {
+    "CAGR": 7.37,
+    "vol": 9.84,
+    "sharpe": 0.772,
+    "dd": -12.76
+   },
+   "dal_2015": {
+    "CAGR": 7.34,
+    "vol": 9.21,
+    "sharpe": 0.816,
+    "dd": -10.23
+   },
+   "dal_2021": {
+    "CAGR": 9.92,
+    "vol": 10.16,
+    "sharpe": 0.982,
+    "dd": -10.23
+   },
+   "ultimi_3_anni": {
+    "CAGR": 13.69,
+    "vol": 11.32,
+    "sharpe": 1.191,
+    "dd": -10.23
+   },
+   "governance": false,
+   "esposizione": 66.9
+  },
+  "SPY+EEM": {
+   "dal_2006": {
+    "CAGR": 7.41,
+    "vol": 9.59,
+    "sharpe": 0.794,
+    "dd": -13.17
+   },
+   "dal_2015": {
+    "CAGR": 7.55,
+    "vol": 8.88,
+    "sharpe": 0.865,
+    "dd": -9.8
+   },
+   "dal_2021": {
+    "CAGR": 9.75,
+    "vol": 9.74,
+    "sharpe": 1.004,
+    "dd": -8.96
+   },
+   "ultimi_3_anni": {
+    "CAGR": 13.64,
+    "vol": 11.12,
+    "sharpe": 1.206,
+    "dd": -8.96
+   },
+   "governance": false,
+   "esposizione": 65.1
+  },
+  "SPY+TLT": {
+   "dal_2006": {
+    "CAGR": 6.53,
+    "vol": 8.23,
+    "sharpe": 0.809,
+    "dd": -12.4
+   },
+   "dal_2015": {
+    "CAGR": 6.4,
+    "vol": 7.51,
+    "sharpe": 0.864,
+    "dd": -11.74
+   },
+   "dal_2021": {
+    "CAGR": 7.83,
+    "vol": 7.31,
+    "sharpe": 1.069,
+    "dd": -5.93
+   },
+   "ultimi_3_anni": {
+    "CAGR": 10.91,
+    "vol": 8.61,
+    "sharpe": 1.245,
+    "dd": -5.93
+   },
+   "governance": true,
+   "esposizione": 60.0
+  },
+  "SPY+IEF": {
+   "dal_2006": {
+    "CAGR": 7.54,
+    "vol": 8.64,
+    "sharpe": 0.885,
+    "dd": -12.84
+   },
+   "dal_2015": {
+    "CAGR": 7.44,
+    "vol": 8.01,
+    "sharpe": 0.936,
+    "dd": -11.74
+   },
+   "dal_2021": {
+    "CAGR": 9.96,
+    "vol": 8.36,
+    "sharpe": 1.178,
+    "dd": -8.8
+   },
+   "ultimi_3_anni": {
+    "CAGR": 14.09,
+    "vol": 10.12,
+    "sharpe": 1.353,
+    "dd": -8.8
+   },
+   "governance": true,
+   "esposizione": 63.5
+  },
+  "SPY+GLD": {
+   "dal_2006": {
+    "CAGR": 7.29,
+    "vol": 9.29,
+    "sharpe": 0.804,
+    "dd": -13.17
+   },
+   "dal_2015": {
+    "CAGR": 7.77,
+    "vol": 8.57,
+    "sharpe": 0.916,
+    "dd": -11.74
+   },
+   "dal_2021": {
+    "CAGR": 9.82,
+    "vol": 9.32,
+    "sharpe": 1.052,
+    "dd": -9.03
+   },
+   "ultimi_3_anni": {
+    "CAGR": 14.95,
+    "vol": 10.94,
+    "sharpe": 1.328,
+    "dd": -9.03
+   },
+   "governance": true,
+   "esposizione": 64.3
+  },
+  "SPY+DBC": {
+   "dal_2006": {
+    "CAGR": 6.38,
+    "vol": 9.04,
+    "sharpe": 0.73,
+    "dd": -13.17
+   },
+   "dal_2015": {
+    "CAGR": 6.71,
+    "vol": 8.5,
+    "sharpe": 0.807,
+    "dd": -10.23
+   },
+   "dal_2021": {
+    "CAGR": 8.42,
+    "vol": 9.57,
+    "sharpe": 0.893,
+    "dd": -10.23
+   },
+   "ultimi_3_anni": {
+    "CAGR": 11.91,
+    "vol": 10.4,
+    "sharpe": 1.134,
+    "dd": -10.23
+   },
+   "governance": false,
+   "esposizione": 60.6
+  },
+  "SPY+VNQ": {
+   "dal_2006": {
+    "CAGR": 7.01,
+    "vol": 9.4,
+    "sharpe": 0.768,
+    "dd": -13.17
+   },
+   "dal_2015": {
+    "CAGR": 6.83,
+    "vol": 8.67,
+    "sharpe": 0.806,
+    "dd": -11.05
+   },
+   "dal_2021": {
+    "CAGR": 8.81,
+    "vol": 9.67,
+    "sharpe": 0.921,
+    "dd": -8.95
+   },
+   "ultimi_3_anni": {
+    "CAGR": 12.67,
+    "vol": 10.8,
+    "sharpe": 1.159,
+    "dd": -8.95
+   },
+   "governance": false,
+   "esposizione": 66.8
+  },
+  "QQQ+IWM": {
+   "dal_2006": {
+    "CAGR": 7.37,
+    "vol": 9.8,
+    "sharpe": 0.775,
+    "dd": -13.17
+   },
+   "dal_2015": {
+    "CAGR": 7.2,
+    "vol": 9.14,
+    "sharpe": 0.807,
+    "dd": -11.89
+   },
+   "dal_2021": {
+    "CAGR": 9.72,
+    "vol": 9.69,
+    "sharpe": 1.006,
+    "dd": -8.71
+   },
+   "ultimi_3_anni": {
+    "CAGR": 14.19,
+    "vol": 10.87,
+    "sharpe": 1.276,
+    "dd": -8.33
+   },
+   "governance": false,
+   "esposizione": 67.7
+  },
+  "QQQ+EFA": {
+   "dal_2006": {
+    "CAGR": 7.56,
+    "vol": 9.75,
+    "sharpe": 0.797,
+    "dd": -12.61
+   },
+   "dal_2015": {
+    "CAGR": 7.46,
+    "vol": 9.12,
+    "sharpe": 0.835,
+    "dd": -10.76
+   },
+   "dal_2021": {
+    "CAGR": 10.34,
+    "vol": 10.0,
+    "sharpe": 1.034,
+    "dd": -8.33
+   },
+   "ultimi_3_anni": {
+    "CAGR": 14.21,
+    "vol": 11.09,
+    "sharpe": 1.254,
+    "dd": -8.33
+   },
+   "governance": false,
+   "esposizione": 66.9
+  },
+  "QQQ+EEM": {
+   "dal_2006": {
+    "CAGR": 7.6,
+    "vol": 9.52,
+    "sharpe": 0.818,
+    "dd": -13.17
+   },
+   "dal_2015": {
+    "CAGR": 7.68,
+    "vol": 8.8,
+    "sharpe": 0.885,
+    "dd": -9.8
+   },
+   "dal_2021": {
+    "CAGR": 10.16,
+    "vol": 9.61,
+    "sharpe": 1.055,
+    "dd": -8.21
+   },
+   "ultimi_3_anni": {
+    "CAGR": 14.16,
+    "vol": 10.95,
+    "sharpe": 1.264,
+    "dd": -8.21
+   },
+   "governance": true,
+   "esposizione": 65.1
+  },
+  "QQQ+TLT": {
+   "dal_2006": {
+    "CAGR": 6.71,
+    "vol": 8.21,
+    "sharpe": 0.831,
+    "dd": -12.4
+   },
+   "dal_2015": {
+    "CAGR": 6.51,
+    "vol": 7.45,
+    "sharpe": 0.884,
+    "dd": -11.74
+   },
+   "dal_2021": {
+    "CAGR": 8.24,
+    "vol": 7.19,
+    "sharpe": 1.137,
+    "dd": -4.91
+   },
+   "ultimi_3_anni": {
+    "CAGR": 11.42,
+    "vol": 8.46,
+    "sharpe": 1.32,
+    "dd": -4.91
+   },
+   "governance": true,
+   "esposizione": 60.0
+  },
+  "QQQ+IEF": {
+   "dal_2006": {
+    "CAGR": 7.72,
+    "vol": 8.62,
+    "sharpe": 0.906,
+    "dd": -12.84
+   },
+   "dal_2015": {
+    "CAGR": 7.55,
+    "vol": 7.94,
+    "sharpe": 0.956,
+    "dd": -11.74
+   },
+   "dal_2021": {
+    "CAGR": 10.38,
+    "vol": 8.24,
+    "sharpe": 1.241,
+    "dd": -8.05
+   },
+   "ultimi_3_anni": {
+    "CAGR": 14.6,
+    "vol": 9.95,
+    "sharpe": 1.42,
+    "dd": -8.05
+   },
+   "governance": true,
+   "esposizione": 63.4
+  },
+  "QQQ+GLD": {
+   "dal_2006": {
+    "CAGR": 7.49,
+    "vol": 9.22,
+    "sharpe": 0.83,
+    "dd": -13.17
+   },
+   "dal_2015": {
+    "CAGR": 7.88,
+    "vol": 8.48,
+    "sharpe": 0.937,
+    "dd": -11.74
+   },
+   "dal_2021": {
+    "CAGR": 10.24,
+    "vol": 9.17,
+    "sharpe": 1.109,
+    "dd": -8.28
+   },
+   "ultimi_3_anni": {
+    "CAGR": 15.46,
+    "vol": 10.81,
+    "sharpe": 1.385,
+    "dd": -8.28
+   },
+   "governance": true,
+   "esposizione": 64.3
+  },
+  "QQQ+DBC": {
+   "dal_2006": {
+    "CAGR": 6.59,
+    "vol": 8.93,
+    "sharpe": 0.759,
+    "dd": -13.17
+   },
+   "dal_2015": {
+    "CAGR": 6.85,
+    "vol": 8.37,
+    "sharpe": 0.834,
+    "dd": -9.22
+   },
+   "dal_2021": {
+    "CAGR": 8.84,
+    "vol": 9.36,
+    "sharpe": 0.952,
+    "dd": -9.22
+   },
+   "ultimi_3_anni": {
+    "CAGR": 12.46,
+    "vol": 10.15,
+    "sharpe": 1.208,
+    "dd": -8.33
+   },
+   "governance": false,
+   "esposizione": 60.5
+  },
+  "QQQ+VNQ": {
+   "dal_2006": {
+    "CAGR": 7.2,
+    "vol": 9.3,
+    "sharpe": 0.794,
+    "dd": -13.17
+   },
+   "dal_2015": {
+    "CAGR": 6.95,
+    "vol": 8.55,
+    "sharpe": 0.828,
+    "dd": -11.05
+   },
+   "dal_2021": {
+    "CAGR": 9.22,
+    "vol": 9.49,
+    "sharpe": 0.977,
+    "dd": -8.2
+   },
+   "ultimi_3_anni": {
+    "CAGR": 13.2,
+    "vol": 10.59,
+    "sharpe": 1.224,
+    "dd": -8.2
+   },
+   "governance": false,
+   "esposizione": 66.7
+  },
+  "IWM+EFA": {
+   "dal_2006": {
+    "CAGR": 6.94,
+    "vol": 9.64,
+    "sharpe": 0.744,
+    "dd": -12.76
+   },
+   "dal_2015": {
+    "CAGR": 6.95,
+    "vol": 8.92,
+    "sharpe": 0.799,
+    "dd": -10.23
+   },
+   "dal_2021": {
+    "CAGR": 9.39,
+    "vol": 9.77,
+    "sharpe": 0.968,
+    "dd": -10.23
+   },
+   "ultimi_3_anni": {
+    "CAGR": 13.25,
+    "vol": 10.99,
+    "sharpe": 1.188,
+    "dd": -10.23
+   },
+   "governance": false,
+   "esposizione": 63.0
+  },
+  "IWM+EEM": {
+   "dal_2006": {
+    "CAGR": 6.98,
+    "vol": 9.4,
+    "sharpe": 0.765,
+    "dd": -13.17
+   },
+   "dal_2015": {
+    "CAGR": 7.17,
+    "vol": 8.6,
+    "sharpe": 0.849,
+    "dd": -8.88
+   },
+   "dal_2021": {
+    "CAGR": 9.25,
+    "vol": 9.39,
+    "sharpe": 0.989,
+    "dd": -8.33
+   },
+   "ultimi_3_anni": {
+    "CAGR": 13.26,
+    "vol": 10.79,
+    "sharpe": 1.209,
+    "dd": -8.33
+   },
+   "governance": false,
+   "esposizione": 61.3
+  },
+  "IWM+TLT": {
+   "dal_2006": {
+    "CAGR": 6.12,
+    "vol": 8.01,
+    "sharpe": 0.782,
+    "dd": -12.4
+   },
+   "dal_2015": {
+    "CAGR": 6.04,
+    "vol": 7.23,
+    "sharpe": 0.848,
+    "dd": -10.83
+   },
+   "dal_2021": {
+    "CAGR": 7.32,
+    "vol": 7.02,
+    "sharpe": 1.041,
+    "dd": -5.93
+   },
+   "ultimi_3_anni": {
+    "CAGR": 10.5,
+    "vol": 8.4,
+    "sharpe": 1.231,
+    "dd": -5.93
+   },
+   "governance": false,
+   "esposizione": 56.2
+  },
+  "IWM+IEF": {
+   "dal_2006": {
+    "CAGR": 7.14,
+    "vol": 8.4,
+    "sharpe": 0.863,
+    "dd": -12.84
+   },
+   "dal_2015": {
+    "CAGR": 7.08,
+    "vol": 7.66,
+    "sharpe": 0.931,
+    "dd": -10.83
+   },
+   "dal_2021": {
+    "CAGR": 9.46,
+    "vol": 7.96,
+    "sharpe": 1.175,
+    "dd": -6.77
+   },
+   "ultimi_3_anni": {
+    "CAGR": 13.66,
+    "vol": 9.76,
+    "sharpe": 1.361,
+    "dd": -6.77
+   },
+   "governance": true,
+   "esposizione": 59.6
+  },
+  "IWM+GLD": {
+   "dal_2006": {
+    "CAGR": 6.89,
+    "vol": 9.06,
+    "sharpe": 0.781,
+    "dd": -13.17
+   },
+   "dal_2015": {
+    "CAGR": 7.43,
+    "vol": 8.21,
+    "sharpe": 0.914,
+    "dd": -10.83
+   },
+   "dal_2021": {
+    "CAGR": 9.36,
+    "vol": 8.88,
+    "sharpe": 1.052,
+    "dd": -7.49
+   },
+   "ultimi_3_anni": {
+    "CAGR": 14.56,
+    "vol": 10.61,
+    "sharpe": 1.335,
+    "dd": -7.49
+   },
+   "governance": false,
+   "esposizione": 60.5
+  },
+  "IWM+DBC": {
+   "dal_2006": {
+    "CAGR": 5.96,
+    "vol": 8.83,
+    "sharpe": 0.7,
+    "dd": -13.17
+   },
+   "dal_2015": {
+    "CAGR": 6.35,
+    "vol": 8.19,
+    "sharpe": 0.793,
+    "dd": -10.31
+   },
+   "dal_2021": {
+    "CAGR": 7.93,
+    "vol": 9.17,
+    "sharpe": 0.878,
+    "dd": -10.31
+   },
+   "ultimi_3_anni": {
+    "CAGR": 11.48,
+    "vol": 10.07,
+    "sharpe": 1.13,
+    "dd": -10.23
+   },
+   "governance": false,
+   "esposizione": 56.7
+  },
+  "IWM+VNQ": {
+   "dal_2006": {
+    "CAGR": 6.61,
+    "vol": 9.18,
+    "sharpe": 0.743,
+    "dd": -13.17
+   },
+   "dal_2015": {
+    "CAGR": 6.48,
+    "vol": 8.32,
+    "sharpe": 0.797,
+    "dd": -10.15
+   },
+   "dal_2021": {
+    "CAGR": 8.35,
+    "vol": 9.26,
+    "sharpe": 0.912,
+    "dd": -8.38
+   },
+   "ultimi_3_anni": {
+    "CAGR": 12.31,
+    "vol": 10.45,
+    "sharpe": 1.164,
+    "dd": -7.34
+   },
+   "governance": false,
+   "esposizione": 62.9
+  },
+  "EFA+EEM": {
+   "dal_2006": {
+    "CAGR": 7.15,
+    "vol": 9.44,
+    "sharpe": 0.78,
+    "dd": -13.02
+   },
+   "dal_2015": {
+    "CAGR": 7.41,
+    "vol": 8.68,
+    "sharpe": 0.868,
+    "dd": -10.47
+   },
+   "dal_2021": {
+    "CAGR": 9.85,
+    "vol": 9.75,
+    "sharpe": 1.013,
+    "dd": -10.47
+   },
+   "ultimi_3_anni": {
+    "CAGR": 13.24,
+    "vol": 11.16,
+    "sharpe": 1.17,
+    "dd": -10.47
+   },
+   "governance": false,
+   "esposizione": 60.4
+  },
+  "EFA+TLT": {
+   "dal_2006": {
+    "CAGR": 6.32,
+    "vol": 7.95,
+    "sharpe": 0.811,
+    "dd": -11.91
+   },
+   "dal_2015": {
+    "CAGR": 6.31,
+    "vol": 7.17,
+    "sharpe": 0.89,
+    "dd": -9.58
+   },
+   "dal_2021": {
+    "CAGR": 7.9,
+    "vol": 7.29,
+    "sharpe": 1.079,
+    "dd": -7.05
+   },
+   "ultimi_3_anni": {
+    "CAGR": 10.49,
+    "vol": 8.63,
+    "sharpe": 1.199,
+    "dd": -7.05
+   },
+   "governance": true,
+   "esposizione": 55.4
+  },
+  "EFA+IEF": {
+   "dal_2006": {
+    "CAGR": 7.35,
+    "vol": 8.38,
+    "sharpe": 0.888,
+    "dd": -12.28
+   },
+   "dal_2015": {
+    "CAGR": 7.36,
+    "vol": 7.7,
+    "sharpe": 0.961,
+    "dd": -10.37
+   },
+   "dal_2021": {
+    "CAGR": 10.06,
+    "vol": 8.39,
+    "sharpe": 1.184,
+    "dd": -10.37
+   },
+   "ultimi_3_anni": {
+    "CAGR": 13.68,
+    "vol": 10.2,
+    "sharpe": 1.308,
+    "dd": -10.37
+   },
+   "governance": true,
+   "esposizione": 58.8
+  },
+  "EFA+GLD": {
+   "dal_2006": {
+    "CAGR": 7.06,
+    "vol": 9.09,
+    "sharpe": 0.796,
+    "dd": -13.06
+   },
+   "dal_2015": {
+    "CAGR": 7.68,
+    "vol": 8.31,
+    "sharpe": 0.932,
+    "dd": -10.19
+   },
+   "dal_2021": {
+    "CAGR": 9.96,
+    "vol": 9.29,
+    "sharpe": 1.068,
+    "dd": -10.19
+   },
+   "ultimi_3_anni": {
+    "CAGR": 14.57,
+    "vol": 10.97,
+    "sharpe": 1.295,
+    "dd": -10.19
+   },
+   "governance": false,
+   "esposizione": 59.6
+  },
+  "EFA+DBC": {
+   "dal_2006": {
+    "CAGR": 6.13,
+    "vol": 8.86,
+    "sharpe": 0.716,
+    "dd": -12.76
+   },
+   "dal_2015": {
+    "CAGR": 6.58,
+    "vol": 8.25,
+    "sharpe": 0.814,
+    "dd": -10.23
+   },
+   "dal_2021": {
+    "CAGR": 8.5,
+    "vol": 9.53,
+    "sharpe": 0.904,
+    "dd": -10.23
+   },
+   "ultimi_3_anni": {
+    "CAGR": 11.48,
+    "vol": 10.47,
+    "sharpe": 1.09,
+    "dd": -10.23
+   },
+   "governance": false,
+   "esposizione": 55.9
+  },
+  "EFA+VNQ": {
+   "dal_2006": {
+    "CAGR": 6.8,
+    "vol": 9.14,
+    "sharpe": 0.766,
+    "dd": -12.76
+   },
+   "dal_2015": {
+    "CAGR": 6.74,
+    "vol": 8.33,
+    "sharpe": 0.824,
+    "dd": -10.46
+   },
+   "dal_2021": {
+    "CAGR": 8.92,
+    "vol": 9.61,
+    "sharpe": 0.938,
+    "dd": -10.46
+   },
+   "ultimi_3_anni": {
+    "CAGR": 12.27,
+    "vol": 10.83,
+    "sharpe": 1.123,
+    "dd": -10.46
+   },
+   "governance": false,
+   "esposizione": 62.1
+  },
+  "EEM+TLT": {
+   "dal_2006": {
+    "CAGR": 6.37,
+    "vol": 7.83,
+    "sharpe": 0.827,
+    "dd": -12.4
+   },
+   "dal_2015": {
+    "CAGR": 6.51,
+    "vol": 6.95,
+    "sharpe": 0.942,
+    "dd": -10.49
+   },
+   "dal_2021": {
+    "CAGR": 7.78,
+    "vol": 6.96,
+    "sharpe": 1.112,
+    "dd": -7.02
+   },
+   "ultimi_3_anni": {
+    "CAGR": 10.53,
+    "vol": 8.51,
+    "sharpe": 1.219,
+    "dd": -7.02
+   },
+   "governance": true,
+   "esposizione": 53.6
+  },
+  "EEM+IEF": {
+   "dal_2006": {
+    "CAGR": 7.38,
+    "vol": 8.27,
+    "sharpe": 0.903,
+    "dd": -12.84
+   },
+   "dal_2015": {
+    "CAGR": 7.55,
+    "vol": 7.49,
+    "sharpe": 1.009,
+    "dd": -10.82
+   },
+   "dal_2021": {
+    "CAGR": 9.94,
+    "vol": 8.11,
+    "sharpe": 1.209,
+    "dd": -10.82
+   },
+   "ultimi_3_anni": {
+    "CAGR": 13.67,
+    "vol": 10.06,
+    "sharpe": 1.324,
+    "dd": -10.82
+   },
+   "governance": true,
+   "esposizione": 57.0
+  },
+  "EEM+GLD": {
+   "dal_2006": {
+    "CAGR": 7.07,
+    "vol": 9.04,
+    "sharpe": 0.801,
+    "dd": -13.2
+   },
+   "dal_2015": {
+    "CAGR": 7.86,
+    "vol": 8.14,
+    "sharpe": 0.971,
+    "dd": -10.49
+   },
+   "dal_2021": {
+    "CAGR": 9.79,
+    "vol": 8.98,
+    "sharpe": 1.085,
+    "dd": -10.26
+   },
+   "ultimi_3_anni": {
+    "CAGR": 14.52,
+    "vol": 10.87,
+    "sharpe": 1.302,
+    "dd": -10.26
+   },
+   "governance": true,
+   "esposizione": 57.7
+  },
+  "EEM+DBC": {
+   "dal_2006": {
+    "CAGR": 6.18,
+    "vol": 8.71,
+    "sharpe": 0.731,
+    "dd": -13.17
+   },
+   "dal_2015": {
+    "CAGR": 6.8,
+    "vol": 7.96,
+    "sharpe": 0.866,
+    "dd": -10.19
+   },
+   "dal_2021": {
+    "CAGR": 8.39,
+    "vol": 9.13,
+    "sharpe": 0.928,
+    "dd": -10.19
+   },
+   "ultimi_3_anni": {
+    "CAGR": 11.5,
+    "vol": 10.3,
+    "sharpe": 1.109,
+    "dd": -10.19
+   },
+   "governance": false,
+   "esposizione": 54.0
+  },
+  "EEM+VNQ": {
+   "dal_2006": {
+    "CAGR": 6.84,
+    "vol": 8.92,
+    "sharpe": 0.787,
+    "dd": -13.17
+   },
+   "dal_2015": {
+    "CAGR": 6.95,
+    "vol": 8.0,
+    "sharpe": 0.88,
+    "dd": -10.86
+   },
+   "dal_2021": {
+    "CAGR": 8.77,
+    "vol": 9.22,
+    "sharpe": 0.958,
+    "dd": -10.86
+   },
+   "ultimi_3_anni": {
+    "CAGR": 12.28,
+    "vol": 10.67,
+    "sharpe": 1.14,
+    "dd": -10.86
+   },
+   "governance": false,
+   "esposizione": 60.3
+  },
+  "TLT+IEF": {
+   "dal_2006": {
+    "CAGR": 6.41,
+    "vol": 7.62,
+    "sharpe": 0.855,
+    "dd": -12.42
+   },
+   "dal_2015": {
+    "CAGR": 6.34,
+    "vol": 6.69,
+    "sharpe": 0.953,
+    "dd": -12.42
+   },
+   "dal_2021": {
+    "CAGR": 7.91,
+    "vol": 6.2,
+    "sharpe": 1.26,
+    "dd": -7.01
+   },
+   "ultimi_3_anni": {
+    "CAGR": 10.9,
+    "vol": 7.96,
+    "sharpe": 1.339,
+    "dd": -7.01
+   },
+   "governance": true,
+   "esposizione": 51.8
+  },
+  "TLT+GLD": {
+   "dal_2006": {
+    "CAGR": 6.2,
+    "vol": 7.76,
+    "sharpe": 0.815,
+    "dd": -12.42
+   },
+   "dal_2015": {
+    "CAGR": 6.73,
+    "vol": 6.83,
+    "sharpe": 0.987,
+    "dd": -12.42
+   },
+   "dal_2021": {
+    "CAGR": 7.84,
+    "vol": 6.7,
+    "sharpe": 1.16,
+    "dd": -6.3
+   },
+   "ultimi_3_anni": {
+    "CAGR": 11.78,
+    "vol": 8.44,
+    "sharpe": 1.362,
+    "dd": -6.3
+   },
+   "governance": true,
+   "esposizione": 52.6
+  },
+  "TLT+DBC": {
+   "dal_2006": {
+    "CAGR": 5.33,
+    "vol": 7.28,
+    "sharpe": 0.75,
+    "dd": -12.4
+   },
+   "dal_2015": {
+    "CAGR": 5.71,
+    "vol": 6.42,
+    "sharpe": 0.897,
+    "dd": -7.52
+   },
+   "dal_2021": {
+    "CAGR": 6.49,
+    "vol": 6.76,
+    "sharpe": 0.963,
+    "dd": -5.93
+   },
+   "ultimi_3_anni": {
+    "CAGR": 8.78,
+    "vol": 7.78,
+    "sharpe": 1.122,
+    "dd": -5.93
+   },
+   "governance": false,
+   "esposizione": 49.0
+  },
+  "TLT+VNQ": {
+   "dal_2006": {
+    "CAGR": 5.97,
+    "vol": 7.67,
+    "sharpe": 0.795,
+    "dd": -12.4
+   },
+   "dal_2015": {
+    "CAGR": 5.82,
+    "vol": 6.81,
+    "sharpe": 0.865,
+    "dd": -11.74
+   },
+   "dal_2021": {
+    "CAGR": 6.88,
+    "vol": 6.91,
+    "sharpe": 0.997,
+    "dd": -7.02
+   },
+   "ultimi_3_anni": {
+    "CAGR": 9.54,
+    "vol": 8.26,
+    "sharpe": 1.145,
+    "dd": -7.02
+   },
+   "governance": false,
+   "esposizione": 55.2
+  },
+  "IEF+GLD": {
+   "dal_2006": {
+    "CAGR": 7.21,
+    "vol": 8.19,
+    "sharpe": 0.892,
+    "dd": -12.84
+   },
+   "dal_2015": {
+    "CAGR": 7.77,
+    "vol": 7.4,
+    "sharpe": 1.049,
+    "dd": -12.42
+   },
+   "dal_2021": {
+    "CAGR": 9.99,
+    "vol": 7.92,
+    "sharpe": 1.242,
+    "dd": -10.1
+   },
+   "ultimi_3_anni": {
+    "CAGR": 14.97,
+    "vol": 10.04,
+    "sharpe": 1.44,
+    "dd": -10.1
+   },
+   "governance": true,
+   "esposizione": 56.1
+  },
+  "IEF+DBC": {
+   "dal_2006": {
+    "CAGR": 6.35,
+    "vol": 7.66,
+    "sharpe": 0.842,
+    "dd": -12.84
+   },
+   "dal_2015": {
+    "CAGR": 6.74,
+    "vol": 6.87,
+    "sharpe": 0.984,
+    "dd": -9.64
+   },
+   "dal_2021": {
+    "CAGR": 8.59,
+    "vol": 7.75,
+    "sharpe": 1.102,
+    "dd": -9.64
+   },
+   "ultimi_3_anni": {
+    "CAGR": 11.97,
+    "vol": 9.28,
+    "sharpe": 1.264,
+    "dd": -9.64
+   },
+   "governance": true,
+   "esposizione": 52.4
+  },
+  "IEF+VNQ": {
+   "dal_2006": {
+    "CAGR": 6.96,
+    "vol": 8.11,
+    "sharpe": 0.871,
+    "dd": -12.84
+   },
+   "dal_2015": {
+    "CAGR": 6.82,
+    "vol": 7.37,
+    "sharpe": 0.933,
+    "dd": -11.74
+   },
+   "dal_2021": {
+    "CAGR": 8.95,
+    "vol": 7.95,
+    "sharpe": 1.118,
+    "dd": -10.82
+   },
+   "ultimi_3_anni": {
+    "CAGR": 12.63,
+    "vol": 9.83,
+    "sharpe": 1.26,
+    "dd": -10.82
+   },
+   "governance": true,
+   "esposizione": 58.6
+  },
+  "GLD+DBC": {
+   "dal_2006": {
+    "CAGR": 6.03,
+    "vol": 8.49,
+    "sharpe": 0.732,
+    "dd": -13.17
+   },
+   "dal_2015": {
+    "CAGR": 7.03,
+    "vol": 7.64,
+    "sharpe": 0.928,
+    "dd": -10.15
+   },
+   "dal_2021": {
+    "CAGR": 8.43,
+    "vol": 8.67,
+    "sharpe": 0.977,
+    "dd": -10.15
+   },
+   "ultimi_3_anni": {
+    "CAGR": 12.8,
+    "vol": 10.02,
+    "sharpe": 1.252,
+    "dd": -10.15
+   },
+   "governance": false,
+   "esposizione": 53.1
+  },
+  "GLD+VNQ": {
+   "dal_2006": {
+    "CAGR": 6.7,
+    "vol": 8.68,
+    "sharpe": 0.791,
+    "dd": -13.17
+   },
+   "dal_2015": {
+    "CAGR": 7.17,
+    "vol": 7.76,
+    "sharpe": 0.932,
+    "dd": -11.74
+   },
+   "dal_2021": {
+    "CAGR": 8.81,
+    "vol": 8.85,
+    "sharpe": 0.998,
+    "dd": -10.25
+   },
+   "ultimi_3_anni": {
+    "CAGR": 13.55,
+    "vol": 10.59,
+    "sharpe": 1.253,
+    "dd": -10.25
+   },
+   "governance": false,
+   "esposizione": 59.5
+  },
+  "DBC+VNQ": {
+   "dal_2006": {
+    "CAGR": 5.81,
+    "vol": 8.41,
+    "sharpe": 0.714,
+    "dd": -13.17
+   },
+   "dal_2015": {
+    "CAGR": 6.13,
+    "vol": 7.66,
+    "sharpe": 0.816,
+    "dd": -10.19
+   },
+   "dal_2021": {
+    "CAGR": 7.47,
+    "vol": 9.14,
+    "sharpe": 0.834,
+    "dd": -10.19
+   },
+   "ultimi_3_anni": {
+    "CAGR": 10.57,
+    "vol": 9.89,
+    "sharpe": 1.066,
+    "dd": -10.19
+   },
+   "governance": false,
+   "esposizione": 55.7
+  }
+ },
+ "etf": {
+  "TIP": {
+   "dal_2006": {
+    "CAGR": 7.93,
+    "vol": 10.45,
+    "sharpe": 0.783,
+    "dd": -12.76
+   },
+   "dal_2015": {
+    "CAGR": 7.62,
+    "vol": 9.8,
+    "sharpe": 0.798,
+    "dd": -12.17
+   },
+   "dal_2021": {
+    "CAGR": 9.71,
+    "vol": 10.6,
+    "sharpe": 0.928,
+    "dd": -10.47
+   },
+   "ultimi_3_anni": {
+    "CAGR": 13.92,
+    "vol": 11.53,
+    "sharpe": 1.188,
+    "dd": -10.23
+   },
+   "governance": false,
+   "dal": "2005-01-03",
+   "diff_sharpe": -0.017,
+   "p_singolo": 0.915,
+   "p_corretto": 1.0
+  },
+  "LQD": {
+   "dal_2006": {
+    "CAGR": 7.76,
+    "vol": 10.37,
+    "sharpe": 0.773,
+    "dd": -13.78
+   },
+   "dal_2015": {
+    "CAGR": 7.55,
+    "vol": 9.85,
+    "sharpe": 0.788,
+    "dd": -13.78
+   },
+   "dal_2021": {
+    "CAGR": 9.68,
+    "vol": 10.65,
+    "sharpe": 0.921,
+    "dd": -10.31
+   },
+   "ultimi_3_anni": {
+    "CAGR": 13.8,
+    "vol": 11.59,
+    "sharpe": 1.174,
+    "dd": -10.31
+   },
+   "governance": false,
+   "dal": "2005-01-03",
+   "diff_sharpe": -0.027,
+   "p_singolo": 0.94,
+   "p_corretto": 1.0
+  },
+  "HYG": {
+   "dal_2006": {
+    "CAGR": 8.08,
+    "vol": 10.29,
+    "sharpe": 0.807,
+    "dd": -13.17
+   },
+   "dal_2015": {
+    "CAGR": 7.67,
+    "vol": 9.67,
+    "sharpe": 0.813,
+    "dd": -12.43
+   },
+   "dal_2021": {
+    "CAGR": 9.65,
+    "vol": 10.44,
+    "sharpe": 0.935,
+    "dd": -10.23
+   },
+   "ultimi_3_anni": {
+    "CAGR": 13.68,
+    "vol": 11.25,
+    "sharpe": 1.196,
+    "dd": -10.23
+   },
+   "governance": true,
+   "dal": "2007-04-11",
+   "diff_sharpe": 0.007,
+   "p_singolo": 0.292,
+   "p_corretto": 0.996
+  },
+  "SHY": {
+   "dal_2006": {
+    "CAGR": 7.74,
+    "vol": 10.06,
+    "sharpe": 0.791,
+    "dd": -13.17
+   },
+   "dal_2015": {
+    "CAGR": 7.57,
+    "vol": 9.51,
+    "sharpe": 0.816,
+    "dd": -11.76
+   },
+   "dal_2021": {
+    "CAGR": 9.58,
+    "vol": 10.31,
+    "sharpe": 0.939,
+    "dd": -10.05
+   },
+   "ultimi_3_anni": {
+    "CAGR": 14.19,
+    "vol": 11.13,
+    "sharpe": 1.249,
+    "dd": -8.82
+   },
+   "governance": false,
+   "dal": "2005-01-03",
+   "diff_sharpe": -0.009,
+   "p_singolo": 0.596,
+   "p_corretto": 1.0
+  },
+  "SLV": {
+   "dal_2006": {
+    "CAGR": 8.58,
+    "vol": 11.23,
+    "sharpe": 0.79,
+    "dd": -13.01
+   },
+   "dal_2015": {
+    "CAGR": 8.04,
+    "vol": 10.66,
+    "sharpe": 0.778,
+    "dd": -12.44
+   },
+   "dal_2021": {
+    "CAGR": 9.5,
+    "vol": 11.61,
+    "sharpe": 0.84,
+    "dd": -12.3
+   },
+   "ultimi_3_anni": {
+    "CAGR": 15.38,
+    "vol": 12.91,
+    "sharpe": 1.173,
+    "dd": -12.3
+   },
+   "governance": false,
+   "dal": "2006-04-28",
+   "diff_sharpe": -0.01,
+   "p_singolo": 0.562,
+   "p_corretto": 1.0
+  },
+  "EWJ": {
+   "dal_2006": {
+    "CAGR": 7.75,
+    "vol": 10.85,
+    "sharpe": 0.743,
+    "dd": -15.3
+   },
+   "dal_2015": {
+    "CAGR": 6.99,
+    "vol": 10.37,
+    "sharpe": 0.704,
+    "dd": -12.39
+   },
+   "dal_2021": {
+    "CAGR": 8.94,
+    "vol": 11.28,
+    "sharpe": 0.816,
+    "dd": -12.12
+   },
+   "ultimi_3_anni": {
+    "CAGR": 12.19,
+    "vol": 12.49,
+    "sharpe": 0.983,
+    "dd": -12.12
+   },
+   "governance": false,
+   "dal": "2005-01-03",
+   "diff_sharpe": -0.057,
+   "p_singolo": 0.967,
+   "p_corretto": 1.0
+  },
+  "VGK": {
+   "dal_2006": {
+    "CAGR": 8.52,
+    "vol": 10.94,
+    "sharpe": 0.803,
+    "dd": -13.84
+   },
+   "dal_2015": {
+    "CAGR": 7.46,
+    "vol": 10.24,
+    "sharpe": 0.754,
+    "dd": -12.44
+   },
+   "dal_2021": {
+    "CAGR": 9.36,
+    "vol": 11.2,
+    "sharpe": 0.855,
+    "dd": -12.44
+   },
+   "ultimi_3_anni": {
+    "CAGR": 12.68,
+    "vol": 12.2,
+    "sharpe": 1.039,
+    "dd": -12.44
+   },
+   "governance": false,
+   "dal": "2005-03-10",
+   "diff_sharpe": 0.003,
+   "p_singolo": 0.466,
+   "p_corretto": 0.998
+  },
+  "FXI": {
+   "dal_2006": {
+    "CAGR": 8.42,
+    "vol": 11.13,
+    "sharpe": 0.783,
+    "dd": -15.18
+   },
+   "dal_2015": {
+    "CAGR": 7.35,
+    "vol": 10.32,
+    "sharpe": 0.739,
+    "dd": -12.67
+   },
+   "dal_2021": {
+    "CAGR": 9.37,
+    "vol": 11.05,
+    "sharpe": 0.866,
+    "dd": -12.43
+   },
+   "ultimi_3_anni": {
+    "CAGR": 13.98,
+    "vol": 12.08,
+    "sharpe": 1.144,
+    "dd": -12.43
+   },
+   "governance": false,
+   "dal": "2005-01-03",
+   "diff_sharpe": -0.017,
+   "p_singolo": 0.659,
+   "p_corretto": 1.0
+  },
+  "EWZ": {
+   "dal_2006": {
+    "CAGR": 7.6,
+    "vol": 11.32,
+    "sharpe": 0.704,
+    "dd": -15.8
+   },
+   "dal_2015": {
+    "CAGR": 6.31,
+    "vol": 10.45,
+    "sharpe": 0.638,
+    "dd": -15.26
+   },
+   "dal_2021": {
+    "CAGR": 7.71,
+    "vol": 11.37,
+    "sharpe": 0.71,
+    "dd": -15.26
+   },
+   "ultimi_3_anni": {
+    "CAGR": 11.43,
+    "vol": 12.21,
+    "sharpe": 0.948,
+    "dd": -13.79
+   },
+   "governance": false,
+   "dal": "2005-01-03",
+   "diff_sharpe": -0.096,
+   "p_singolo": 0.978,
+   "p_corretto": 1.0
+  },
+  "UUP": {
+   "dal_2006": {
+    "CAGR": 8.22,
+    "vol": 10.3,
+    "sharpe": 0.819,
+    "dd": -13.17
+   },
+   "dal_2015": {
+    "CAGR": 7.93,
+    "vol": 9.48,
+    "sharpe": 0.853,
+    "dd": -12.33
+   },
+   "dal_2021": {
+    "CAGR": 10.49,
+    "vol": 10.15,
+    "sharpe": 1.034,
+    "dd": -10.21
+   },
+   "ultimi_3_anni": {
+    "CAGR": 13.99,
+    "vol": 11.14,
+    "sharpe": 1.231,
+    "dd": -10.21
+   },
+   "governance": true,
+   "dal": "2007-03-01",
+   "diff_sharpe": 0.019,
+   "p_singolo": 0.251,
+   "p_corretto": 0.96
+  },
+  "RWX": {
+   "dal_2006": {
+    "CAGR": 7.95,
+    "vol": 10.66,
+    "sharpe": 0.771,
+    "dd": -12.76
+   },
+   "dal_2015": {
+    "CAGR": 7.06,
+    "vol": 9.94,
+    "sharpe": 0.736,
+    "dd": -12.33
+   },
+   "dal_2021": {
+    "CAGR": 8.7,
+    "vol": 10.71,
+    "sharpe": 0.833,
+    "dd": -10.48
+   },
+   "ultimi_3_anni": {
+    "CAGR": 12.05,
+    "vol": 11.68,
+    "sharpe": 1.032,
+    "dd": -10.33
+   },
+   "governance": false,
+   "dal": "2006-12-19",
+   "diff_sharpe": -0.029,
+   "p_singolo": 0.902,
+   "p_corretto": 1.0
+  },
+  "XLU": {
+   "dal_2006": {
+    "CAGR": 7.48,
+    "vol": 10.76,
+    "sharpe": 0.724,
+    "dd": -16.4
+   },
+   "dal_2015": {
+    "CAGR": 6.22,
+    "vol": 10.3,
+    "sharpe": 0.638,
+    "dd": -16.4
+   },
+   "dal_2021": {
+    "CAGR": 8.57,
+    "vol": 10.93,
+    "sharpe": 0.807,
+    "dd": -12.52
+   },
+   "ultimi_3_anni": {
+    "CAGR": 12.38,
+    "vol": 11.76,
+    "sharpe": 1.052,
+    "dd": -11.94
+   },
+   "governance": false,
+   "dal": "2005-01-03",
+   "diff_sharpe": -0.076,
+   "p_singolo": 0.96,
+   "p_corretto": 1.0
+  },
+  "XLP": {
+   "dal_2006": {
+    "CAGR": 7.84,
+    "vol": 10.63,
+    "sharpe": 0.763,
+    "dd": -14.41
+   },
+   "dal_2015": {
+    "CAGR": 6.88,
+    "vol": 10.15,
+    "sharpe": 0.707,
+    "dd": -14.41
+   },
+   "dal_2021": {
+    "CAGR": 8.79,
+    "vol": 10.74,
+    "sharpe": 0.838,
+    "dd": -12.45
+   },
+   "ultimi_3_anni": {
+    "CAGR": 12.65,
+    "vol": 11.66,
+    "sharpe": 1.08,
+    "dd": -12.0
+   },
+   "governance": false,
+   "dal": "2005-01-03",
+   "diff_sharpe": -0.037,
+   "p_singolo": 0.858,
+   "p_corretto": 1.0
+  },
+  "XLV": {
+   "dal_2006": {
+    "CAGR": 8.37,
+    "vol": 10.76,
+    "sharpe": 0.801,
+    "dd": -14.8
+   },
+   "dal_2015": {
+    "CAGR": 7.18,
+    "vol": 10.23,
+    "sharpe": 0.73,
+    "dd": -14.8
+   },
+   "dal_2021": {
+    "CAGR": 9.16,
+    "vol": 10.65,
+    "sharpe": 0.877,
+    "dd": -12.93
+   },
+   "ultimi_3_anni": {
+    "CAGR": 14.23,
+    "vol": 11.37,
+    "sharpe": 1.227,
+    "dd": -10.18
+   },
+   "governance": false,
+   "dal": "2005-01-03",
+   "diff_sharpe": 0.001,
+   "p_singolo": 0.495,
+   "p_corretto": 0.999
+  },
+  "XLE": {
+   "dal_2006": {
+    "CAGR": 8.15,
+    "vol": 11.08,
+    "sharpe": 0.763,
+    "dd": -14.14
+   },
+   "dal_2015": {
+    "CAGR": 7.43,
+    "vol": 10.39,
+    "sharpe": 0.742,
+    "dd": -12.43
+   },
+   "dal_2021": {
+    "CAGR": 9.82,
+    "vol": 11.47,
+    "sharpe": 0.875,
+    "dd": -12.43
+   },
+   "ultimi_3_anni": {
+    "CAGR": 12.25,
+    "vol": 11.59,
+    "sharpe": 1.055,
+    "dd": -12.43
+   },
+   "governance": false,
+   "dal": "2005-01-03",
+   "diff_sharpe": -0.037,
+   "p_singolo": 0.789,
+   "p_corretto": 1.0
+  },
+  "XLK": {
+   "dal_2006": {
+    "CAGR": 8.76,
+    "vol": 11.43,
+    "sharpe": 0.792,
+    "dd": -16.65
+   },
+   "dal_2015": {
+    "CAGR": 8.32,
+    "vol": 11.35,
+    "sharpe": 0.761,
+    "dd": -16.65
+   },
+   "dal_2021": {
+    "CAGR": 10.37,
+    "vol": 11.98,
+    "sharpe": 0.884,
+    "dd": -13.12
+   },
+   "ultimi_3_anni": {
+    "CAGR": 14.28,
+    "vol": 13.13,
+    "sharpe": 1.083,
+    "dd": -13.12
+   },
+   "governance": false,
+   "dal": "2005-01-03",
+   "diff_sharpe": -0.008,
+   "p_singolo": 0.581,
+   "p_corretto": 1.0
+  },
+  "SMH": {
+   "dal_2006": {
+    "CAGR": 9.35,
+    "vol": 11.56,
+    "sharpe": 0.831,
+    "dd": -16.26
+   },
+   "dal_2015": {
+    "CAGR": 9.24,
+    "vol": 11.42,
+    "sharpe": 0.831,
+    "dd": -16.26
+   },
+   "dal_2021": {
+    "CAGR": 12.02,
+    "vol": 12.42,
+    "sharpe": 0.976,
+    "dd": -13.26
+   },
+   "ultimi_3_anni": {
+    "CAGR": 16.47,
+    "vol": 13.61,
+    "sharpe": 1.189,
+    "dd": -13.26
+   },
+   "governance": false,
+   "dal": "2005-01-03",
+   "diff_sharpe": 0.031,
+   "p_singolo": 0.227,
+   "p_corretto": 0.864
+  }
+ },
+ "canarino_riassunto": {
+  "coppie": 45,
+  "sharpe_meglio": 18.0,
+  "cagr_meglio": 0.0,
+  "dd_meglio": 24.0,
+  "governance": 18
+ }
+}
