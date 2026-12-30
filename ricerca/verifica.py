@@ -43,5 +43,5 @@ q = out["coppie"].values()
 out["canarino_riassunto"] = {"coppie": len(q), "sharpe_meglio": sum(x["dal_2006"]["sharpe"] > b["dal_2006"]["sharpe"] for x in q),
     "cagr_meglio": sum(x["dal_2006"]["CAGR"] > b["dal_2006"]["CAGR"] for x in q), "dd_meglio": sum(x["dal_2006"]["dd"] > b["dal_2006"]["dd"] for x in q),
     "governance": sum(x["governance"] for x in q)}
-Path("ricerca/risultati/verifica.json").write_text(json.dumps(out, indent=1))
+Path("ricerca/risultati/verifica.json").write_text(json.dumps(out, indent=1, default=float))
 print(out["canarino_riassunto"])
