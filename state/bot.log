@@ -360,3 +360,16 @@
 2026-12-30 14:06:18,930 [INFO] Alpaca: posizioni allineate al simulatore
 2026-12-30 22:10:30,361 [WARNING] DBC: dividendi assenti su Yahoo, presi da dividendi_manuali.csv: {'2026-12-21': 0.8643}
 2026-12-30 22:10:31,264 [INFO] Alpaca: posizioni allineate al simulatore
+2026-12-31 02:32:57,332 [WARNING] SPY: scartate 1 barre non valide
+2026-12-31 02:32:57,563 [WARNING] QQQ: scartate 1 barre non valide
+2026-12-31 02:32:57,693 [WARNING] IWM: scartate 1 barre non valide
+2026-12-31 02:32:57,829 [WARNING] EFA: scartate 1 barre non valide
+2026-12-31 02:32:57,967 [WARNING] EEM: scartate 1 barre non valide
+2026-12-31 02:32:58,094 [WARNING] TLT: scartate 1 barre non valide
+2026-12-31 02:32:58,253 [WARNING] IEF: scartate 1 barre non valide
+2026-12-31 02:32:58,350 [WARNING] GLD: scartate 1 barre non valide
+2026-12-31 02:32:58,467 [WARNING] DBC: scartate 1 barre non valide
+2026-12-31 02:32:58,469 [WARNING] DBC: dividendi assenti su Yahoo, presi da dividendi_manuali.csv: {'2026-12-21': 0.8643}
+2026-12-31 02:32:58,600 [WARNING] VNQ: scartate 1 barre non valide
+2026-12-31 02:32:58,979 [INFO] Nessuna nuova barra chiusa da processare (ultima: 2026-12-30).
+2026-12-31 02:32:59,865 [INFO] Alpaca: posizioni allineate al simulatore
