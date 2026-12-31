@@ -205,3 +205,54 @@ def test_seduta_sparita_non_sposta_il_riferimento_gia_pubblicato(monkeypatch):
     assert v["riferimento"] == 6258.0 and "riferimento_conservato" not in v
     for voce in ({"riferimento": 1.0, "riferimento_seduta": iso[0]}, {"riferimento": 1.0, "riferimento_seduta": iso[3]}, {}):
         assert stoxx(buco, voce)["riferimento"] == 6241.5
+
+
+def _es_senza_barre(monkeypatch, meta, barre=None):
+    """ES con la serie a 15 minuti vuota, come risponde Yahoo dal 30/12/2026; righe giornaliere fino a oggi."""
+    oggi = pd.Timestamp.now(tz="America/New_York").normalize()
+    giorni = pd.DatetimeIndex([oggi - pd.DateOffset(days=k) for k in (3, 2, 1, 0)])
+    g = pd.DataFrame({"Close": [7480.25, 7455.0, 7390.0, 7363.25]}, index=giorni)
+    vuoto = pd.DataFrame({"Close": []}, index=pd.DatetimeIndex([], tz="America/New_York"))
+
+    def ticker(t):
+        return types.SimpleNamespace(
+            history=lambda period, interval, auto_adjust: g if interval == "1d" else (vuoto if barre is None else barre),
+            get_history_metadata=lambda: meta)
+    monkeypatch.setitem(sys.modules, "yfinance", types.SimpleNamespace(Ticker=ticker))
+    monkeypatch.setattr(lab_data, "MARKET", {"ES=F": "future S&P 500"})
+    return lab_data.market_snapshot()["ES=F"], oggi
+
+
+def test_futures_senza_barre_usano_la_quotazione_con_il_suo_orario(monkeypatch):
+    oggi = pd.Timestamp.now(tz="America/New_York").normalize()
+    ora = oggi.replace(hour=4, minute=4, second=58)
+    v, _ = _es_senza_barre(monkeypatch, {"regularMarketPrice": 7363.25, "regularMarketTime": ora})
+    assert v["ultimo"] == 7363.25 and v["riferimento"] == 7390.0
+    assert v["variazione_pct"] == round(100 * (7363.25 / 7390.0 - 1), 2)
+    assert v["ora"].startswith(oggi.strftime("%Y-%m-%d") + " 04:04") and v["senza_barre_intraday"] is True
+    assert v["contratto"].startswith("ES") and "contratto_non_verificato" not in v
+    # l'età è quella vera della quotazione, non quella della mezzanotte
+    assert abs(v["eta_ore"] - max(0, (pd.Timestamp.now(tz="UTC") - ora).total_seconds() / 3600)) < 0.2
+
+
+def test_futures_senza_barre_e_senza_orario_restano_segnalati(monkeypatch):
+    for meta in ({}, None, {"regularMarketPrice": 7363.25, "regularMarketTime": None}):
+        v, _ = _es_senza_barre(monkeypatch, meta)
+        assert v["contratto"] is None and v["contratto_non_verificato"] and "senza_barre_intraday" not in v
+
+
+def test_quotazione_della_sera_non_usata_e_orario_epoch_accettato():
+    ny = "America/New_York"
+    for ora in ("17:00", "18:30", "23:45"):
+        ts = pd.Timestamp(f"2026-12-30 {ora}", tz=ny)
+        assert lab_data.barra_da_quotazione({"regularMarketPrice": 1.0, "regularMarketTime": ts}) is None
+    ts = pd.Timestamp("2026-12-31 08:05", tz=ny)
+    b = lab_data.barra_da_quotazione({"regularMarketPrice": 7363.25, "regularMarketTime": int(ts.timestamp())})
+    assert b.index[0] == ts and b["Close"].iloc[0] == 7363.25
+
+
+def test_con_le_barre_a_15_minuti_la_quotazione_non_si_usa(monkeypatch):
+    oggi = pd.Timestamp.now(tz="America/New_York").normalize()
+    barre = pd.DataFrame({"Close": [7400.0]}, index=pd.DatetimeIndex([oggi + pd.Timedelta(hours=1)]))
+    v, _ = _es_senza_barre(monkeypatch, {"regularMarketPrice": 1.0, "regularMarketTime": oggi}, barre)
+    assert v["ultimo"] == 7400.0 and "senza_barre_intraday" not in v

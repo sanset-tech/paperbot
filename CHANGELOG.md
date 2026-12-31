@@ -3,6 +3,21 @@
 Ogni modifica automatica o manuale va annotata qui: data, area (tecnica / laboratorio / strategia),
 cosa è cambiato, perché (con i numeri) e come annullarla. Regole: vedi `regole/governance` nel Laboratorio.
 
+## 2026-12-31 — tecnica: futures leggibili anche quando Yahoo non dà le barre a 15 minuti
+- **Cosa**: in `lab_data.py` (`barra_da_quotazione`, `market_snapshot`), se la serie a 15 minuti del contratto è vuota si
+  usa l'ultima quotazione di Yahoo con il suo orario vero, stesso contratto e settlement della seduta precedente. La voce
+  porta `senza_barre_intraday: true` e il log un avviso. Con le barre presenti il calcolo è identico. Tra le 17:00 e
+  mezzanotte ET non si usa (manca il prezzo all'ora del settlement). Soglie, filtri, bot, strategia e stato invariati.
+  4 test nuovi, 97 passano.
+- **Perché**: dalle 16:30 UTC del 30/12 tutti e 5 i futures (ES, NQ, RTY, petrolio, oro) sono senza barre, a ogni
+  intervallo da 1 a 60 minuti; VIX e SPY funzionano. Il file ripiegava sulla riga giornaliera: ora "00:00", contratto
+  non verificato, `vecchio: true` anche con un prezzo di 40 minuti, quindi briefing senza futures. Prova su dati veri
+  (ramo `prova/2026-12-31-futures-intraday`, 07:47 UTC): 5 su 5 con ora 02:04 ET ed età 0,7 ore; ES -0,38% (7363,25 su
+  7391,50).
+- **Limite**: la quotazione si aggiorna circa una volta l'ora (verso il minuto 04): alle 13:45 UTC può essere delle 13:05,
+  prima dei dati macro delle 8:30 ET. `eta_ore` lo mostra. Se Yahoo toglie anche questa, si torna a `vecchio: true`.
+- **Annullare**: `git revert` di questo commit.
+
 ## 2026-12-30 — tecnica: dividendi che Yahoo non riporta (DBC del 21/12)
 - **Cosa**: nuovo `dividendi_manuali.csv` (data di stacco, ETF, importo, fonte). Un dividendo scritto lì si usa solo se
   Yahoo non ne ha uno entro 5 giorni: entra in cassa e rettifica i prezzi prima dello stacco, con la stessa formula di

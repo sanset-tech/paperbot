@@ -182,6 +182,21 @@ def variazione_futures(d: pd.DataFrame, m: pd.DataFrame, ora_settlement: tuple =
             "riferimento": round(ref, 3), "riferimento_seduta": giorno.strftime("%Y-%m-%d"), "ts": ts, **extra}
 
 
+def barra_da_quotazione(meta: dict | None) -> pd.DataFrame | None:
+    """Ultimo prezzo con il suo orario vero, dai metadati della serie giornaliera di Yahoo, come barra unica.
+    Serve quando le barre intraday dei futures mancano (dal 30/12/2026 16:15 UTC): il file ripiegava sulla riga
+    giornaliera, senza orario ("00:00") e quindi sempre segnata vecchia. None se prezzo o orario mancano, e tra le 17:00
+    e mezzanotte ET: lì serve il prezzo all'ora del settlement, che senza barre non c'è (la variazione sarebbe finta)."""
+    prezzo, ts = (meta or {}).get("regularMarketPrice"), (meta or {}).get("regularMarketTime")
+    if not prezzo or prezzo != prezzo or ts is None:
+        return None
+    ts = pd.Timestamp(ts, unit="s", tz="UTC") if isinstance(ts, (int, float)) else pd.Timestamp(ts)
+    if ts is pd.NaT:
+        return None
+    ts = (ts.tz_localize("UTC") if ts.tzinfo is None else ts).tz_convert("America/New_York")
+    return None if ts.hour >= 17 else pd.DataFrame({"Close": [float(prezzo)]}, index=pd.DatetimeIndex([ts]))
+
+
 def riempi_chiusure_mercato(d: pd.DataFrame, m: pd.DataFrame) -> tuple[pd.DataFrame, list[str]]:
     """Yahoo può lasciare vuota la chiusura della seduta appena finita: dropna la toglieva e il riferimento diventava
     la chiusura di due sedute prima (23/12/2026: VIX +0,71% invece di -1,4%). La chiusura vuota di una seduta passata
@@ -254,12 +269,15 @@ def market_snapshot(pubblicato: dict | None = None) -> dict:
         if t in FUTURES_TRIMESTRALI or t in FUTURES_ALTRI:
             # stesso contratto per ultimo e riferimento; se non riesce resta il calcolo generico, segnalato
             c = contratto_per(t, pd.Timestamp.now(tz="America/New_York").tz_localize(None))
-            v = None
+            v, da_quotazione = None, False
             try:
-                v = variazione_futures(
-                    yf.Ticker(c).history(period="10d", interval="1d", auto_adjust=False).dropna(subset=["Close"]),
-                    yf.Ticker(c).history(period="5d", interval="15m", auto_adjust=False).dropna(subset=["Close"]),
-                    ORA_SETTLEMENT[t])
+                giornaliero = yf.Ticker(c)
+                dc = giornaliero.history(period="10d", interval="1d", auto_adjust=False).dropna(subset=["Close"])
+                mc = yf.Ticker(c).history(period="5d", interval="15m", auto_adjust=False)
+                mc = mc if mc.empty else mc.dropna(subset=["Close"])
+                if mc.empty:
+                    mc, da_quotazione = barra_da_quotazione(giornaliero.get_history_metadata()), True
+                v = variazione_futures(dc, mc, ORA_SETTLEMENT[t])
             except Exception as e:
                 print("errore", c, e)
             if v:
@@ -270,6 +288,9 @@ def market_snapshot(pubblicato: dict | None = None) -> dict:
                 if v.get("riferimento_provvisorio"):
                     out[t]["riferimento_provvisorio"] = True
                 out[t]["eta_ore"], out[t]["vecchio"] = quote_age(t, v["ts"], pd.Timestamp.now(tz="UTC"))
+                if da_quotazione:
+                    out[t]["senza_barre_intraday"] = True
+                    print("::warning::barre a 15 minuti assenti su Yahoo, uso l'ultima quotazione:", c, out[t]["ora"])
             else:
                 out[t]["contratto"] = None
                 out[t]["contratto_non_verificato"] = True
