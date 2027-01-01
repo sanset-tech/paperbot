@@ -3,6 +3,19 @@
 Ogni modifica automatica o manuale va annotata qui: data, area (tecnica / laboratorio / strategia),
 cosa è cambiato, perché (con i numeri) e come annullarla. Regole: vedi `regole/governance` nel Laboratorio.
 
+## 2027-01-01 — tecnica: il prezzo di ieri di un indice non passa più per seduta di oggi
+- **Cosa**: in `lab_data.py` (`market_snapshot`), per VIX, Stoxx, Nikkei, Treasury e dollaro, se l'ultima barra a 15
+  minuti è di una seduta precedente alla riga giornaliera più recente si usa la riga giornaliera, come già accadeva con
+  le barre del tutto assenti. La voce porta `senza_barre_intraday: true` e il log un avviso. Con le barre aggiornate il
+  calcolo è identico. Futures, filtri, bot, strategia e stato invariati. 1 test nuovo (fallisce sul codice vecchio),
+  98 passano.
+- **Perché**: il 31/12, in 26 aggiornamenti dalle 10:30 alle 16:30 UTC, lo Stoxx aveva il prezzo delle 17:15 del 30/12
+  (6308,33, -0,05%) con `seduta_di_oggi: true`. Il 1/1 dalle 01:39 UTC dava +0,12%, cioè il 30/12 confrontato col 31/12
+  (6300,81): variazione al contrario. Stesso difetto il 27/12 (-0,25%). Nessun altro indice colpito nella storia git.
+- **Limite**: in questo caso l'ora pubblicata è 00:00 (l'orario vero del prezzo non è noto) e non è verificato se, a
+  mercato aperto, Yahoo tenga aggiornata la riga giornaliera quando mancano le barre.
+- **Annullare**: `git revert` di questo commit.
+
 ## 2026-12-31 — tecnica: futures leggibili anche quando Yahoo non dà le barre a 15 minuti
 - **Cosa**: in `lab_data.py` (`barra_da_quotazione`, `market_snapshot`), se la serie a 15 minuti del contratto è vuota si
   usa l'ultima quotazione di Yahoo con il suo orario vero, stesso contratto e settlement della seduta precedente. La voce

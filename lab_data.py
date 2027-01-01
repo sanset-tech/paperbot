@@ -239,6 +239,14 @@ def market_snapshot(pubblicato: dict | None = None) -> dict:
         d = d.dropna(subset=["Close"]) if d is not None else d
         if d is None or len(d) < 2:
             continue
+        # barre a 15 minuti ferme a una seduta prima della riga giornaliera (31/12/2026: Stoxx del 30/12 con
+        # seduta_di_oggi=true): si usa la riga giornaliera, come quando mancano del tutto. L'ora resta 00:00.
+        barre_ferme = bool(m is not None and not m.empty and d.index.tz is not None and m.index.tz is not None
+                           and m.index[-1].tz_convert(d.index.tz).date() < d.index[-1].date()
+                           and not contratto_per(t, pd.Timestamp.now(tz="America/New_York").tz_localize(None)))
+        if barre_ferme:
+            print("::warning::barre a 15 minuti ferme, uso la riga giornaliera:", t, m.index[-1], "->", d.index[-1].date())
+            m = None
         last = float(m["Close"].iloc[-1]) if m is not None and not m.empty else float(d["Close"].iloc[-1])
         day = d.index[-1]
         today = pd.Timestamp.now(tz=day.tz).date() if day.tz is not None else pd.Timestamp.now().date()
@@ -256,6 +264,8 @@ def market_snapshot(pubblicato: dict | None = None) -> dict:
                   "seduta_di_oggi": traded_today,
                   "ora": (m.index[-1] if m is not None and not m.empty else day).strftime("%Y-%m-%d %H:%M %Z")}
         out[t].update({"riferimento": round(ref, 3), "riferimento_seduta": rif})
+        if barre_ferme:
+            out[t]["senza_barre_intraday"] = True
         if noto:
             out[t]["riferimento_conservato"] = True
             if voce.get("riferimento_provvisorio"):

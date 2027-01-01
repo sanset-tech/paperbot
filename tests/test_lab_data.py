@@ -207,6 +207,31 @@ def test_seduta_sparita_non_sposta_il_riferimento_gia_pubblicato(monkeypatch):
         assert stoxx(buco, voce)["riferimento"] == 6241.5
 
 
+def test_barre_ferme_alla_seduta_prima_non_passano_per_seduta_di_oggi(monkeypatch):
+    # 31/12/2026 10:30-16:30 UTC: ultimo Stoxx delle 17:15 del 30/12 pubblicato con seduta_di_oggi=true (-0,05%)
+    oggi = pd.Timestamp.now(tz="Europe/Berlin").normalize()
+
+    def stoxx(giorni_fa, barre):
+        g = [oggi - pd.Timedelta(days=k) for k in giorni_fa]
+        d = pd.DataFrame({"Close": [6290.0, 6311.32, 6300.81]}, index=pd.DatetimeIndex(g))
+        m = pd.DataFrame({"Close": [6308.33, 6302.5][:barre]},
+                         index=pd.DatetimeIndex([g[1] + pd.Timedelta(hours=17), g[2] + pd.Timedelta(minutes=1)][:barre]))
+        ticker = lambda t: types.SimpleNamespace(history=lambda interval, **k: (d if interval == "1d" else m).copy())
+        monkeypatch.setitem(sys.modules, "yfinance", types.SimpleNamespace(Ticker=ticker))
+        monkeypatch.setattr(lab_data, "MARKET", {"^STOXX50E": "Euro Stoxx 50"})
+        return lab_data.market_snapshot()["^STOXX50E"], g[2].strftime("%Y-%m-%d")
+
+    v, giorno = stoxx((3, 1, 0), 1)
+    assert (v["ultimo"], v["variazione_pct"], v["seduta_di_oggi"]) == (6300.81, -0.17, True)
+    assert v["ora"].startswith(giorno) and v["senza_barre_intraday"] is True
+    # il giorno dopo, a mercato chiuso (1/1 01:39 UTC: +0,12% calcolato al contrario, 30/12 su 31/12)
+    v, _ = stoxx((3, 2, 1), 1)
+    assert (v["ultimo"], v["variazione_pct"], v["seduta_di_oggi"]) == (6300.81, 0.0, False)
+    # con la barra di oggi il calcolo non cambia
+    v, _ = stoxx((3, 1, 0), 2)
+    assert (v["ultimo"], v["variazione_pct"]) == (6302.5, -0.14) and "senza_barre_intraday" not in v
+
+
 def _es_senza_barre(monkeypatch, meta, barre=None):
     """ES con la serie a 15 minuti vuota, come risponde Yahoo dal 30/12/2026; righe giornaliere fino a oggi."""
     oggi = pd.Timestamp.now(tz="America/New_York").normalize()
