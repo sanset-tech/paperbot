@@ -390,3 +390,6 @@
 2027-01-01 14:51:51,937 [WARNING] DBC: dividendi assenti su Yahoo, presi da dividendi_manuali.csv: {'2026-12-21': 0.8643}
 2027-01-01 14:51:52,618 [INFO] Nessuna nuova barra chiusa da processare (ultima: 2026-12-31).
 2027-01-01 14:51:52,804 [INFO] Alpaca: posizioni allineate al simulatore
+2027-01-01 22:10:24,005 [WARNING] DBC: dividendi assenti su Yahoo, presi da dividendi_manuali.csv: {'2026-12-21': 0.8643}
+2027-01-01 22:10:24,689 [INFO] Nessuna nuova barra chiusa da processare (ultima: 2026-12-31).
+2027-01-01 22:10:24,862 [INFO] Alpaca: posizioni allineate al simulatore
